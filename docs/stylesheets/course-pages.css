@@ -301,3 +301,18 @@ label.md-nav__title {
   display: flex;
   align-items: center;
 }
+
+/* Search overlay action icons are scaled to .75 by Material; enlarge the box
+   so the rendered target stays at least 44×44. */
+.md-search__options .md-search__icon {
+  width: 59px !important;
+  height: 59px !important;
+  min-width: 59px !important;
+  min-height: 59px !important;
+}
+
+/* Search overlay close/backdrop label is also a touch target. */
+.md-search__overlay {
+  min-width: 59px;
+  min-height: 59px;
+}

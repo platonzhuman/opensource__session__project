@@ -20,7 +20,7 @@ Format: hscroll / axe / CLS / tap targets < 44, at 320/390/768/1024/1440. At 192
 | `/review/` | 0 | 0 | 0.001 / 0 / 0 / 0 / 0 | 0 |
 | `/404.html` | 0 | 0 | 0.000 | 0 |
 
-Tap targets include `.pill` chips: they are now at least 44×44 on every page.
+Tap targets include `.pill` chips, `.md-search__icon`, `.md-search__overlay` and the custom 404 header; all are at least 44×44. The 404 is rewritten to relative asset URLs by `hooks/relative_404.py`, so it loads the same theme header/search locally and on Pages.
 axe is 0 in both dark and light themes at 390 and 1440.
 Menu and search open by touch, close on `Esc`, and return focus to the visible header button.
 

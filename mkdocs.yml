@@ -44,6 +44,9 @@ theme:
         icon: material/weather-night
         name: Тёмная тема
 
+hooks:
+  - hooks/relative_404.py
+
 plugins:
   - search:
       lang: ru
