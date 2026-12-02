@@ -285,3 +285,12 @@
   outline: 3px solid var(--md-accent-fg-color);
   outline-offset: 2px;
 }
+
+/* Pills are labels/chips but must still meet the 44px touch target rule. */
+.pill {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

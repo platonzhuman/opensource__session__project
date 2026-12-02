@@ -12,14 +12,15 @@ Format: hscroll / axe / CLS / tap targets < 44, at 320/390/768/1024/1440. At 192
 | Page | hscroll | axe | CLS | tap<44 |
 |---|---|---|---|---|
 | `/` | 0 | 0 | 0.008 / 0 / 0 / 0.006 / 0.002 | 0 |
-| `/courses/` | 0 | 0 | 0 / 0 / 0.001 / 0.003 / 0.000 | 0 |
+| `/courses/` | 0 | 0 | 0 / 0 / 0.000 / 0.003 / 0.000 | 0 |
 | `/sql/start/` | 0 | 0 | 0.000 | 0 |
 | `/sql/domashka/` | 0 | 0 | 0.000 | 0 |
 | `/learn/ai/` | 0 | 0 | 0.000 | 0 |
-| `/sandbox/` | 0 | 0 | 0 / 0 / 0.001 / 0.001 / 0.000 | 0 |
+| `/sandbox/` | 0 | 0 | 0 / 0 / 0.001 / 0.000 / 0.000 | 0 |
 | `/review/` | 0 | 0 | 0.001 / 0 / 0 / 0 / 0 | 0 |
 | `/404.html` | 0 | 0 | 0.000 | 0 |
 
+Tap targets include `.pill` chips: they are now at least 44×44 on every page.
 axe is 0 in both dark and light themes at 390 and 1440.
 Menu and search open by touch, close on `Esc`, and return focus to the visible header button.
 
