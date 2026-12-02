@@ -5,7 +5,7 @@
 :root {
   --motion-fast: 160ms;
   --motion-base: 280ms;
-  --motion-slow: 620ms;
+  --motion-slow: 180ms;
   --motion-ease: cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -48,7 +48,7 @@ body::before {
   transition:
     opacity var(--motion-slow) var(--motion-ease),
     transform var(--motion-slow) var(--motion-ease);
-  transition-delay: calc(var(--reveal-index, 0) * 55ms);
+  transition-delay: 0ms;
 }
 
 /* ---------- hero ---------- */
