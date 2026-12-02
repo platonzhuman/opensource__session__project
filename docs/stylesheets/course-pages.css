@@ -278,3 +278,10 @@
 [data-md-color-scheme="default"] .igu-pg-label {
   color: var(--svc-green) !important;
 }
+
+/* Visible focus on the header button when the hidden checkbox has focus. */
+#__drawer:focus-visible ~ .md-header .md-header__button[for="__drawer"],
+#__search:focus-visible ~ .md-header .md-header__button[for="__search"] {
+  outline: 3px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
