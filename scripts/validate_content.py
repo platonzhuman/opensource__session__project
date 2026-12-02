@@ -62,8 +62,8 @@ def validate(path: Path) -> list[str]:
             errors.append(f"нет {attr}")
 
     steps = [int(x) for x in re.findall(r'data-step="(\d+)"', text)]
-    if steps != list(range(1, 8)):
-        errors.append(f"ожидались шаги 1..7, получено {steps}")
+    if steps != list(range(1, len(steps) + 1)) or not 7 <= len(steps) <= 12:
+        errors.append(f"шаги должны идти 1..N, N от 7 до 12; получено {steps}")
 
     if text.count("data-require-check") < 4:
         errors.append("меньше 4 шагов с проверкой")
