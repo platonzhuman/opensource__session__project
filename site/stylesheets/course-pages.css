@@ -294,3 +294,10 @@
   align-items: center;
   justify-content: center;
 }
+
+/* Material's TOC title is a label control on desktop. */
+label.md-nav__title {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
