@@ -1,0 +1,1280 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Один заход — одна домашка">
+      
+      
+      
+        <link rel="canonical" href="https://platonzhuman.github.io/opensource__session__project/notes/ai/lecture-03-svm-metriki/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>SVM, ядра и метрики качества - Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/playground.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/service.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mission.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/review.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-shell.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/practice-dock.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/app.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-palette.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/liquid-glass.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/motion.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mssql-local.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-pages.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/lib/codemirror.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/addon/hint/show-hint.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Learning" class="md-header__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SVM, ядра и метрики качества
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Поделиться" aria-label="Поделиться" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Сегодня
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Записи
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Курсы
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../sandbox/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Практика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../review/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Повторение
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning" class="md-nav__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сегодня
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Записи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../courses/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курсы
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        О чём эта запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные идеи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный разбор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Полный разбор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Почему не любая разделяющая линия одинакова
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-make_blobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. make_blobs: три облака и что означают параметры
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Дерево решений как базовая линия
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-svm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. SVM на тех же данных: от плоскости к ядру
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Четыре точки, температура и число коэффициентов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Обучающая, тестовая и валидационная выборки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Accuracy и ловушка дисбаланса
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-precision-recall-f1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Precision, recall и F1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-macro-averaging-classification_report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Macro averaging и чтение classification_report
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делает код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формулы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание / практика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что спросят
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">Метод опорных векторов, ядра и метрики качества<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">О чём эта запись<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Занятие начинается с вопроса, который выглядит почти детским: если два класса точек на плоскости можно разделить прямой, какую именно прямую выбрать. Ответ даёт метод опорных векторов: среди всех разделяющих линий выбирается та, у которой полоса свободного пространства вокруг границы максимально широка. Дальше разбирается, как из прямой получить кривую с помощью ядра, и почему на волнистых данных дерево решений проигрывает <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr>. Вторая половина занятия — про честную оценку модели: обучающая, валидационная и тестовая выборки, переобучение, а затем метрики accuracy, precision, recall, <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> и macro average <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr>. Главный практический вывод: на несбалансированных данных accuracy обманывает, а смотреть нужно на macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> в <code>classification_report</code>.</p>
+<h2 id="_3">Главные идеи<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Разделяющих прямых много, но не все одинаково хороши. <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> максимизирует <strong>margin</strong> — ширину полосы без точек вокруг границы.</li>
+<li>Положение границы задают только ближайшие точки — <strong>опорные векторы</strong>; остальные точки на результат не влияют.</li>
+<li>Нелинейная граница получается заменой вектора <span class="arithmatex">\(x\)</span> на <span class="arithmatex">\(\varphi(x)\)</span>; скалярное произведение преобразованных векторов задаёт <strong>ядро</strong>. Линейное ядро даёт прямую, RBF — кривую.</li>
+<li>Дерево решений режет пространство только линиями, перпендикулярными осям, поэтому на сложных данных даёт ступенчатую границу; <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> строит гладкую границу.</li>
+<li>На обучающей выборке сложная модель всегда даёт ошибку около нуля — это не показатель качества. Тестовая ошибка сначала падает, потом растёт; минимум — граница между недообучением и переобучением.</li>
+<li>Гиперпараметр нельзя подбирать по тестовой выборке. Для этого выделяют валидационную часть, а тест трогают один раз в самом конце.</li>
+<li>При дисбалансе классов accuracy бесполезна: модель «всё — кошка» при 95% кошек даёт accuracy 0.95. Рабочие метрики — precision, recall, <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> и особенно macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr>.</li>
+<li><strong>Support</strong> в отчёте — число объектов каждого класса. По нему проверяют, сбалансирован ли датасет, и только потом решают, можно ли верить accuracy.</li>
+</ul>
+<h2 id="_4">Полный разбор<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Почему не любая разделяющая линия одинакова<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>На плоскости есть два облака точек, условно «джедаи» и «ситхи». Между ними можно провести бесконечно много прямых, и любая из них формально отделит один класс от другого. На доске предлагаются четыре варианта, и все четыре справляются с обучающими точками. Значит, критерий «правильно разделяет обучающую выборку» ничего не различает — нужен второй критерий.</p>
+<p>Он формулируется так: выбирать надо ту разделяющую поверхность, у которой полоса вокруг неё максимально широка и не содержит точек. Ширина этой полосы называется <strong>margin</strong>. Если провести линию вплотную к одному облаку, полоса получится узкой: любая новая точка, похожая на обучающие, легко окажется по чужую сторону. Если провести границу «по центру», запас с обеих сторон максимален, и новые точки с большей вероятностью попадут в свою область. Именно это имеют в виду, когда говорят про <strong>обобщающую способность</strong>: качество не на обучающих точках, а на данных, которых модель не видела.</p>
+<p>Точки, которые ближе всего к границе и упираются в края полосы, называются <strong>опорными векторами</strong>. Они и задают положение границы: сдвиньте любую точку, не задевающую полосу, — граница не изменится; сдвиньте опорную — изменится наклон или сдвиг всей линии. Отсюда и название метода — метод опорных векторов, Support Vector Machine (<abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr>).</p>
+<p>Техническая тонкость: ширина полосы меняется скачком (точка попала внутрь или не попала), поэтому напрямую она оптимизируется плохо. На практике максимизацию margin заменяют гладкой функцией с тем же положением оптимума (стандартно это hinge loss); в записи она названа «плавной максимизирующей функцией» без вывода. Геометрическая цель — максимальный зазор, вычислительная — гладкая оптимизация.</p>
+<h3 id="2-make_blobs">2. <code>make_blobs</code>: три облака и что означают параметры<a class="headerlink" href="#2-make_blobs" title="Permanent link">&para;</a></h3>
+<p>Практика начинается с генерации данных. В <code>sklearn.datasets</code> есть набор функций-генераторов, которые создают случайные числа с заданными свойствами. Одна из них — <code>make_blobs</code>, она рисует круглые облака точек.</p>
+<p>Параметры, которые обсуждаются:</p>
+<ul>
+<li><code>n_samples=1000</code> — сколько точек сгенерировать;</li>
+<li><code>centers=3</code> — сколько центров, то есть сколько облаков (и сколько классов);</li>
+<li><code>cluster_std=3</code> — радиус облака: чем больше число, тем сильнее точки размазаны и тем сильнее облака перекрываются;</li>
+<li><code>n_features=2</code> — размерность пространства; двойка означает обычную плоскость;</li>
+<li><code>random_state=42</code> — фиксирует генератор, чтобы результат повторялся.</li>
+</ul>
+<p>Функция возвращает два объекта: матрицу <code>x</code>, где каждая строка — вектор координат точки, и вектор <code>y</code> с метками классов. Метка отвечает на вопрос «к какому облаку относится эта точка».</p>
+<p>Дальше данные делятся на обучающую и тестовую части, обучается классификатор и рисуются <strong>области решений</strong> через <code>plot_decision_regions</code> из библиотеки <code>mlxtend</code>. Читать такую картинку нужно правильно:</p>
+<ul>
+<li>цветной фон — это области, которые классификатор назначил классам;</li>
+<li>граница между цветами — это и есть разделяющая поверхность, выученная моделью;</li>
+<li>отдельные точки — исходные объекты; их координаты взяты из <code>x</code>, а цвет — из истинного <code>y</code>, а не из предсказания.</li>
+</ul>
+<p>Поэтому если точка стоит в области другого цвета, модель на ней ошиблась. Функция работает только с двумерными данными: нарисовать области в пространстве большей размерности нельзя. Но подходит она любому классификатору, у которого есть метод <code>predict</code>, — неважно, дерево это, <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> или что-то ещё.</p>
+<h3 id="3">3. Дерево решений как базовая линия<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>Сначала на тех же данных обучают <code>DecisionTreeClassifier</code> и смотрят, как он делит плоскость. Дерево устроено так: в каждом узле оно выбирает один признак и порог по нему, то есть проводит линию, перпендикулярную соответствующей оси координат. В двумерном случае это всегда горизонтальные и вертикальные отрезки, а не наклонные прямые.</p>
+<p>На простых облаках (<code>cluster_std</code> маленький) дерево даёт аккуратную ступенчатую границу и кажется хорошим. Но стоит увеличить <code>cluster_std</code> до 3, как облака начинают пересекаться. Дерево честно пытается «вогнать» в правильные области все обучающие точки, поэтому начинает выпиливать маленькие прямоугольники вокруг отдельных точек. Граница становится лесенкой, которая повторяет случайный шум, а не реальную форму классов.</p>
+<p>Это типичная картинка переобучения: на обучающих данных ошибка почти нулевая, а на новых точках такая изрезанная граница будет ошибаться. Ограничение глубины (<code>max_depth</code>) — способ сделать дерево грубее и устойчивее, но принципиально менять геометрию оно не умеет: граница всё равно останется ступенчатой и параллельной осям.</p>
+<h3 id="4-svm">4. <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> на тех же данных: от плоскости к ядру<a class="headerlink" href="#4-svm" title="Permanent link">&para;</a></h3>
+<p>Теперь те же точки разделяет <code>SVC</code>. Поверхность, которую строит метод опорных векторов, задаётся уравнением</p>
+<div class="arithmatex">\[\langle w, x\rangle = c.\]</div>
+<p>Здесь <span class="arithmatex">\(w\)</span> — вектор нормали (он задаёт наклон), <span class="arithmatex">\(x\)</span> — вектор признаков точки, <span class="arithmatex">\(c\)</span> — сдвиг. Множество точек, удовлетворяющих этому уравнению, — прямая на плоскости. Если поменять <span class="arithmatex">\(w\)</span> и <span class="arithmatex">\(c\)</span>, прямая повернётся и сдвинется, но останется прямой.</p>
+<p>Чтобы получить кривую, поступают хитрее: вместо исходного вектора <span class="arithmatex">\(x\)</span> подставляют результат его нелинейного преобразования <span class="arithmatex">\(\varphi(x)\)</span>:</p>
+<div class="arithmatex">\[\langle w, \varphi(x)\rangle = c.\]</div>
+<p>В исходном двумерном пространстве это уравнение описывает уже не прямую, а кривую. Само преобразование <span class="arithmatex">\(\varphi\)</span> в явном виде никто не считает — это дорого, а иногда и бесконечно мерно. Вместо этого используют <strong>ядро</strong> (kernel) — функцию, которая сразу вычисляет скалярное произведение преобразованных векторов.</p>
+<p>Если ядро линейное, <span class="arithmatex">\(\varphi(x)=x\)</span>, и мы возвращаемся к обычной прямой. Это включается параметром <code>kernel='linear'</code>. Если ядро нелинейное, граница искривляется. По умолчанию <code>SVC</code> использует <strong>RBF</strong> (radial basis function, радиальная базисная функция): она зависит от расстояния между точками и убывает с ним. В записи формула описывается словами «экспонента в степени минус квадрат»; стандартная запись:</p>
+<div class="arithmatex">\[K(x,x')=\exp\left(-\gamma\lVert x-x'\rVert^{2}\right),\]</div>
+<p>где <span class="arithmatex">\(\gamma\)</span> управляет шириной влияния каждой точки. Именно поэтому на волнистых данных с <code>cluster_std=3</code> <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> даёт плавную кривую, а не лесенку: RBF-ядро как бы поднимает точки в пространство большей размерности, где их можно разделить плоскостью, а при проекции обратно плоскость превращается в кривую.</p>
+<p>Сравнение двух классификаторов на одних и тех же данных удобно формулировать так:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Дерево решений</th>
+<th><abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Форма границы</td>
+<td>отрезки, перпендикулярные осям</td>
+<td>прямая (линейное ядро) или гладкая кривая (RBF)</td>
+</tr>
+<tr>
+<td>Что оптимизирует</td>
+<td>чистоту узлов, часто до полного запоминания</td>
+<td>ширину зазора между классами</td>
+</tr>
+<tr>
+<td>Поведение на шумных данных</td>
+<td>изрезанная ступенчатая граница</td>
+<td>более гладкая граница</td>
+</tr>
+<tr>
+<td>Чувствительность к выбросам</td>
+<td>может построить отдельную ветку под точку</td>
+<td>выброс может стать опорным вектором и сдвинуть границу</td>
+</tr>
+</tbody>
+</table>
+<p>Последний пункт важен: <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> не игнорирует выбросы автоматически. Если выброс оказался близко к границе, он становится опорным вектором и влияет на неё. Для поиска аномалий существует отдельный вариант — <strong>One-Class <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr></strong>, который учится описывать «нормальную» область и относит всё далёкое от неё к выбросам. В этом занятии он только упоминается, подробно не разбирается.</p>
+<h3 id="5">5. Четыре точки, температура и число коэффициентов<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>Чтобы объяснить переобучение без формул, преподаватель предлагает маленькую задачу. Есть четыре измерения температуры, по ним нужно провести прямую и прогнозировать температуру. Через четыре точки можно провести разные прямые: с двумя коэффициентами (<span class="arithmatex">\(y=ax+b\)</span>), с тремя (парабола <span class="arithmatex">\(y=ax^2+bx+c\)</span>), с четырьмя (кубическая <span class="arithmatex">\(y=ax^3+bx^2+cx+d\)</span>).</p>
+<p>Если по оси отложить число коэффициентов <span class="arithmatex">\(k\)</span>, а по другой — ошибку на обучающих точках, получится характерная картина:</p>
+<ul>
+<li>при <span class="arithmatex">\(k=4\)</span> ошибка равна нулю: через четыре точки всегда можно провести кривую, у которой четыре свободных коэффициента, и она пройдёт точно через все;</li>
+<li>при <span class="arithmatex">\(k=3\)</span> ошибка меньше, чем при <span class="arithmatex">\(k=2\)</span>;</li>
+<li>при <span class="arithmatex">\(k&gt;4\)</span> ошибка остаётся нулевой и не уменьшается.</li>
+</ul>
+<p>Формально лучшая модель по обучающей выборке — самая сложная: она идеально описывает известные точки. Но если добавить пятую, контрольную точку, картина ломается. Простая прямая может ошибиться умеренно, а «идеальная» кривая четвёртого порядка, подогнанная под четыре старые точки, на новой точке может дать огромную ошибку. Выбирать модель по обучающей выборке бессмысленно: сложность надо ограничивать, а критерий брать снаружи.</p>
+<p>Отсюда два практических правила, которые дальше повторяются:</p>
+<ol>
+<li>Ошибка на обучении не говорит, будет ли модель работать на новых данных.</li>
+<li>Чтобы выбрать модель, нужны данные, которых она не видела.</li>
+</ol>
+<h3 id="6">6. Обучающая, тестовая и валидационная выборки<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p>Теория предлагает разделить данные. Минимальная схема — две части:</p>
+<ul>
+<li><strong>обучающая</strong> (train) — на ней модель подбирает параметры;</li>
+<li><strong>тестовая</strong> (test) — на ней один раз считается итоговое качество.</li>
+</ul>
+<p><code>train_test_split</code> делает это автоматически: по умолчанию отдаёт 80% на обучение и 20% на тест. Функция принимает несколько массивов и делит каждый из них, сохраняя соответствие между строками: если объекту <code>x[i]</code> соответствовала метка <code>y[i]</code>, то после разбиения они останутся в одной части. Поэтому метки можно передавать отдельным аргументом и не бояться, что они перепутаются. Разбиение случайное, поэтому у разных студентов получаются разные числа качества — это нормально, а не ошибка.</p>
+<p>Дальше демонстрируется главный парадокс. Дерево решений на обучающей выборке даёт <code>score</code>, равный единице: оно идеально запомнило все точки. Если единицы нет, это означает ошибку в коде, а не хорошую модель. Но на тестовой выборке качество заметно ниже. Значит, <code>score</code> на обучении — бесполезный показатель.</p>
+<p>Теперь вводится <strong>гиперпараметр</strong> — настройка, которую задаёт человек до обучения. Для дерева это, например, <code>max_depth</code> (максимальная глубина), ограничение числа узлов или листьев. Дальше рассматриваются две кривые.</p>
+<p><strong>Ошибка на обучающей выборке</strong> при увеличении сложности (то есть при росте <code>max_depth</code>) монотонно падает. Если разрешить бесконечную глубину, дерево запомнит всё и ошибка станет нулевой. Это свойство любой достаточно гибкой модели.</p>
+<p><strong>Ошибка на тестовой выборке</strong> ведёт себя иначе: сначала падает, затем достигает минимума, а потом снова начинает расти. Левая часть — <strong>недообучение</strong>: модель слишком простая, плохо описывает даже обучающие данные. Правая часть — <strong>переобучение</strong>: модель слишком сложная, подстроилась под шум и потеряла обобщение. Минимум между ними — то место, где модель «обучилась»: достаточно гибкая, но не запоминает случайность.</p>
+<p>Возникает задача: найти этот минимум. Но есть ограничение — тестовую выборку нельзя использовать для подбора гиперпараметра. Если алгоритм перебирает варианты и смотрит на тест, тест фактически попадает в процесс обучения, и итоговая оценка перестаёт быть честной. Тест можно посмотреть один раз, в самом конце, и после этого никаких решений по нему не принимать.</p>
+<p>Стандартное решение — третья часть:</p>
+<ol>
+<li>из всех данных выделяется тестовая часть (например, 20%);</li>
+<li>из оставшихся данных выделяется валидационная часть;</li>
+<li>на обучающей части модель тренируется, на валидационной проверяется качество при разных гиперпараметрах;</li>
+<li>выбирается гиперпараметр с минимальной ошибкой на валидации;</li>
+<li>модель с этим гиперпараметром обучается заново на обучающей части, а итоговое качество считается на тесте — один раз.</li>
+</ol>
+<p>В коде это выглядит так: первый <code>train_test_split(x, y)</code> отделяет тест, второй делит оставшееся на обучение и валидацию. Затем в цикле по <code>max_depth</code> строится дерево, считается ошибка <code>1 - score(xval, yval)</code>, значения складываются в массив, а <code>np.argmin</code> возвращает индекс минимума; по индексу берётся оптимальная глубина.</p>
+<p>Валидационная кривая по форме ближе к тестовой: на ней не учатся, по ней только проверяют. Обычно она чуть оптимистичнее теста, потому что лучший вариант выбирается именно по ней, но расхождение невелико.</p>
+<p>Второй подход к подбору гиперпараметров — <strong>кросс-валидация</strong>: данные делят на <span class="arithmatex">\(k\)</span> частей и по очереди проверяют на каждой, обучаясь на остальных. На этом занятии она только называется.</p>
+<p><code>np.argmin</code> возвращает не минимальное значение, а <strong>индекс</strong> элемента с минимальным значением. Поэтому <code>g[opt, 0]</code> — это оптимальная глубина, а <code>g[opt, 1]</code> — соответствующая ей ошибка. Если перепутать индекс и значение, модель обучится с неправильным гиперпараметром.</p>
+<h3 id="7-accuracy">7. Accuracy и ловушка дисбаланса<a class="headerlink" href="#7-accuracy" title="Permanent link">&para;</a></h3>
+<p>Следующий блок — про метрики. Начинается он с базовой функции <code>score</code>, которая для классификатора возвращает долю правильных ответов, то есть <strong>accuracy</strong>:</p>
+<div class="arithmatex">\[\text{accuracy}=\frac{TP+TN}{TP+TN+FP+FN}.\]</div>
+<p>Чтобы понять, откуда берутся слагаемые, нужна <strong>матрица ошибок</strong> (confusion matrix). Для двух классов она выглядит так:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>предсказан 0</th>
+<th>предсказан 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>истинный 0</strong></td>
+<td><abbr title="True Negative — верно не нашли">TN</abbr></td>
+<td><abbr title="False Positive — ложная тревога">FP</abbr></td>
+</tr>
+<tr>
+<td><strong>истинный 1</strong></td>
+<td><abbr title="False Negative — пропуск">FN</abbr></td>
+<td><abbr title="True Positive — верно нашли">TP</abbr></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><abbr title="True Positive — верно нашли">TP</abbr></strong> (true positive) — объект первого класса назван первым;</li>
+<li><strong><abbr title="True Negative — верно не нашли">TN</abbr></strong> (true negative) — объект нулевого класса назван нулевым;</li>
+<li><strong><abbr title="False Positive — ложная тревога">FP</abbr></strong> (false positive) — нулевой класс ошибочно назван первым;</li>
+<li><strong><abbr title="False Negative — пропуск">FN</abbr></strong> (false negative) — первый класс ошибочно назван нулевым.</li>
+</ul>
+<p>Accuracy складывает диагональ и делит на сумму всех клеток. Пока классы представлены примерно поровну, это разумная величина. Проблема появляется, когда пропорции сильно разные.</p>
+<p>Пример с фотографиями кошек и собак. В датасете 95 кошек и 5 собак. Модель, которая на любую фотографию отвечает «кошка», угадывает все 95 кошек и ни одну собаку. Accuracy такой модели равна 0.95 — формально отлично, по сути бесполезно: собаки не распознаются вообще. Если датасет на 95% состоит из одного класса, высокую accuracy даёт тривиальный ответ «всегда самый частый класс».</p>
+<p>Вывод: accuracy нельзя использовать при дисбалансе. Она не различает классы и не наказывает за полное игнорирование меньшего класса.</p>
+<h3 id="8-precision-recall-f1">8. Precision, recall и <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr><a class="headerlink" href="#8-precision-recall-f1" title="Permanent link">&para;</a></h3>
+<p>Чтобы увидеть проблему, считают метрики отдельно по каждому классу.</p>
+<p><strong>Precision</strong> (точность) отвечает на вопрос: из всех объектов, которые модель назвала положительными, какая доля действительно положительна?</p>
+<div class="arithmatex">\[\text{Precision}=\frac{TP}{TP+FP}.\]</div>
+<p><strong>Recall</strong> (полнота) отвечает на другой вопрос: из всех реально положительных объектов какую долю модель нашла?</p>
+<div class="arithmatex">\[\text{Recall}=\frac{TP}{TP+FN}.\]</div>
+<p>В примере с кошками и собаками, если считать положительным классом «кошка», модель нашла все 95 кошек — recall по кошкам равен 1. Но среди всех, кого она назвала кошками, есть 5 собак, поэтому precision по кошкам равен <span class="arithmatex">\(95/100=0.95\)</span>. Для класса «собака» ситуация обратная: модель не нашла ни одной собаки, recall равен 0, а precision формально не определён, потому что модель никого не назвала собакой (деление на ноль).</p>
+<p>В записи преподаватель называет precision и recall в обратном порядке для этого примера — это оговорка, определения важнее конкретных чисел. Главное: precision и recall конфликтуют. Можно назвать кошкой всё подряд — recall вырастет, precision упадёт. Можно называть кошкой только самые очевидные случаи — precision вырастет, recall упадёт.</p>
+<p>Чтобы получить одну величину, которая учитывает оба качества, используют <strong><abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr></strong> — гармоническое среднее precision и recall:</p>
+<div class="arithmatex">\[F1=\frac{2\cdot P\cdot R}{P+R}.\]</div>
+<p>Гармоническое среднее, в отличие от обычного, сильнее наказывает за маленькое значение: если один из компонентов близок к нулю, <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> тоже близок к нулю, даже если второй равен единице. Поэтому <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> нельзя «обмануть», пожертвовав одним классом или одним типом ошибок. В примере с кошками <span class="arithmatex">\(P=0.95\)</span>, <span class="arithmatex">\(R=1\)</span> дают</p>
+<div class="arithmatex">\[F1=\frac{2\cdot0.95\cdot1}{1.95}\approx0.974.\]</div>
+<p>Теперь про класс «собака»: precision не определён (0/0). В записи его условно заменяют на <span class="arithmatex">\(1/6\)</span>, чтобы избежать деления на ноль и показать механику; тогда при <span class="arithmatex">\(R=1\)</span> получается <span class="arithmatex">\(F1\approx0.27\)</span>. Это искусственное число, а не реальное качество модели. Если аккуратно считать по определению, положив precision собаки равным 0, то <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> собаки тоже будет 0.</p>
+<h3 id="9-macro-averaging-classification_report">9. Macro averaging и чтение <code>classification_report</code><a class="headerlink" href="#9-macro-averaging-classification_report" title="Permanent link">&para;</a></h3>
+<p>Остаётся проблема: метрики считаются «для одного класса», а классы у нас равноправны. Нельзя сказать, что кошки важнее собак. Значит, нужно усреднить метрику по классам так, чтобы больший класс не перевесил меньший.</p>
+<p><strong>Macro average</strong> — это среднее арифметическое метрики по классам:</p>
+<div class="arithmatex">\[\text{Macro F1}=\frac{1}{K}\sum_{k=1}^{K}F1_k.\]</div>
+<p>Сначала <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> считается для класса 0, потом для класса 1, потом для класса 2 и так далее, а затем значения складываются и делятся на число классов. Каждый класс получает одинаковый вес независимо от числа объектов. Именно поэтому macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> устойчива к дисбалансу: если модель идеально работает на большом классе и полностью проваливает маленький, среднее это покажет.</p>
+<p>В примере с кошками и собаками macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> равен примерно <span class="arithmatex">\((0.974+0)/2\approx0.49\)</span>, что честно отражает бесполезность модели. В записи ради иллюстрации precision собаки заменили на <span class="arithmatex">\(1/6\)</span>, и тогда получилось около <span class="arithmatex">\(0.63\)</span> — цифра завышена искусственно. В любом случае видно: accuracy 0.95 и macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> около 0.5–0.6 говорят совершенно разное об одном и том же классификаторе.</p>
+<p>Практический инструмент — <code>classification_report</code> из <code>sklearn.metrics</code>. Он печатает таблицу со столбцами:</p>
+<ul>
+<li><strong>precision</strong> — точность по классу;</li>
+<li><strong>recall</strong> — полнота по классу;</li>
+<li><strong>f1-score</strong> — их гармоническое среднее;</li>
+<li><strong>support</strong> — сколько объектов этого класса в выборке;</li>
+<li>строки <strong>accuracy</strong>, <strong>macro avg</strong>, <strong>weighted avg</strong>.</li>
+</ul>
+<p>Порядок чтения таблицы:</p>
+<ol>
+<li>Сначала смотрим на <strong>macro avg <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr></strong> — это главная величина. Она даёт наиболее адекватную оценку классификатора, потому что не прячет плохой класс за хорошим.</li>
+<li>Потом смотрим на <strong>support</strong> — число объектов каждого класса. По нему определяем, сбалансирован ли датасет.</li>
+<li>Если дисбаланс большой, accuracy игнорируем; если маленький, accuracy тоже можно смотреть, но macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> всё равно информативнее.</li>
+</ol>
+<p>Про порог дисбаланса в записи есть расхождение, которое стоит знать. В ноутбуке и в конце лекции говорится: если отношение максимального класса к минимальному больше примерно <strong>3:1</strong>, датасет несбалансированный и accuracy использовать нельзя. На следующем занятии называется порог <strong>1.5:1</strong>. Единого числа нет; практический смысл один: чем сильнее перекос, тем меньше доверия к accuracy. В примере с 136 и 114 объектами отношение около 1.2, датасет близок к сбалансированному, и accuracy ещё допустима.</p>
+<h2 id="_5">Код<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>Импорты и данные:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_blobs</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn</span><span class="w"> </span><span class="kn">import</span> <span class="n">tree</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">graphviz</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mlxtend.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_decision_regions</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVC</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>                  <span class="n">n_features</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Исходные данные make_blobs'</span><span class="p">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p><abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> с линейным ядром и области решений:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">xtr</span><span class="p">,</span> <span class="n">xtest</span><span class="p">,</span> <span class="n">ytr</span><span class="p">,</span> <span class="n">ytest</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">SVC</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">'linear'</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">xtr</span><span class="p">,</span> <span class="n">ytr</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"score test </span><span class="si">{</span><span class="n">clf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">xtest</span><span class="p">,</span><span class="w"> </span><span class="n">ytest</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>      <span class="sa">f</span><span class="s2">"train </span><span class="si">{</span><span class="n">clf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">xtr</span><span class="p">,</span><span class="w"> </span><span class="n">ytr</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">plot_decision_regions</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">clf</span><span class="o">=</span><span class="n">clf</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'SVM с линейным ядром'</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>Дерево решений на тех же данных:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">dt</span> <span class="o">=</span> <span class="n">DecisionTreeClassifier</span><span class="p">()</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">dt</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">plot_decision_regions</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">clf</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Дерево решений'</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">dot_data</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">export_graphviz</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">out_file</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">graph</span> <span class="o">=</span> <span class="n">graphviz</span><span class="o">.</span><span class="n">Source</span><span class="p">(</span><span class="n">dot_data</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">graph</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"outputs/mytree10"</span><span class="p">)</span>
+</code></pre></div>
+<p>Подбор глубины дерева по валидационной выборке:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">xtr</span><span class="p">,</span> <span class="n">xtest</span><span class="p">,</span> <span class="n">ytr</span><span class="p">,</span> <span class="n">ytest</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">xtr</span><span class="p">,</span> <span class="n">xval</span><span class="p">,</span> <span class="n">ytr</span><span class="p">,</span> <span class="n">yval</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">xtr</span><span class="p">,</span> <span class="n">ytr</span><span class="p">)</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">g</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">for</span> <span class="n">md</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">50</span><span class="p">):</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="n">md</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">xtr</span><span class="p">,</span> <span class="n">ytr</span><span class="p">)</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">g</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">md</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">clf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span> <span class="n">yval</span><span class="p">)])</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">opt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">g</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">g</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">g</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'max_depth'</span><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'ошибка на валидации'</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Подбор глубины дерева'</span><span class="p">)</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="n">opt</span><span class="p">,</span> <span class="mi">0</span><span class="p">]))</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">xtr</span><span class="p">,</span> <span class="n">ytr</span><span class="p">)</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'оптимальная глубина:'</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="n">opt</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>      <span class="s1">'| accuracy на тесте:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">clf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">xtest</span><span class="p">,</span> <span class="n">ytest</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre></div>
+<p>Отчёт по классам и матрица ошибок:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">classification_report</span><span class="p">,</span> <span class="n">confusion_matrix</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">yp</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">xtest</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">ytest</span><span class="p">,</span> <span class="n">yp</span><span class="p">))</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'Confusion matrix:'</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">ytest</span><span class="p">,</span> <span class="n">yp</span><span class="p">))</span>
+</code></pre></div>
+<h3 id="_6">Что делает код<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><strong>Блок с <code>make_blobs</code>.</strong> На вход идут четыре числа: количество точек, число центров, разброс облаков и размерность. На выходе — матрица <code>x</code> формы <code>(1000, 2)</code> и вектор меток <code>y</code> длины 1000. <code>plt.scatter(x[:, 0], x[:, 1], c=y)</code> берёт первый столбец как координату по горизонтали, второй — по вертикали, а цвет берёт из метки. <code>random_state=42</code> фиксирует случайность, чтобы рисунок и метрики воспроизводились.</p>
+<p><strong>Блок с <code>SVC</code>.</strong> <code>train_test_split</code> без аргументов отдаёт 25% на тест: значение по умолчанию — <code>test_size=0.25</code>. В лекции называется 20%, но если нужно ровно 20%, параметр задают явно (<code>test_size=0.2</code>). <code>SVC(kernel='linear')</code> создаёт классификатор с линейным ядром: граница — прямая. <code>fit</code> подбирает опорные векторы и коэффициенты. <code>score</code> возвращает accuracy: первое число — на тесте, второе — на обучении. <code>plot_decision_regions(x, y, clf=clf)</code> рисует фон по предсказаниям <code>clf.predict</code> во всех точках плоскости и накладывает исходные точки.</p>
+<p><strong>Блок с деревом.</strong> <code>DecisionTreeClassifier()</code> без параметров строит дерево до полного запоминания: каждый лист содержит одну точку или несколько одинаковых. Поэтому на обучении <code>score</code> будет 1.0, а граница — ступенчатой. <code>export_graphviz</code> превращает дерево в текст в формате Graphviz, <code>graphviz.Source(...).render(...)</code> сохраняет схему в файл (например, <abbr title="Probability Density Function — плотность вероятности">PDF</abbr>). Для этого в системе должен быть установлен сам Graphviz, одного Python-пакета недостаточно.</p>
+<p><strong>Блок подбора глубины.</strong> Первый <code>train_test_split</code> отделяет тест, второй делит оставшееся на обучение и валидацию. В цикле перебираются глубины от 1 до 49. Для каждой создаётся новое дерево, обучается на <code>xtr</code> и оценивается на <code>xval</code>; в список кладётся пара «глубина, ошибка». <code>np.array(g)</code> превращает список в матрицу, <code>g[:, 1]</code> — столбец ошибок, <code>np.argmin</code> — индекс минимальной ошибки. Затем по этому индексу берётся глубина <code>g[opt, 0]</code>, дерево обучается заново и один раз проверяется на тесте. Тестовая выборка в цикле не участвует — это принципиально.</p>
+<p><strong>Блок метрик.</strong> <code>clf.predict(xtest)</code> возвращает предсказанные классы. <code>classification_report(ytest, yp)</code> сравнивает истинные и предсказанные метки и печатает precision, recall, <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> и support по каждому классу плюс усреднения. <code>confusion_matrix(ytest, yp)</code> возвращает матрицу, где строка — истинный класс, столбец — предсказанный; на диагонали стоят правильные ответы.</p>
+<h2 id="_7">Формулы<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Формула</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Разделяющая поверхность</td>
+<td><span class="arithmatex">\(\langle w,x\rangle=c\)</span></td>
+<td>прямая на плоскости; <span class="arithmatex">\(w\)</span> задаёт наклон, <span class="arithmatex">\(c\)</span> — сдвиг</td>
+</tr>
+<tr>
+<td>Поверхность после ядра</td>
+<td><span class="arithmatex">\(\langle w,\varphi(x)\rangle=c\)</span></td>
+<td>та же идея в преобразованном пространстве; в исходном даёт кривую</td>
+</tr>
+<tr>
+<td>RBF-ядро</td>
+<td><span class="arithmatex">\(K(x,x')=\exp(-\gamma\lVert x-x'\rVert^{2})\)</span></td>
+<td>стандартная запись; зависит от расстояния между точками</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td><span class="arithmatex">\(\dfrac{TP+TN}{TP+TN+FP+FN}\)</span></td>
+<td>доля правильных ответов; обманывает при дисбалансе</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td><span class="arithmatex">\(\dfrac{TP}{TP+FP}\)</span></td>
+<td>доля верных среди названных положительными</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td><span class="arithmatex">\(\dfrac{TP}{TP+FN}\)</span></td>
+<td>доля найденных среди всех реально положительных</td>
+</tr>
+<tr>
+<td><abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr></td>
+<td><span class="arithmatex">\(\dfrac{2PR}{P+R}\)</span></td>
+<td>гармоническое среднее precision и recall</td>
+</tr>
+<tr>
+<td>Macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr></td>
+<td><span class="arithmatex">\(\dfrac{1}{K}\sum_{k=1}^{K}F1_k\)</span></td>
+<td>среднее по классам с равным весом; устойчиво к дисбалансу</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">Задание / практика<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>На занятии нужно было:</p>
+<ol>
+<li>Сгенерировать <code>make_blobs</code> с разным числом центров и разным <code>cluster_std</code>, нарисовать облака и посмотреть, как меняется их перекрытие.</li>
+<li>Обучить на этих данных <code>DecisionTreeClassifier</code> и <code>SVC(kernel='linear')</code>, нарисовать <code>plot_decision_regions</code> для обоих и сравнить форму границы. Отдельно посмотреть, что происходит при <code>cluster_std=3</code>: дерево начинает выпиливать ступеньки, <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> проводит более гладкую линию.</li>
+<li>Попробовать <code>SVC</code> с ядром по умолчанию (RBF) и с <code>kernel='linear'</code> и объяснить разницу: почему в одном случае граница кривая, а в другом прямая.</li>
+<li>Построить график ошибки на валидации в зависимости от <code>max_depth</code>, найти минимум через <code>np.argmin</code>, обучить дерево с оптимальной глубиной и посчитать accuracy на тесте.</li>
+<li>Сделать <code>classification_report</code> и <code>confusion_matrix</code>, прислать таблицу и матрицу. Разобрать по таблице: какое значение macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr>, какой support у классов, сбалансирован ли датасет, какой класс определяется хуже.</li>
+</ol>
+<h2 id="_9">Что спросят<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p><strong>Что такое margin и зачем его максимизировать?</strong>
+Это ширина полосы без точек вокруг разделяющей поверхности. Максимизация оставляет максимальный запас с обеих сторон, поэтому новые точки реже попадают в чужую область — растёт обобщающая способность.</p>
+<p><strong>Что такое опорные векторы?</strong>
+Точки, ближайшие к границе, которые упираются в края полосы. Только они задают положение поверхности; остальные точки можно двигать, и граница не изменится.</p>
+<p><strong>Чем <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> отличается от дерева решений по форме границы?</strong>
+Дерево проводит разбиения, перпендикулярные осям координат, и даёт ступенчатую границу. <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> с линейным ядром даёт прямую, с RBF — гладкую кривую.</p>
+<p><strong>Что такое ядро?</strong>
+Функция, которая вычисляет скалярное произведение преобразованных векторов <span class="arithmatex">\(\langle\varphi(x),\varphi(x')\rangle\)</span>, не требуя считать <span class="arithmatex">\(\varphi\)</span> явно. Линейное ядро оставляет прямую, RBF искривляет границу.</p>
+<p><strong>Почему нельзя подбирать гиперпараметр по тестовой выборке?</strong>
+Потому что тогда тест участвует в принятии решения, и его оценка перестаёт быть независимой. Модель подгоняется под тест, качество завышается. Тест смотрят один раз в конце.</p>
+<p><strong>Как выглядят кривые ошибки на обучающей и тестовой выборках при росте сложности?</strong>
+На обучении ошибка монотонно падает до нуля. На тесте сначала падает, затем достигает минимума и снова растёт. Минимум разделяет недообучение и переобучение.</p>
+<p><strong>Почему accuracy плоха при дисбалансе?</strong>
+Потому что ответ «всегда самый частый класс» даёт высокую долю правильных ответов, но полностью игнорирует меньший класс. Нужны precision, recall, <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> и macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr>.</p>
+<p><strong>Что такое support и зачем он нужен?</strong>
+Число объектов каждого класса в выборке. По нему определяют дисбаланс: если отношение максимального класса к минимальному велико, accuracy нельзя использовать, а смотреть надо на macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr>.</p>
+<h2 id="_10">Связи<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>С предыдущей темой:</strong> метод главных компонент и деревья решений тоже работают с геометрией пространства признаков. Дерево режет его по осям, <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr> меняет оси, <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> ищет оптимальную границу в исходном или преобразованном пространстве.</li>
+<li><strong>Со следующей темой:</strong> нейронные сети продолжают идею разделяющей поверхности, но строят её из многих нейронов и учат градиентным спуском; метрики precision, recall, <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> и дисбаланс переходят туда без изменений.</li>
+<li><strong>В домашках:</strong> при выборе модели и обосновании качества нужно смотреть не на accuracy, а на macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> и матрицу ошибок, а гиперпараметры подбирать по валидации, а не по тесту.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Личный тренажёр для домашек
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "header.autohide"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax-loader.js"></script>
+      
+        <script src="../../../javascripts/a11y.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/lib/codemirror.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/sql/sql.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/python/python.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/closebrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/hint/show-hint.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/comment/comment.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/display/placeholder.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/selection/active-line.js"></script>
+      
+        <script src="../../../javascripts/sql-playground.js"></script>
+      
+        <script src="../../../javascripts/mssql-local.js"></script>
+      
+        <script src="../../../javascripts/igu-sandbox.js"></script>
+      
+        <script src="../../../javascripts/content-layer.js"></script>
+      
+        <script src="../../../javascripts/quiz.js"></script>
+      
+        <script src="../../../javascripts/mission.js"></script>
+      
+        <script src="../../../javascripts/review.js"></script>
+      
+        <script src="../../../javascripts/course-shell.js"></script>
+      
+        <script src="../../../javascripts/practice-dock.js"></script>
+      
+        <script src="../../../javascripts/sandbox-tabs.js"></script>
+      
+        <script src="../../../javascripts/audio-seek.js"></script>
+      
+        <script src="../../../javascripts/motion.js"></script>
+      
+        <script src="../../../javascripts/course-cards.js"></script>
+      
+        <script src="../../../javascripts/mermaid-precapture.js"></script>
+      
+        <script src="../../../javascripts/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../javascripts/sidebar-top.js"></script>
+      
+    
+  </body>
+</html>

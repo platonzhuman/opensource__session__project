@@ -1,0 +1,1433 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Один заход — одна домашка">
+      
+      
+      
+        <link rel="canonical" href="https://platonzhuman.github.io/opensource__session__project/notes/da/practice-04-gipotezy-proporcii/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Критерии для долей, связанные выборки и множественные гипотезы - Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/playground.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/service.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mission.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/review.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-shell.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/practice-dock.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/app.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-palette.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/liquid-glass.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/motion.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mssql-local.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-pages.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/lib/codemirror.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/addon/hint/show-hint.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Learning" class="md-header__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Критерии для долей, связанные выборки и множественные гипотезы
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Поделиться" aria-label="Поделиться" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Сегодня
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Записи
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Курсы
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../sandbox/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Практика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../review/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Повторение
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning" class="md-nav__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сегодня
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Записи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../courses/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курсы
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        О чём эта запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные идеи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный разбор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Полный разбор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-z-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Почему обычный Z-критерий не подходит для доли
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Пример: лекарство или плацебо
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Связанные выборки: рейтинг Черчилля
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Множественные гипотезы: как появляются ложные «экстрасенсы»
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Ошибки первого и второго рода
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Поправка Бонферрони
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Поправка Бенджамини–Хохберга
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Что делать с множественными гипотезами на практике
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Кластеризация: постановка задачи
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-dbscan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. DBSCAN: кластеры как цепочки близких точек
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-eps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Как подобрать eps: внешняя и внутренняя экспертиза
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делает код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формулы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание / практика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что спросят
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">Критерии для долей, связанные выборки и множественные гипотезы<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">О чём эта запись<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Практика началась с вопроса, почему обычные Z- и t-критерии для среднего плохо работают, когда измеряется доля или вероятность. Разобрали Z-критерий для одной доли на примере «лекарство или плацебо» (93 выздоровления из 100 при ожидаемых 90%). Затем перешли к связанным выборкам: один и тот же человек опрашивается до и после события, поэтому сравнивать нужно не две независимые доли, а матрицу переходов. Вторая половина занятия — проблема множественных гипотез: при проверке сотен гипотез часть верных нулевых гипотез неизбежно отвергается случайно. Разобрали поправки Бонферрони и Бенджамини–Хохберга, а в конце начали кластеризацию: таблицу типов задач, алгоритм <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> и подбор <code>eps</code> по коэффициенту силуэта.</p>
+<h2 id="_3">Главные идеи<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Доля живёт на отрезке <span class="arithmatex">\([0,1]\)</span>, поэтому стандартное отклонение для неё не оценивают отдельно: оно выражается через проверяемую вероятность <span class="arithmatex">\(p_0\)</span>.</li>
+<li>Z-критерий для доли: <span class="arithmatex">\(Z=(\hat p-p_0)/\sqrt{p_0(1-p_0)/n}\)</span>; при верной <span class="arithmatex">\(H_0\)</span> он распределён примерно нормально.</li>
+<li>В связанных выборках важны только те наблюдения, которые изменили мнение; совпавшие «всегда за» и «всегда против» в критерий не входят.</li>
+<li>Матрица сопряжённости <span class="arithmatex">\(2\times2\)</span> позволяет отделить изменения от стабильных ответов и посчитать Z по discordant-ячейкам.</li>
+<li>При множественной проверке гипотез доля ложных срабатываний растёт: при <span class="arithmatex">\(\alpha=0{,}05\)</span> и 200 верных <span class="arithmatex">\(H_0\)</span> ожидается около 10 ложных «открытий».</li>
+<li>Поправка Бонферрони сравнивает p-value с <span class="arithmatex">\(\alpha/m\)</span>; она строгая и часто пропускает настоящие эффекты.</li>
+<li>Поправка Бенджамини–Хохберга использует адаптивный порог и контролирует ожидаемую долю ложных открытий (FDR), а не вероятность хотя бы одной ошибки.</li>
+<li>Кластеризация — разбиение точек на группы без учителя; метки групп условны, важна только близость внутри и удалённость между.</li>
+<li><abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> соединяет точки цепочками отрезков короче <code>eps</code>; всё, что не достижимо, становится шумом.</li>
+<li><code>eps</code> подбирают внешней экспертизой (глазами) или внутренней — по максимуму коэффициента силуэта.</li>
+</ul>
+<h2 id="_4">Полный разбор<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="1-z-">1. Почему обычный Z-критерий не подходит для доли<a class="headerlink" href="#1-z-" title="Permanent link">&para;</a></h3>
+<p>Z- и t-критерии для среднего предполагают величину, которая может принимать значения от 0 до бесконечности. Доля — другая величина: она всегда лежит между 0 и 1. Если среднее может быть любым, то доля не может быть отрицательной или больше единицы, и её разброс жёстко связан с самим значением.</p>
+<p>Для доли стандартное отклонение не оценивают по выборке независимо. Если проверяемая вероятность равна <span class="arithmatex">\(p_0\)</span>, то при верной нулевой гипотезе</p>
+<div class="arithmatex">\[\sigma_0=\sqrt{p_0(1-p_0)}.\]</div>
+<p>Например, при <span class="arithmatex">\(p_0=0{,}9\)</span> получаем <span class="arithmatex">\(\sigma_0=\sqrt{0{,}9\cdot0{,}1}=0{,}3\)</span>. Стандартная ошибка доли при <span class="arithmatex">\(n\)</span> наблюдениях — <span class="arithmatex">\(\sigma_0/\sqrt n\)</span>.</p>
+<p>Отсюда Z-критерий:</p>
+<div class="arithmatex">\[Z=\frac{\hat p-p_0}{\sqrt{\dfrac{p_0(1-p_0)}{n}}}.\]</div>
+<p>Здесь <span class="arithmatex">\(\hat p\)</span> — доля в эксперименте, <span class="arithmatex">\(p_0\)</span> — проверяемая доля, <span class="arithmatex">\(n\)</span> — число наблюдений. При верной <span class="arithmatex">\(H_0\)</span> величина <span class="arithmatex">\(Z\)</span> приближённо стандартна нормальна. Двусторонний p-value считается как</p>
+<div class="arithmatex">\[p=2\bigl(1-\Phi(\lvert Z\rvert)\bigr),\]</div>
+<p>где <span class="arithmatex">\(\Phi\)</span> — функция распределения стандартной нормали.</p>
+<p>Почему нельзя просто подставить долю в формулу для среднего? Потому что при малых <span class="arithmatex">\(n\)</span> и долях, близких к 0 или 1, нормальное приближение становится плохим, а выборочная дисперсия доли ведёт себя нестабильно. Z-критерий для доли работает тем лучше, чем больше <span class="arithmatex">\(n\)</span> и чем дальше <span class="arithmatex">\(p_0\)</span> от границ.</p>
+<h3 id="2">2. Пример: лекарство или плацебо<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>Стандартная процедура даёт выздоровление в 90% случаев: <span class="arithmatex">\(p_0=0{,}9\)</span>. Новое лекарство помогло 93 пациентам из 100: <span class="arithmatex">\(\hat p=0{,}93\)</span>. Вопрос: это действительно лекарство или случайность?</p>
+<p>Нулевая гипотеза: настоящая доля выздоровления равна 0,9. Альтернатива: доля отличается от 0,9.</p>
+<p>В ноутбуке данные кодируются вектором из 93 единиц и 7 нулей, а затем считается Z:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">93</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="mi">7</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">xm</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>          <span class="c1"># p̂ = 0.93</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">m0</span> <span class="o">=</span> <span class="mf">0.9</span>               <span class="c1"># проверяемая доля</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">s0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">m0</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">m0</span><span class="p">))</span>   <span class="c1"># СКО для доли</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">N</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">xm</span> <span class="o">-</span> <span class="n">m0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">s0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">pv</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span> <span class="o">*</span> <span class="mi">2</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Z = </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'PV = </span><span class="si">{</span><span class="n">pv</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</code></pre></div>
+<p>Расчёт:</p>
+<ul>
+<li><span class="arithmatex">\(\hat p=0{,}93\)</span>;</li>
+<li><span class="arithmatex">\(p_0=0{,}9\)</span>;</li>
+<li><span class="arithmatex">\(\sigma_0=0{,}3\)</span>;</li>
+<li>стандартная ошибка <span class="arithmatex">\(0{,}3/\sqrt{100}=0{,}03\)</span>;</li>
+<li><span class="arithmatex">\(Z=(0{,}93-0{,}9)/0{,}03=1{,}0\)</span>;</li>
+<li>p-value <span class="arithmatex">\(\approx0{,}317\)</span>.</li>
+</ul>
+<p>Вывод: p-value больше 0,05, нулевая гипотеза не отвергается. Разница между 93% и 90% лежит в пределах случайной погрешности. Это плацебо, а не доказанное лекарство: 93 из 100 — недостаточное основание, чтобы объявлять препарат работающим.</p>
+<p>При большем <span class="arithmatex">\(n\)</span> та же разница могла бы стать значимой, поэтому «не отвергли <span class="arithmatex">\(H_0\)</span>» не означает «доказали отсутствие эффекта».</p>
+<h3 id="3">3. Связанные выборки: рейтинг Черчилля<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>Следующий пример — оценка политика до и после Второй мировой войны. До войны 90 человек из 100 оценивали Черчилля положительно, 10 — отрицательно. После войны 93 положительно, 7 отрицательно. Вопрос: изменилось ли мнение?</p>
+<p>Если считать это как две независимые выборки, получится сравнение двух долей. Но на самом деле опрашивают одних и тех же людей. Это <strong>связанные выборки</strong>: каждому респонденту соответствует пара ответов «до» и «после».</p>
+<p>Чтобы связать ответы, нужен идентификатор. В шутливой форме преподаватель описал «анонимный опрос с паспортными данными»: без возможности сопоставить пару мы не знаем, кто именно изменил мнение. С идентификатором можно построить матрицу переходов:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>после «за»</th>
+<th>после «против»</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>до «за»</strong></td>
+<td><span class="arithmatex">\(a\)</span></td>
+<td><span class="arithmatex">\(b\)</span></td>
+</tr>
+<tr>
+<td><strong>до «против»</strong></td>
+<td><span class="arithmatex">\(c\)</span></td>
+<td><span class="arithmatex">\(d\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>В примере с Черчиллем:</p>
+<ul>
+<li><span class="arithmatex">\(a=85\)</span> — были «за» и остались «за»;</li>
+<li><span class="arithmatex">\(b=5\)</span> — были «за», стали «против»;</li>
+<li><span class="arithmatex">\(c=8\)</span> — были «против», стали «за»;</li>
+<li><span class="arithmatex">\(d=2\)</span> — были «против» и остались «против».</li>
+</ul>
+<p>Суммы: до войны «за» <span class="arithmatex">\(a+b=90\)</span>, «против» <span class="arithmatex">\(c+d=10\)</span>; после войны «за» <span class="arithmatex">\(a+c=93\)</span>, «против» <span class="arithmatex">\(b+d=7\)</span>.</p>
+<p>Ключевая мысль: ячейки <span class="arithmatex">\(a\)</span> и <span class="arithmatex">\(d\)</span> — это люди, которые не изменили мнение. Они не помогают понять, был ли сдвиг. Интересуют только <span class="arithmatex">\(b\)</span> и <span class="arithmatex">\(c\)</span> — <strong>discordant pairs</strong>, то есть те, кто перешёл из одной категории в другую.</p>
+<p>Проверяемая гипотеза: «мнение не изменилось», то есть <span class="arithmatex">\(b\)</span> и <span class="arithmatex">\(c\)</span> в генеральной совокупности равны. Статистика:</p>
+<div class="arithmatex">\[Z=\frac{b-c}{\sqrt{(b+c)-\dfrac{(b-c)^2}{n}}},\]</div>
+<p>где <span class="arithmatex">\(n=a+b+c+d\)</span> — общий объём выборки. При верной <span class="arithmatex">\(H_0\)</span> величина <span class="arithmatex">\(Z\)</span> приближённо нормальна.</p>
+<p>В ноутбуке используется матрица с другим расположением <span class="arithmatex">\(a\)</span> и <span class="arithmatex">\(d\)</span>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">85</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">n</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span> <span class="o">+</span> <span class="n">d</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">pv</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Z-статистика: </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PV: </span><span class="si">{</span><span class="n">pv</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p>Здесь <span class="arithmatex">\(b=5\)</span> и <span class="arithmatex">\(c=8\)</span> — те же самые «изменившие мнение», а <span class="arithmatex">\(a\)</span> и <span class="arithmatex">\(d\)</span> просто переставлены местами. На формулу это не влияет: она использует только <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span> и <span class="arithmatex">\(n\)</span>. Получается <span class="arithmatex">\(b-c=-3\)</span>, <span class="arithmatex">\(b+c=13\)</span>, <span class="arithmatex">\(n=100\)</span>:</p>
+<div class="arithmatex">\[Z=\frac{-3}{\sqrt{13-9/100}}=\frac{-3}{3{,}593}\approx-0{,}835.\]</div>
+<p>p-value <span class="arithmatex">\(\approx0{,}404\)</span>. Вывод: изменение рейтинга статистически не подтверждается. В записи звучало p-value около 0,31; по коду ноутбука для матрицы переходов выходит ≈0,40. Скорее всего, 0,31 — это расчёт одной доли 93 из 100 против 0,9. Содержательный вывод один: сдвиг на три процентных пункта слишком мал для такой выборки.</p>
+<p>Тот же аппарат применим к бизнес-задаче: 100 клиентов сайта, из них 90 платили в прошлом месяце и 93 платят в этом. Матрица переходов показывает, сколько ушло и сколько пришло; если discordant-ячейки малы, ситуация «сохранилась».</p>
+<h3 id="4">4. Множественные гипотезы: как появляются ложные «экстрасенсы»<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>Дальше перешли к мысленному эксперименту. Есть 200 «обычных людей» и 200 «экстрасенсов». Каждому дают по 100 случайных чисел, а мы сравниваем их последовательность с нашей. У обычных людей корреляции нет, у экстрасенсов значения линейно связаны с нашими.</p>
+<p>Симуляция в ноутбуке:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">N</span><span class="p">,</span> <span class="n">M</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">M</span><span class="p">),</span> <span class="n">x</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">a</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span> <span class="o">*</span> <span class="mi">2</span><span class="p">):</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">R</span><span class="p">,</span> <span class="n">pv</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">pearsonr</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:])</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pv</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">normal</span><span class="p">,</span> <span class="n">psychic</span> <span class="o">=</span> <span class="n">a</span><span class="p">[:</span><span class="n">N</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="n">N</span><span class="p">:]</span>
+</code></pre></div>
+<p>Разберём размерности. <code>x</code> — матрица <span class="arithmatex">\(200\times100\)</span>: 200 человек, по 100 чисел. <code>y</code> сначала такая же случайная матрица, а затем к ней приклеивается вторая: <span class="arithmatex">\(x\)</span> плюс равномерный шум, умноженный на 5. После <code>concatenate</code> по оси 0 получается 400 строк: первые 200 — обычные люди, вторые 200 — «экстрасенсы». <code>x</code> тоже удваивается, чтобы каждому человеку соответствовала своя строка.</p>
+<p>Для каждой пары строк считается корреляция Пирсона и её p-value. Нулевая гипотеза — «корреляции нет». При <span class="arithmatex">\(\alpha=0{,}05\)</span> мы отвергаем её, если p-value меньше 0,05.</p>
+<p>Интуиция говорит: два независимых набора по 100 случайных чисел вряд ли коррелируют. Но вероятность случайно получить p-value меньше 0,05 равна ровно 0,05 — это и есть уровень значимости. Значит, среди 200 обычных людей в среднем около 10 будут ошибочно объявлены экстрасенсами.</p>
+<p>Это <strong>ошибка I рода</strong>: отвергли верную <span class="arithmatex">\(H_0\)</span>. Если проверки независимы, при 200 проверках вероятность хотя бы одной такой ошибки близка к единице:</p>
+<div class="arithmatex">\[P(\text{хотя бы одна ошибка})=1-(1-\alpha)^m.\]</div>
+<p>При <span class="arithmatex">\(m=200\)</span> и <span class="arithmatex">\(\alpha=0{,}05\)</span> это <span class="arithmatex">\(1-0{,}95^{200}\approx0{,}99996\)</span>. Практически гарантировано, что среди «обычных» найдётся «экстрасенс».</p>
+<p>Преподаватель связал это с известным сюжетом про рыб: исследователи показывали мёртвой рыбе фотографии и искали активность в мозге. Если просмотреть много вокселей и много условий, всегда найдётся участок, который «отреагировал» случайно. Это не открытие, а следствие множественности сравнений.</p>
+<h3 id="5">5. Ошибки первого и второго рода<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>Чтобы говорить о поправках, нужно различать два типа ошибок. Есть истина: <span class="arithmatex">\(H_0\)</span> верна или неверна. Есть решение: отвергнуть <span class="arithmatex">\(H_0\)</span> или нет.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><span class="arithmatex">\(H_0\)</span> верна</th>
+<th><span class="arithmatex">\(H_0\)</span> неверна</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>отвергли <span class="arithmatex">\(H_0\)</span></strong></td>
+<td>ошибка I рода, вероятность <span class="arithmatex">\(\alpha\)</span></td>
+<td>верное открытие, вероятность <span class="arithmatex">\(1-\beta\)</span></td>
+</tr>
+<tr>
+<td><strong>не отвергли <span class="arithmatex">\(H_0\)</span></strong></td>
+<td>верное сохранение, <span class="arithmatex">\(1-\alpha\)</span></td>
+<td>ошибка II рода, вероятность <span class="arithmatex">\(\beta\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span class="arithmatex">\(\alpha\)</span> — уровень значимости, вероятность ложного срабатывания.</li>
+<li><span class="arithmatex">\(\beta\)</span> — вероятность пропустить настоящий эффект.</li>
+<li><span class="arithmatex">\(1-\beta\)</span> — <strong>мощность критерия</strong>, вероятность найти эффект, если он есть.</li>
+</ul>
+<p>Ужесточая <span class="arithmatex">\(\alpha\)</span>, мы уменьшаем ложные срабатывания, но увеличиваем <span class="arithmatex">\(\beta\)</span> и теряем мощность. Это главный компромисс всех поправок.</p>
+<p>В физике для открытия новых частиц иногда берут <span class="arithmatex">\(\alpha\)</span> порядка <span class="arithmatex">\(10^{-9}\)</span>: лучше не объявить открытие, чем объявить ложное. В прикладном анализе обычно начинают с 0,05, но при массовых проверках этот порог надо корректировать.</p>
+<h3 id="6">6. Поправка Бонферрони<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p>Самая простая поправка: сравнить каждое p-value не с <span class="arithmatex">\(\alpha\)</span>, а с <span class="arithmatex">\(\alpha/m\)</span>, где <span class="arithmatex">\(m\)</span> — число проверенных гипотез.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.05</span> <span class="o">/</span> <span class="p">(</span><span class="n">N</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'обычные, верно обычные :'</span><span class="p">,</span> <span class="p">(</span><span class="n">normal</span> <span class="o">&gt;</span>  <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'обычные, ложно экстрасенсы:'</span><span class="p">,</span> <span class="p">(</span><span class="n">normal</span> <span class="o">&lt;=</span> <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'экстрасенсы, найдены     :'</span><span class="p">,</span> <span class="p">(</span><span class="n">psychic</span> <span class="o">&lt;=</span> <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s1">'из'</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+</code></pre></div>
+<p>При <span class="arithmatex">\(m=400\)</span> порог становится <span class="arithmatex">\(0{,}05/400=0{,}000125\)</span>. Среди обычных людей ложных срабатываний почти не остаётся, но и настоящие экстрасенсы со слабой корреляцией часто не проходят такой жёсткий порог.</p>
+<p>Бонферрони контролирует <strong>вероятность хотя бы одной ошибки I рода</strong> (family-wise error rate, FWER). Если нужно удержать эту вероятность на уровне <span class="arithmatex">\(\alpha\)</span>, метод подходит. Но за гарантию платят мощностью: поправка слишком строгая, когда гипотез много.</p>
+<h3 id="7">7. Поправка Бенджамини–Хохберга<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<p>Бенджамини–Хохберг (BH) контролирует другую величину — <strong>ожидаемую долю ложных открытий</strong> среди всех отвергнутых гипотез (false discovery rate, FDR). Это компромисс: мы допускаем некоторую долю ложных среди найденных, но не теряем все настоящие эффекты.</p>
+<p>Идея:</p>
+<ol>
+<li>Упорядочить все p-value по возрастанию: <span class="arithmatex">\(p_{(1)}\le p_{(2)}\le\dots\le p_{(m)}\)</span>.</li>
+<li>Для каждого номера <span class="arithmatex">\(k\)</span> посчитать порог <span class="arithmatex">\(\frac{k}{m}\alpha\)</span>.</li>
+<li>Найти наибольшее <span class="arithmatex">\(k\)</span>, для которого <span class="arithmatex">\(p_{(k)}\le\frac{k}{m}\alpha\)</span>.</li>
+<li>Отвергнуть гипотезы с номерами <span class="arithmatex">\(1,\dots,k\)</span>.</li>
+</ol>
+<p>Порог растёт вместе с номером p-value, поэтому BH подстраивается под форму распределения и не требует одинаково строгого порога для всех гипотез.</p>
+<p>В <code>statsmodels</code> это выглядит так:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.stats.multitest</span><span class="w"> </span><span class="kn">import</span> <span class="n">multipletests</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.05</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">rejects</span><span class="p">,</span> <span class="n">pvcorr</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">multipletests</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'fdr_bh'</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'обычные, верно обычные :'</span><span class="p">,</span> <span class="p">(</span><span class="n">pvcorr</span><span class="p">[:</span><span class="n">N</span><span class="p">]</span> <span class="o">&gt;</span>  <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'обычные, ложно экстрасенсы:'</span><span class="p">,</span> <span class="p">(</span><span class="n">pvcorr</span><span class="p">[:</span><span class="n">N</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'экстрасенсы, найдены     :'</span><span class="p">,</span> <span class="p">(</span><span class="n">pvcorr</span><span class="p">[</span><span class="n">N</span><span class="p">:]</span> <span class="o">&lt;=</span> <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s1">'из'</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+</code></pre></div>
+<p><code>multipletests</code> возвращает четыре значения; первые два — булев массив решений и скорректированные p-value. Скорректированные p-value уже можно сравнивать с исходным <span class="arithmatex">\(\alpha\)</span>. В аудитории BH давала почти идеальную картину: среди обычных почти нет ложных, а среди экстрасенсов находится заметная часть.</p>
+<h3 id="8">8. Что делать с множественными гипотезами на практике<a class="headerlink" href="#8" title="Permanent link">&para;</a></h3>
+<p>Главный совет преподавателя: <strong>не проверять много гипотез без необходимости</strong>. Чем больше гипотез, тем выше вероятность ложного открытия. Лучше сформулировать одну проверяемую гипотезу, чем двадцать «на всякий случай».</p>
+<p>Если множественная проверка неизбежна, зафиксируйте число гипотез и метод поправки заранее, не добавляйте гипотезы после просмотра данных и не выбирайте поправку по красивому результату. Различайте подтверждающий анализ и разведочный поиск.</p>
+<p>Преподаватель упомянул «Bivalve Hack» — по смыслу это <strong>p-hacking</strong>: перебор гипотез, подгонка анализа и публикация только значимых результатов. Добавление новых проверок увеличивает число ложных срабатываний; поправки лишь смягчают проблему, но не делают плохой дизайн исследования хорошим.</p>
+<h3 id="9">9. Кластеризация: постановка задачи<a class="headerlink" href="#9" title="Permanent link">&para;</a></h3>
+<p>После статистики перешли к кластеризации. Вспомнили таблицу задач:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>категориальная цель</th>
+<th>числовая цель</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>с учителем</strong></td>
+<td>классификация</td>
+<td>регрессия</td>
+</tr>
+<tr>
+<td><strong>без учителя</strong></td>
+<td>кластеризация</td>
+<td>аппроксимация</td>
+</tr>
+</tbody>
+</table>
+<p>Кластеризация — это разбиение точек на группы так, чтобы внутри группы точки были близки, а между группами — далеки. Учителя нет: правильных меток никто не даёт. Имена кластеров условны. Их можно назвать «красный», «зелёный», «синий» или «кошки», «собаки», «человечки» — содержательной разницы между номерами нет. Поэтому задача сводится к «раскраске» множества точек: каждой точке нужно присвоить номер группы.</p>
+<p>Методов кластеризации много, но их делят на три семейства:</p>
+<ul>
+<li><strong>метрические</strong> — используют расстояние между точками; координаты не обязательны, достаточно матрицы расстояний (пример — <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>);</li>
+<li><strong>модельные</strong> — предполагают, что точки порождены смесью распределений (пример — GaussianMixture);</li>
+<li><strong>иерархические</strong> — последовательно делят или объединяют кластеры (пример — AgglomerativeClustering).</li>
+</ul>
+<p>У любого метода есть хотя бы один гиперпараметр, и он влияет на результат. В метрических это чаще всего расстояние (<code>eps</code>), в модельных — число компонент, в иерархических — итоговое число кластеров.</p>
+<h3 id="10-dbscan">10. <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>: кластеры как цепочки близких точек<a class="headerlink" href="#10-dbscan" title="Permanent link">&para;</a></h3>
+<p>Идея <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>: две точки попадают в один кластер, если их можно соединить ломаной, каждое звено которой короче <code>eps</code>. Точка, до которой нельзя добраться такой ломаной, объявляется шумом (метка <code>-1</code>).</p>
+<p>Алгоритм:</p>
+<ol>
+<li>Выбрать точку, которая ещё не обработана.</li>
+<li>Найти все точки в радиусе <code>eps</code>.</li>
+<li>Если точек достаточно (в sklearn это параметр <code>min_samples</code>, по умолчанию 5), точка становится ядром, а её окрестность — началом кластера.</li>
+<li>Расширять кластер: добавлять соседей ядер и их соседей, пока цепочка не оборвётся.</li>
+<li>Перейти к следующей необработанной точке.</li>
+</ol>
+<p>В ноутбуке <code>min_samples</code> не задан, поэтому используется значение по умолчанию; основной гиперпараметр на занятии — <code>eps</code>, максимальная длина звена ломаной.</p>
+<p>Данные <code>files/src2.dat</code> — 2000 точек на плоскости. На картинке видны овал, два прямоугольника и кольцо. Код:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'files/src2.dat'</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">d</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">d</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">()])</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Исходные данные src2.dat'</span><span class="p">)</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>Чтение устроено просто: каждая строка файла делится по пробелам, значения переводятся в <code>float</code>, список строк превращается в массив. Затем <code>DBSCAN(eps=10)</code> и <code>fit_predict</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBSCAN</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'DBSCAN, eps = 10'</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p><code>fit_predict</code> одновременно строит модель и возвращает метки для каждой точки. <code>c</code> — массив целых чисел: номер кластера или <code>-1</code> для шума. В <code>scatter</code> параметр <code>c=c</code> раскрашивает точки по этим меткам.</p>
+<h3 id="11-eps">11. Как подобрать <code>eps</code>: внешняя и внутренняя экспертиза<a class="headerlink" href="#11-eps" title="Permanent link">&para;</a></h3>
+<p><code>eps</code> полностью определяет результат: чуть сдвинули — кластеры развалились или слиплись. Есть два способа подбора.</p>
+<p><strong>Внешняя экспертиза.</strong> Перебирать <code>eps</code> руками и смотреть на картинку, пока разделение не покажется осмысленным. Так работают, когда есть человек, понимающий предметную область. В больших проектах внешняя экспертиза тоже используется: например, люди оценивают качество ответов языковой модели.</p>
+<p><strong>Внутренняя экспертиза.</strong> Задать числовой критерий и выбрать гиперпараметр, который его максимизирует или минимизирует. Самый известный критерий — <strong>коэффициент силуэта</strong>.</p>
+<p>Идея силуэта: окружить каждый кластер «шаром» и сравнить, насколько точка близка к своим и далека от чужих.</p>
+<ul>
+<li><span class="arithmatex">\(a\)</span> — среднее расстояние от точки до остальных точек своего кластера;</li>
+<li><span class="arithmatex">\(b\)</span> — среднее расстояние до точек ближайшего чужого кластера.</li>
+</ul>
+<p>Тогда</p>
+<div class="arithmatex">\[s=\frac{b-a}{\max(a,b)}.\]</div>
+<p>Значения от <span class="arithmatex">\(-1\)</span> до <span class="arithmatex">\(1\)</span>. Если <span class="arithmatex">\(b\gg a\)</span>, точка хорошо лежит в своём кластере, <span class="arithmatex">\(s\approx1\)</span>. Если <span class="arithmatex">\(a\approx b\)</span>, кластеры соприкасаются, <span class="arithmatex">\(s\approx0\)</span>. Если точка ближе к чужому кластеру, <span class="arithmatex">\(s&lt;0\)</span>.</p>
+<p>В записи силуэт описывали чуть иначе: как отношение расстояния внутри кластера к расстоянию между центрами. Это геометрическая интуиция, а не точная формула. Стандартное определение — через <span class="arithmatex">\(a\)</span> и <span class="arithmatex">\(b\)</span> выше; обе версии передают одну идею: плотные и далеко разнесённые кластеры дают значение ближе к 1.</p>
+<p>Перебор <code>eps</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">silhouette_score</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">):</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>            <span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">eps</span><span class="p">,</span> <span class="n">c</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'оптимальный eps:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">epsopt</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'коэффициент силуэта:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sopt</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">copt</span><span class="p">)</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'DBSCAN, eps = </span><span class="si">{</span><span class="n">epsopt</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">, silhouette = </span><span class="si">{</span><span class="n">sopt</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p><code>np.linspace(1, 20, 40)</code> даёт 40 значений от 1 до 20. Для каждого считается силуэт. Условие <code>len(set(c)) &gt; 1</code> отсеивает случаи, когда все точки попали в один кластер или всё стало шумом. Запоминается лучший <code>eps</code> и соответствующие метки.</p>
+<p>У этого подхода есть ловушка. Силуэт любит компактные, почти шарообразные кластеры. На сложной форме (кольцо, подковы) он может предпочесть мелкое дробление крупному осмысленному разбиению. На <code>src2.dat</code> автоматический максимум может приходиться на десятки мелких фрагментов, хотя визуально данных три группы. Поэтому в ноутбуке для картинки взято <code>eps=10</code>, а не только результат перебора. Это важное различие между «оптимум по метрике» и «осмысленная кластеризация».</p>
+<h2 id="_5">Код<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">93</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="mi">7</span><span class="p">)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">xm</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>          <span class="c1"># p̂ = 0.93</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">m0</span> <span class="o">=</span> <span class="mf">0.9</span>               <span class="c1"># проверяемая доля</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">s0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">m0</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">m0</span><span class="p">))</span>   <span class="c1"># СКО для доли</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">N</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">xm</span> <span class="o">-</span> <span class="n">m0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">s0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">pv</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span> <span class="o">*</span> <span class="mi">2</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Z = </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'PV = </span><span class="si">{</span><span class="n">pv</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">85</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">n</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span> <span class="o">+</span> <span class="n">d</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">pv</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Z-статистика: </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PV: </span><span class="si">{</span><span class="n">pv</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">N</span><span class="p">,</span> <span class="n">M</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">M</span><span class="p">),</span> <span class="n">x</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">a</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span> <span class="o">*</span> <span class="mi">2</span><span class="p">):</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">R</span><span class="p">,</span> <span class="n">pv</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">pearsonr</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:])</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="n">a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pv</span><span class="p">)</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="n">normal</span><span class="p">,</span> <span class="n">psychic</span> <span class="o">=</span> <span class="n">a</span><span class="p">[:</span><span class="n">N</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="n">N</span><span class="p">:]</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.05</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'обычные, верно обычные :'</span><span class="p">,</span> <span class="p">(</span><span class="n">normal</span> <span class="o">&gt;</span>  <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'обычные, ложно экстрасенсы:'</span><span class="p">,</span> <span class="p">(</span><span class="n">normal</span> <span class="o">&lt;=</span> <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'экстрасенсы, найдены     :'</span><span class="p">,</span> <span class="p">(</span><span class="n">psychic</span> <span class="o">&lt;=</span> <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s1">'из'</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.05</span> <span class="o">/</span> <span class="p">(</span><span class="n">N</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'обычные, верно обычные :'</span><span class="p">,</span> <span class="p">(</span><span class="n">normal</span> <span class="o">&gt;</span>  <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'обычные, ложно экстрасенсы:'</span><span class="p">,</span> <span class="p">(</span><span class="n">normal</span> <span class="o">&lt;=</span> <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'экстрасенсы, найдены     :'</span><span class="p">,</span> <span class="p">(</span><span class="n">psychic</span> <span class="o">&lt;=</span> <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s1">'из'</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.stats.multitest</span><span class="w"> </span><span class="kn">import</span> <span class="n">multipletests</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.05</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">rejects</span><span class="p">,</span> <span class="n">pvcorr</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">multipletests</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'fdr_bh'</span><span class="p">)</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'обычные, верно обычные :'</span><span class="p">,</span> <span class="p">(</span><span class="n">pvcorr</span><span class="p">[:</span><span class="n">N</span><span class="p">]</span> <span class="o">&gt;</span>  <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'обычные, ложно экстрасенсы:'</span><span class="p">,</span> <span class="p">(</span><span class="n">pvcorr</span><span class="p">[:</span><span class="n">N</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'экстрасенсы, найдены     :'</span><span class="p">,</span> <span class="p">(</span><span class="n">pvcorr</span><span class="p">[</span><span class="n">N</span><span class="p">:]</span> <span class="o">&lt;=</span> <span class="n">alpha</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s1">'из'</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'files/src2.dat'</span><span class="p">)</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">d</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">d</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">()])</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Исходные данные src2.dat'</span><span class="p">)</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBSCAN</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'DBSCAN, eps = 10'</span><span class="p">)</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">silhouette_score</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">):</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>        <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>            <span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">eps</span><span class="p">,</span> <span class="n">c</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'оптимальный eps:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">epsopt</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'коэффициент силуэта:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sopt</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">copt</span><span class="p">)</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'DBSCAN, eps = </span><span class="si">{</span><span class="n">epsopt</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">, silhouette = </span><span class="si">{</span><span class="n">sopt</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="_6">Что делает код<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><strong>Импорты.</strong> <code>numpy</code> — массивы и математика, <code>scipy.stats</code> — нормальное распределение и корреляция, <code>matplotlib.pyplot</code> — графики. В ноутбуке перед этим была установка <code>statsmodels</code>, но для самого Z-критерия она не нужна.</p>
+<p><strong>Блок с лекарством.</strong> <code>[1]*93 + [0]*7</code> создаёт список из 93 единиц и 7 нулей. <code>np.array</code> превращает его в массив. <code>x.mean()</code> — доля единиц, то есть <span class="arithmatex">\(\hat p\)</span>. <code>m0</code> — проверяемая доля. <code>s0</code> — стандартное отклонение одной бернуллиевской величины при <span class="arithmatex">\(p_0\)</span>. <code>N</code> — число наблюдений. <code>z</code> — наблюдаемая статистика. <code>ss.norm.cdf(abs(z))</code> — площадь под нормальной кривой левее <code>|z|</code>; <code>1 - ...</code> — правый хвост; <code>*2</code> — двусторонний p-value.</p>
+<p><strong>Блок со связанными выборками.</strong> <code>a, b, c, d</code> — четыре ячейки матрицы. <code>n</code> — сумма. Числитель <code>b - c</code> — разность числа переходов в одну и другую сторону. Знаменатель — стандартная ошибка с поправкой на общий объём. Если <span class="arithmatex">\(b=c\)</span>, статистика равна нулю: изменения сбалансированы. Если <span class="arithmatex">\(b\)</span> сильно больше <span class="arithmatex">\(c\)</span>, мнение сдвинулось в одну сторону.</p>
+<p><strong>Блок симуляции.</strong> <code>N=200</code> человек каждого типа, <code>M=100</code> чисел на человека. <code>x</code> — случайная матрица. <code>y</code> — конкатенация случайной матрицы и матрицы «сигнал + шум». <code>axis=0</code> означает склейку по строкам: получается 400 наблюдений. Затем <code>x</code> тоже удваивается, чтобы размеры совпали. Цикл <code>for i in range(N*2)</code> идёт по 400 парам строк. <code>ss.pearsonr</code> возвращает коэффициент корреляции и p-value; в список <code>a</code> складывается только p-value. <code>normal</code> — первые 200 p-value, <code>psychic</code> — последние 200.</p>
+<p><strong>Блок без поправки.</strong> <code>(normal &gt; alpha).sum()</code> считает, сколько обычных людей не отвергли (p-value больше порога). <code>(normal &lt;= alpha).sum()</code> — сколько ошибочно отвергли. <code>(psychic &lt;= alpha).sum()</code> — сколько настоящих экстрасенсов нашли.</p>
+<p><strong>Блок Бонферрони.</strong> Порог <code>alpha / (N * 2)</code> — это <span class="arithmatex">\(\alpha/m\)</span> при <span class="arithmatex">\(m=400\)</span>. Дальше те же три счётчика, но с новым порогом.</p>
+<p><strong>Блок BH.</strong> <code>multipletests</code> принимает массив p-value, уровень значимости и метод <code>'fdr_bh'</code>. Возвращает кортеж из четырёх элементов: решения, скорректированные p-value, третий и четвёртый элементы (служебные). Код распаковывает первые два, остальные игнорирует через <code>_</code>. Скорректированные p-value сравниваются с исходным <code>alpha</code>.</p>
+<p><strong>Блок чтения <code>src2.dat</code>.</strong> <code>open</code> без указания кодировки подходит для числового файла. Каждая строка <code>s.split()</code> делит по пробелам, <code>float(x)</code> переводит в число. Получается список списков, затем массив <code>2000×2</code>. <code>d[:, 0]</code> — первая координата, <code>d[:, 1]</code> — вторая.</p>
+<p><strong>Блок <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>.</strong> <code>DBSCAN(eps=10)</code> создаёт модель с радиусом 10. <code>fit_predict(d)</code> возвращает метки. <code>scatter(..., c=c)</code> раскрашивает точки; точки шума получают отдельный цвет.</p>
+<p><strong>Блок подбора <code>eps</code>.</strong> <code>np.linspace(1, 20, 40)</code> — сетка из 40 значений. Для каждого создаётся новая модель, считаются метки. Если кластеров больше одного, считается <code>silhouette_score(d, c)</code>. Если силуэт лучше текущего максимума, запоминаются <code>s</code>, <code>eps</code>, <code>c</code>. В конце печатаются оптимальные значения и рисуется картинка с лучшими метками.</p>
+<h2 id="_7">Формулы<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Формула</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z-критерий для доли</td>
+<td><span class="arithmatex">\(Z=\dfrac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\)</span></td>
+<td>На сколько стандартных ошибок доля отклонилась от <span class="arithmatex">\(p_0\)</span></td>
+</tr>
+<tr>
+<td>Стандартное отклонение доли</td>
+<td><span class="arithmatex">\(\sigma_0=\sqrt{p_0(1-p_0)}\)</span></td>
+<td>Разброс бернуллиевской величины при <span class="arithmatex">\(H_0\)</span></td>
+</tr>
+<tr>
+<td>Двусторонний p-value</td>
+<td><span class="arithmatex">\(p=2(1-\Phi(\lvert Z\rvert))\)</span></td>
+<td>Вероятность такого или более сильного отклонения</td>
+</tr>
+<tr>
+<td>Z для связанных выборок</td>
+<td><span class="arithmatex">\(Z=\dfrac{b-c}{\sqrt{(b+c)-\dfrac{(b-c)^2}{n}}}\)</span></td>
+<td>Проверка равенства переходов «туда» и «обратно»</td>
+</tr>
+<tr>
+<td>Поправка Бонферрони</td>
+<td><span class="arithmatex">\(\alpha_{\text{new}}=\alpha/m\)</span></td>
+<td>Порог для каждой из <span class="arithmatex">\(m\)</span> гипотез</td>
+</tr>
+<tr>
+<td>Порог BH</td>
+<td><span class="arithmatex">\(p_{(k)}\le\dfrac{k}{m}\alpha\)</span></td>
+<td>Адаптивный порог для <span class="arithmatex">\(k\)</span>-й упорядоченной гипотезы</td>
+</tr>
+<tr>
+<td>Коэффициент силуэта</td>
+<td><span class="arithmatex">\(s=\dfrac{b-a}{\max(a,b)}\)</span></td>
+<td>Насколько точка ближе к своим, чем к чужим</td>
+</tr>
+<tr>
+<td>FWER при <span class="arithmatex">\(m\)</span> проверках</td>
+<td><span class="arithmatex">\(1-(1-\alpha)^m\)</span></td>
+<td>Вероятность хотя бы одной ложной тревоги</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">Задание / практика<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>Что нужно было сделать на занятии:</p>
+<ol>
+<li>Посчитать Z-критерий для доли в задаче «93 из 100 против 0,9» и объяснить, почему это плацебо.</li>
+<li>Построить матрицу сопряжённости для рейтинга Черчилля, выделить discordant-ячейки и посчитать Z для связанных выборок.</li>
+<li>Объяснить, почему в связанных выборках нельзя просто сравнивать две доли как независимые.</li>
+<li>Смоделировать 200 обычных людей и 200 экстрасенсов, посчитать p-value корреляции Пирсона.</li>
+<li>Сравнить три подхода: без поправки, Бонферрони, Бенджамини–Хохберг. Заполнить таблицу «сколько обычных ошибочно назвали экстрасенсами» и «сколько настоящих экстрасенсов нашли».</li>
+<li>Прочитать <code>src2.dat</code>, нарисовать точки, кластеризовать <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> с <code>eps=10</code>.</li>
+<li>Перебрать <code>eps</code> от 1 до 20, выбрать значение по максимуму силуэта, сравнить картинку с <code>eps=10</code>.</li>
+<li>Сформулировать, почему максимум силуэта не всегда совпадает с осмысленным числом кластеров.</li>
+</ol>
+<p>Результат — код и графики: матрица переходов, три варианта таблицы ошибок, картинки кластеризации до и после подбора <code>eps</code>.</p>
+<h2 id="_9">Что спросят<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p><strong>1. Почему 93 из 100 не доказывают эффективность лекарства при базовой доле 0,9?</strong>
+Потому что разница в три процентных пункта при <span class="arithmatex">\(n=100\)</span> даёт <span class="arithmatex">\(Z=1\)</span> и p-value около 0,32. Это обычная случайная флуктуация.</p>
+<p><strong>2. Чем связанные выборки отличаются от независимых?</strong>
+В связанных каждый объект измерен несколько раз, и между наблюдениями есть соответствие. Нельзя считать группы независимыми; нужно анализировать переходы.</p>
+<p><strong>3. Какие ячейки матрицы сопряжённости важны для проверки изменения мнения?</strong>
+Только discordant-ячейки <span class="arithmatex">\(b\)</span> и <span class="arithmatex">\(c\)</span> — те, кто изменил мнение. Ячейки <span class="arithmatex">\(a\)</span> и <span class="arithmatex">\(d\)</span> соответствуют стабильным ответам и в числитель не входят.</p>
+<p><strong>4. В чём разница между Бонферрони и Бенджамини–Хохбергом?</strong>
+Бонферрони контролирует вероятность хотя бы одной ошибки I рода и очень строгая. BH контролирует ожидаемую долю ложных среди отвергнутых (FDR), поэтому лучше сохраняет мощность, но допускает некоторую долю ложных открытий.</p>
+<p><strong>5. Почему при 200 проверках почти наверняка найдётся ложный эффект?</strong>
+При <span class="arithmatex">\(\alpha=0{,}05\)</span> каждая верная <span class="arithmatex">\(H_0\)</span> отвергается с вероятностью 5%. Вероятность хотя бы одного ложного срабатывания <span class="arithmatex">\(1-(1-\alpha)^m\)</span> при <span class="arithmatex">\(m=200\)</span> практически равна единице.</p>
+<p><strong>6. Что такое <code>eps</code> в <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>?</strong>
+Максимальная длина звена ломаной, которой можно соединить точки одного кластера. Если точки нельзя соединить такой ломаной, они попадают в разные кластеры или в шум.</p>
+<h2 id="_10">Связи<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>С предыдущей темой:</strong> EDA и сравнение двух средних. Здесь добавили случай доли и случай связанных наблюдений.</li>
+<li><strong>С практикой 5:</strong> три семейства методов кластеризации, GaussianMixture, <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr>, иерархические методы и GMSDB — продолжение начатой здесь кластеризации.</li>
+<li><strong>С лекцией 2:</strong> там силуэт и Adjusted Rand index применяются к проекциям многомерных данных.</li>
+<li><strong>В домашках:</strong> проверка A/B-тестов, сравнение конверсий, корректировка на множественные сравнения и первичная кластеризация клиентов.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Личный тренажёр для домашек
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "header.autohide"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax-loader.js"></script>
+      
+        <script src="../../../javascripts/a11y.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/lib/codemirror.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/sql/sql.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/python/python.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/closebrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/hint/show-hint.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/comment/comment.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/display/placeholder.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/selection/active-line.js"></script>
+      
+        <script src="../../../javascripts/sql-playground.js"></script>
+      
+        <script src="../../../javascripts/mssql-local.js"></script>
+      
+        <script src="../../../javascripts/igu-sandbox.js"></script>
+      
+        <script src="../../../javascripts/content-layer.js"></script>
+      
+        <script src="../../../javascripts/quiz.js"></script>
+      
+        <script src="../../../javascripts/mission.js"></script>
+      
+        <script src="../../../javascripts/review.js"></script>
+      
+        <script src="../../../javascripts/course-shell.js"></script>
+      
+        <script src="../../../javascripts/practice-dock.js"></script>
+      
+        <script src="../../../javascripts/sandbox-tabs.js"></script>
+      
+        <script src="../../../javascripts/audio-seek.js"></script>
+      
+        <script src="../../../javascripts/motion.js"></script>
+      
+        <script src="../../../javascripts/course-cards.js"></script>
+      
+        <script src="../../../javascripts/mermaid-precapture.js"></script>
+      
+        <script src="../../../javascripts/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../javascripts/sidebar-top.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1282 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Один заход — одна домашка">
+      
+      
+      
+        <link rel="canonical" href="https://platonzhuman.github.io/opensource__session__project/notes/da/lecture-02-snizhenie-razmernosti/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Снижение размерности: проекции, PCA, MDS, t-SNE и UMAP - Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/playground.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/service.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mission.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/review.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-shell.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/practice-dock.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/app.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-palette.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/liquid-glass.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/motion.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mssql-local.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-pages.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/lib/codemirror.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/addon/hint/show-hint.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pca-mds-t-sne-umap" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Learning" class="md-header__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Снижение размерности: проекции, PCA, MDS, t-SNE и UMAP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Поделиться" aria-label="Поделиться" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Сегодня
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Записи
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Курсы
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../sandbox/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Практика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../review/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Повторение
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning" class="md-nav__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сегодня
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Записи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../courses/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курсы
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        О чём эта запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные идеи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный разбор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Полный разбор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Зачем снижать размерность
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-digits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Датасет digits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Плохая проекция: два пикселя из 64
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Случайные проекции
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-pca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. PCA: главные компоненты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-mds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. MDS: сохранить попарные расстояния
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-sne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. SNE: распределения расстояний вместо координат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-t-sne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. t-SNE: распределение Стьюдента
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Почему евклидова геометрия может подвести
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-umap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. UMAP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Кластеризация на проекции
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Как выбирать метод
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делает код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формулы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание / практика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что спросят
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pca-mds-t-sne-umap">Снижение размерности: проекции, <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>, MDS, t-SNE и UMAP<a class="headerlink" href="#pca-mds-t-sne-umap" title="Permanent link">&para;</a></h1>
+<h2 id="_1">О чём эта запись<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Лекция о том, как показать многомерные данные на плоскости, не потеряв структуру. В качестве примера взяли датасет рукописных цифр <code>load_digits</code>: 1798 изображений 8×8, то есть векторы из 64 чисел. Сначала попробовали просто выбрать два пикселя — получилось облако без структуры. Затем разобрали линейные проекции: случайные проекции и метод главных компонент. После них — нелинейные методы: многомерное шкалирование, SNE и t-SNE, а также UMAP, который учитывает неевклидовость пространства. В конце полученное двумерное представление кластеризовали <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> и оценили совпадение с истинными цифрами через Adjusted Rand index.</p>
+<h2 id="_2">Главные идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Человек воспринимает мир как минимум девятью измерениями, но объясняющий график почти всегда двумерный; многомерные данные приходится проецировать.</li>
+<li>Проекция на два произвольно выбранных признака — самый простой и самый плохой способ: теряется информация об остальных 62 координатах.</li>
+<li>Случайные проекции заменяют сырые признаки линейными комбинациями; лемма Джонсона–Линденштрауса говорит, что попарные расстояния при этом почти сохраняются.</li>
+<li><abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr> — оптимальная линейная проекция: первая ось идёт вдоль максимального разброса, вторая — вдоль следующего по величине.</li>
+<li>MDS сохраняет попарные расстояния, минимизируя ошибку их искажения, но работает за <span class="arithmatex">\(O(n^2)\)</span>.</li>
+<li>SNE сравнивает не координаты, а распределения расстояний до соседей; t-SNE использует распределение Стьюдента с тяжёлыми хвостами, чтобы одновременно стягивать похожие и расталкивать непохожие точки.</li>
+<li>Евклидова геометрия подводит, когда оси имеют разные единицы или когда пространство искривлено; UMAP пытается это компенсировать.</li>
+<li>Качество кластеризации на проекции оценивают силуэтом (внутренняя метрика) и Adjusted Rand index (сравнение с истинной разметкой).</li>
+</ul>
+<h2 id="_3">Полный разбор<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Зачем снижать размерность<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>Человек получает информацию как минимум через девять каналов: зрение даёт три канала (цвет, яркость, положение), слух — два (частота, громкость), плюс обоняние, вкус, осязание и чувство времени. Данные тоже почти всегда многомерны: у объекта есть десятки признаков, у изображения — тысячи пикселей.</p>
+<p>Но лучший график, который что-то объясняет, — двумерный <code>scatter</code>. На нём видно группы, выбросы, направления. Значит, многомерную выборку нужно «ужать» до двух осей, по возможности сохранив то, что важно: расстояния, соседство, кластеры.</p>
+<p>Формально задача такая: есть точки <span class="arithmatex">\(x_i\in\mathbb R^d\)</span>, где <span class="arithmatex">\(d\)</span> велико (в примере <span class="arithmatex">\(d=64\)</span>). Нужно найти точки <span class="arithmatex">\(y_i\in\mathbb R^2\)</span>, которые отражают структуру исходных данных. Методы отличаются тем, что именно они считают структурой: дисперсию, попарные расстояния или распределение соседей.</p>
+<h3 id="2-digits">2. Датасет digits<a class="headerlink" href="#2-digits" title="Permanent link">&para;</a></h3>
+<p>В sklearn есть игрушечный датасет <code>load_digits</code> — уменьшенный аналог MNIST. В нём 1798 изображений рукописных цифр. Каждое изображение — матрица 8×8, то есть 64 пикселя. (В записи сначала звучало «28×28» — это размер полноценного MNIST; у <code>load_digits</code> картинки 8×8.) В датасете три основных элемента:</p>
+<ul>
+<li><code>data</code> — изображения в виде плоских векторов длины 64;</li>
+<li><code>images</code> — те же изображения матрицами 8×8;</li>
+<li><code>target</code> — метка, какая цифра нарисована (от 0 до 9).</li>
+</ul>
+<p>У «игрушечных» датасетов sklearn обычно есть как минимум <code>data</code> и <code>target</code>: входной вектор и метка <span class="arithmatex">\(y\)</span>, которую положено предсказывать. <code>MNIST</code> считается «исчерпанным»: современные модели распознают его почти идеально, кроме нескольких точек, попавших в выборку случайно. Но для обучения <code>digits</code> удобен: он маленький, быстро считается и наглядно показывает разницу между методами.</p>
+<p>Сначала изображения нарисовали сеткой 5×5:</p>
+<ul>
+<li><code>plt.subplot(5, 5, i + 1)</code> — ячейка номер <code>i+1</code>;</li>
+<li><code>plt.imshow(data.images[i])</code> — матрица как картинка;</li>
+<li><code>plt.title(str(data.target[i]))</code> — подпись, какая это цифра;</li>
+<li><code>figsize</code> задаёт размер, <code>constrained_layout=True</code> не даёт подписям налезать друг на друга.</li>
+</ul>
+<p>Получилась сетка, по которой видно, что это действительно цифры. Дальше задача сложнее: изобразить каждое изображение одной точкой на плоскости и покрасить точки по <code>target</code>. Если структура сохранится, должно получиться примерно 10 кучек — по одной на цифру.</p>
+<h3 id="3-64">3. Плохая проекция: два пикселя из 64<a class="headerlink" href="#3-64" title="Permanent link">&para;</a></h3>
+<p>Самый простой способ — взять два произвольных признака, то есть два пикселя, и нарисовать точки по этим координатам. Формально это проекция: мы оставили две оси из 64, а остальные 62 выбросили.</p>
+<p>Результат — «месиво»: цвета разбросаны, никаких десяти кучек нет. Причина понятна: два конкретных пикселя почти не описывают цифру. Если взять, например, пиксель в левом верхнем углу и пиксель в правом нижнем, они могут быть одинаковыми у разных цифр и разными у одной и той же.</p>
+<p>Проекция — это отображение <span class="arithmatex">\(P:\mathbb R^{64}\to\mathbb R^2\)</span>. Выбор двух координат — частный случай: <span class="arithmatex">\(P(x)=(x_3,x_{25})\)</span>. Такая проекция ничего не знает о том, какие направления важны для разделения классов.</p>
+<h3 id="4">4. Случайные проекции<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>Следующий метод исправляет главный недостаток: вместо сырых признаков берутся две произвольные прямые в 64-мерном пространстве. Каждая прямая задаётся вектором коэффициентов:</p>
+<div class="arithmatex">\[a=(a_1,\dots,a_{64}),\qquad b=(b_1,\dots,b_{64}).\]</div>
+<p>Новые координаты точки — скалярные произведения:</p>
+<div class="arithmatex">\[x_1=\sum_{j=1}^{64}a_j X_j,\qquad x_2=\sum_{j=1}^{64}b_j X_j.\]</div>
+<p>Если вектор <span class="arithmatex">\(a\)</span> имеет единичную длину, это проекция на направление <span class="arithmatex">\(a\)</span>. Коэффициенты берут из генератора случайных чисел, обычно из нормального распределения. Отсюда название — <strong>метод случайных проекций</strong>.</p>
+<p>В sklearn это <code>GaussianRandomProjection</code>. Применение — <code>fit_transform</code>, потому что проекция является преобразованием: она переводит 64-мерные данные в двумерные. Можно сделать <code>fit</code> и <code>transform</code> отдельно, результат будет тот же.</p>
+<p>За методом стоит <strong>лемма Джонсона–Линденштраусса</strong>. Она говорит: для любого набора из <span class="arithmatex">\(n\)</span> точек в <span class="arithmatex">\(\mathbb R^d\)</span> можно найти отображение в пространство размерности <span class="arithmatex">\(m=O(\log n/\varepsilon^2)\)</span> так, что попарные расстояния изменятся не более чем на множитель <span class="arithmatex">\(1\pm\varepsilon\)</span>:</p>
+<div class="arithmatex">\[(1-\varepsilon)\lVert x_i-x_j\rVert^2\le\lVert f(x_i)-f(x_j)\rVert^2\le(1+\varepsilon)\lVert x_i-x_j\rVert^2.\]</div>
+<p>Лемма связывает три вещи: размерность исходного пространства, число точек и точность. Чем больше точек и чем меньше допустимая ошибка, тем больше измерений нужно сохранить. Для 1798 точек и двумерного выхода гарантии леммы уже не идеальны, но метод всё равно работает лучше, чем выбор двух пикселей.</p>
+<p>На картинке после случайной проекции облачка начали «пучковаться»: цвета потихоньку собираются в группы. Это ещё не идеальное разделение, но структура уже видна.</p>
+<p>Случайные проекции — <strong>линейный</strong> метод: новые координаты линейно зависят от старых. Все методы проецирования делят на линейные и нелинейные. К линейным относятся случайные проекции и <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>; к нелинейным — MDS, SNE, t-SNE, UMAP и другие.</p>
+<h3 id="5-pca">5. <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>: главные компоненты<a class="headerlink" href="#5-pca" title="Permanent link">&para;</a></h3>
+<p>Среди линейных проекций оптимален <strong>метод главных компонент</strong> (Principal Component Analysis, <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>). Идея: выбрать ось, вдоль которой точки разнесены сильнее всего. Сильный разброс означает, что точки сильнее всего отличаются друг от друга, а значит, эта ось несёт больше всего информации. Затем выбрать следующую ось, перпендикулярную первой, вдоль которой разброс максимален среди оставшихся направлений, и так далее.</p>
+<p>Аналогия с занятия — «измерение крокодила»: сначала измеряют самое длинное направление, потом следующее по длине. <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr> делает то же самое с облаком точек.</p>
+<p>Формально первая главная компонента — это направление <span class="arithmatex">\(w\)</span>, на котором дисперсия проекций максимальна:</p>
+<div class="arithmatex">\[\max_{\lVert w\rVert=1}\operatorname{Var}(Xw).\]</div>
+<p>Вторая компонента ищется среди направлений, ортогональных первой, и максимизирует оставшуюся дисперсию. В итоге получается новый базис, оси которого упорядочены по убыванию объяснённой дисперсии.</p>
+<p>В sklearn это класс <code>PCA</code> с параметром <code>n_components=2</code>; применяют его через <code>fit_transform</code>, как и любую проекцию. Параметр означает, что оставляем две первые компоненты.</p>
+<p>На <code>digits</code> картинка заметно чище, чем после случайных проекций: жёлтая, фиолетовая и зелёная кучи видны отчётливо. <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr> — оптимальный линейный метод в смысле сохранения дисперсии, но он всё равно линейный: если структура искривлена, он её не развернёт.</p>
+<h3 id="6-mds">6. MDS: сохранить попарные расстояния<a class="headerlink" href="#6-mds" title="Permanent link">&para;</a></h3>
+<p><strong>Многомерное шкалирование</strong> (Multidimensional Scaling, MDS) идёт от другого вопроса: что если важны не координаты, а расстояния между точками?</p>
+<p>Алгоритм:</p>
+<ol>
+<li>Для каждой пары точек исходного пространства считается расстояние <span class="arithmatex">\(d_{ij}\)</span>.</li>
+<li>Точки размещаются на плоскости так, чтобы двумерные расстояния <span class="arithmatex">\(\lVert y_i-y_j\rVert\)</span> были как можно ближе к исходным.</li>
+<li>Минимизируется сумма квадратов ошибок:</li>
+</ol>
+<div class="arithmatex">\[\sum_{i&lt;j}\bigl(d_{ij}-\lVert y_i-y_j\rVert\bigr)^2\to\min.\]</div>
+<p>Точно совместить все расстояния на плоскости нельзя: у двумерного пространства меньше степеней свободы. Поэтому точки приходится сдвигать, чтобы суммарная ошибка была минимальной. Это вариант метрического MDS; в sklearn он называется <code>MDS</code>.</p>
+<p>Минус метода — низкое быстродействие. Он квадратичен по числу точек: нужно хранить и обрабатывать матрицу попарных расстояний <span class="arithmatex">\(n\times n\)</span>, поэтому сложность <span class="arithmatex">\(O(n^2)\)</span>. На занятии считали на подвыборке около 500 точек и всё равно ждали.</p>
+<p>Зато облака классов становятся компактнее и чётче очерчены. MDS лучше сохраняет глобальную структуру, чем <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>, потому что явно работает с расстояниями, а не с дисперсией по осям.</p>
+<p>Данные, с которыми работают методы снижения размерности, называют <strong>многообразием</strong> (manifold). Это топологический объект, который характеризуется расстояниями между точками и их взаимным расположением. Отсюда название модуля <code>manifold</code> в sklearn. Топология — наука о расстояниях и связях: о том, как можно деформировать объект, не разрывая связей между его частями.</p>
+<h3 id="7-sne">7. SNE: распределения расстояний вместо координат<a class="headerlink" href="#7-sne" title="Permanent link">&para;</a></h3>
+<p>MDS медленный, потому что двигает все точки по отдельности. <strong>Стохастическая кодировка соседей</strong> (Stochastic Neighbor Embedding, SNE) идёт от другого: смотрит не на отдельные координаты, а на распределение расстояний до соседей.</p>
+<p>Для каждой точки:</p>
+<ol>
+<li>Считаются расстояния до всех остальных точек.</li>
+<li>Эти расстояния аппроксимируются гауссовым распределением с центром в данной точке.</li>
+<li>Запоминаются параметры распределения — фактически то, насколько широко точка «видит» своих соседей.</li>
+</ol>
+<p>В новом двумерном пространстве точки размещаются так, чтобы распределения расстояний были похожи на исходные. Формально:</p>
+<div class="arithmatex">\[p_{j|i}\propto\exp\left(-\frac{\lVert x_i-x_j\rVert^2}{2\sigma_i^2}\right),\]</div>
+<p>где <span class="arithmatex">\(p_{j|i}\)</span> — вероятность считать точку <span class="arithmatex">\(j\)</span> соседом точки <span class="arithmatex">\(i\)</span> в исходном пространстве, а <span class="arithmatex">\(\sigma_i\)</span> — ширина гауссианы для точки <span class="arithmatex">\(i\)</span>. Аналогично определяется <span class="arithmatex">\(q_{j|i}\)</span> в новом пространстве.</p>
+<p>Чтобы распределения <span class="arithmatex">\(P\)</span> и <span class="arithmatex">\(Q\)</span> были похожи, минимизируют <strong>дивергенцию Кульбака–Лейблера</strong>:</p>
+<div class="arithmatex">\[KL(P\Vert Q)=\sum_{i\ne j}p_{ij}\log\frac{p_{ij}}{q_{ij}}.\]</div>
+<p>KL-дивергенция — стандартный инструмент сравнения распределений. Она равна нулю, когда распределения совпадают, и растёт, когда они расходятся. В машинном обучении она встречается постоянно: в вариационных автокодировщиках, в обучении с подкреплением, в генеративных моделях.</p>
+<p>Проблема SNE — «тонкие хвосты» гауссианы. Она не позволяет одновременно сильно стянуть похожие точки и сильно растащить непохожие: если увеличить ширину, все точки сближаются; если уменьшить, все разлетаются. Нужно распределение с острым максимумом и тяжёлыми хвостами.</p>
+<h3 id="8-t-sne">8. t-SNE: распределение Стьюдента<a class="headerlink" href="#8-t-sne" title="Permanent link">&para;</a></h3>
+<p>Решение — заменить гауссову компоненту в новом пространстве на распределение Стьюдента с одной степенью свободы. Его плотность пропорциональна</p>
+<div class="arithmatex">\[\bigl(1+\lVert y_i-y_j\rVert^2\bigr)^{-1}.\]</div>
+<p>У такого распределения острый пик в нуле и тяжёлые хвосты. Что это даёт:</p>
+<ul>
+<li>похожие точки, у которых расстояние в исходном пространстве мало, в новом оказываются ещё ближе;</li>
+<li>непохожие точки, у которых расстояние велико, оказываются ещё дальше;</li>
+<li>средние расстояния «сжимаются», поэтому кластеры визуально разделяются лучше.</li>
+</ul>
+<p>Получается <strong>t-SNE</strong> — t-distributed Stochastic Neighbor Embedding. Он работает быстро, поэтому обрабатывает весь датасет, без подвыборок. На картинке точки действительно расползаются по кучкам: цвета соответствуют одинаковым цифрам, и структура датасета становится визуально читаемой.</p>
+<p>Важно помнить: t-SNE сохраняет <strong>локальную</strong> структуру, а не глобальные расстояния. Расстояние между двумя далёкими кластерами на картинке может не иметь смысла. Размеры кластеров тоже могут искажаться. t-SNE — инструмент визуализации, а не точного измерения расстояний.</p>
+<h3 id="9">9. Почему евклидова геометрия может подвести<a class="headerlink" href="#9" title="Permanent link">&para;</a></h3>
+<p>Все расстояния выше считаются в предположении, что пространство «плоское», евклидово, а по каждой оси — одни и те же единицы измерения.</p>
+<p>Пример со сферой. Возьмём равносторонний треугольник на поверхности Земли: вершина на северном полюсе, две другие — на экваторе, стороны по 10 000 км. Все три угла получаются по 90°, а сумма углов — 270°, а не 180°. Значит, на сфере привычная школьная геометрия не работает.</p>
+<p>«Волшебная грань» здесь — соотношение размера фигуры и радиуса кривизны. Пока треугольник много меньше радиуса Земли, сумма углов близка к 180°, и кривизной можно пренебречь. Если размер сравним с радиусом, кривизну нужно учитывать.</p>
+<p>Для данных это звучит так: если вдоль одной оси метры, вдоль другой секунды, а вдоль третьей килограммы, единой евклидовой метрики не существует. Нельзя сказать, что «один метр равен одной секунде». Нужно либо нормировать оси, либо использовать метод, который учитывает разные масштабы и кривизну.</p>
+<p>t-SNE предполагает евклидово пространство с одинаковыми осями. Для таблиц с разнородными единицами это может давать искажённую картину.</p>
+<h3 id="10-umap">10. UMAP<a class="headerlink" href="#10-umap" title="Permanent link">&para;</a></h3>
+<p><strong>UMAP</strong> (Uniform Manifold Approximation and Projection) считает расстояния хитрее. Для близких точек он использует обычную евклидову геометрию, где сумма углов треугольника 180°. Для далёких — оценивает кривизну и считает расстояние «по сфере», где сумма углов может быть 270°. Это позволяет компенсировать разные масштабы и диапазоны осей, когда датасет не является евклидовым.</p>
+<p>В sklearn метода нет, он живёт в отдельной библиотеке <code>umap-learn</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">umap.umap_</span><span class="w"> </span><span class="kn">import</span> <span class="n">UMAP</span>
+</code></pre></div>
+<p>У метода много гиперпараметров, но на <code>digits</code> он работает неплохо с настройками по умолчанию. Преподаватель предупредил: на других датасетах качество может быть «так себе», параметры стоит проверять. Считает UMAP чуть дольше, чем t-SNE.</p>
+<p>Код тот же, что и для t-SNE:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">tr</span> <span class="o">=</span> <span class="n">UMAP</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">data</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</code></pre></div>
+<p><code>n_components=2</code> — размерность выхода. <code>fit_transform</code> обучает проекцию и применяет её. Результат визуализируется <code>scatter</code> с цветом по <code>target</code>.</p>
+<h3 id="11">11. Кластеризация на проекции<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p>Двумерное представление хочется превратить в кластеры. Для этого используют <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> — метод без учителя. Исходная разметка <code>target</code> при этом не используется: она нужна только для проверки.</p>
+<p>Код из ноутбука:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_digits</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">adjusted_rand_score</span><span class="p">,</span> <span class="n">silhouette_score</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBSCAN</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="mi">9</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.manifold</span><span class="w"> </span><span class="kn">import</span> <span class="n">TSNE</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">tr</span><span class="o">=</span><span class="n">TSNE</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">x</span><span class="o">=</span><span class="n">tr</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">data</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">sopt</span><span class="o">=-</span><span class="mi">1</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">)):</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>  <span class="n">clf</span><span class="o">=</span><span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>  <span class="n">c</span><span class="o">=</span><span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>  <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span><span class="o">&gt;</span><span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="k">if</span> <span class="n">s</span><span class="o">&gt;</span><span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>      <span class="n">sopt</span><span class="o">=</span><span class="n">s</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>      <span class="n">epsopt</span><span class="o">=</span><span class="n">eps</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>      <span class="n">copt</span><span class="o">=</span><span class="n">c</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">target</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">copt</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="nb">print</span><span class="p">(</span><span class="n">adjusted_rand_score</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">target</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">copt</span><span class="p">))</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>Разбор:</p>
+<ul>
+<li><code>TSNE(n_components=2)</code> сжимает 64 признака до двух координат.</li>
+<li><code>fit_transform(data.data[:-1])</code> применяет t-SNE ко всем изображениям, кроме последнего. Срез <code>[:-1]</code> отбрасывает один объект; вероятно, так было удобнее на занятии. В результате остаётся 1797 точек, а не 1798.</li>
+<li><code>np.linspace(1, 100, 20)</code> — 20 значений <code>eps</code> от 1 до 100.</li>
+<li><code>DBSCAN(eps=eps).fit_predict(x)</code> возвращает метки кластеров; шум получает <code>-1</code>.</li>
+<li><code>silhouette_score(x, c)</code> считает силуэт. Важно: метка <code>-1</code> считается отдельным кластером, поэтому метрика включает шум и может искажать картину.</li>
+<li>Запоминаются лучший <code>eps</code> и метки <code>copt</code>.</li>
+<li>Слева рисуется исходная разметка <code>target</code>, справа — найденные кластеры.</li>
+<li><code>adjusted_rand_score</code> сравнивает две разметки.</li>
+</ul>
+<p><code>Adjusted Rand index</code> (ARI) измеряет совпадение двух разбиений с поправкой на случайность:</p>
+<ul>
+<li>1 — разметки идентичны;</li>
+<li>около 0 — совпадение случайно;</li>
+<li>отрицательное значение — хуже случайного.</li>
+</ul>
+<p>На занятии получалось примерно 8–9 кластеров из 10: близкие цифры вроде 3, 8 и 9 частично сливались. Но картинки похожи, а ARI заметно больше нуля, значит, кластеризация осмысленна.</p>
+<p>В ячейке есть две ловушки, о которых стоит помнить:</p>
+<ol>
+<li>Переменная <code>data</code> нигде не создана. Перед запуском нужно выполнить <code>data = load_digits()</code>, иначе будет <code>NameError</code>.</li>
+<li><code>data.data[:-1]</code> и <code>data.target[:-1]</code> должны иметь одинаковую длину. Здесь это так, потому что оба срезают последний элемент.</li>
+</ol>
+<h3 id="12">12. Как выбирать метод<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<p>Короткая сводка:</p>
+<ul>
+<li><strong>Случайные проекции</strong> — быстрый линейный метод, хорош как базовая линия.</li>
+<li><strong><abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr></strong> — оптимальная линейная проекция по дисперсии, интерпретируемые оси, работает быстро.</li>
+<li><strong>MDS</strong> — сохраняет попарные расстояния, но квадратичен по времени; хорош для небольших выборок.</li>
+<li><strong>t-SNE</strong> — лучший для визуализации локальной структуры, но не сохраняет глобальные расстояния.</li>
+<li><strong>UMAP</strong> — похож на t-SNE, но лучше учитывает неевклидовость и разные масштабы; требует отдельной библиотеки.</li>
+</ul>
+<p>Ни один метод не является «правильным» без задачи. Для визуализации кластеров — t-SNE или UMAP. Для сжатия признаков перед моделью — <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>. Для анализа расстояний на малой выборке — MDS.</p>
+<h2 id="_4">Код<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Перед запуском ячейки с t-SNE нужно создать <code>data</code>; в ноутбуке эта строка пропущена:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_digits</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">data</span> <span class="o">=</span> <span class="n">load_digits</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_digits</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">adjusted_rand_score</span><span class="p">,</span> <span class="n">silhouette_score</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBSCAN</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="mi">9</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.manifold</span><span class="w"> </span><span class="kn">import</span> <span class="n">TSNE</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">tr</span><span class="o">=</span><span class="n">TSNE</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">x</span><span class="o">=</span><span class="n">tr</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">data</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">sopt</span><span class="o">=-</span><span class="mi">1</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">)):</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>  <span class="n">clf</span><span class="o">=</span><span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>  <span class="n">c</span><span class="o">=</span><span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>  <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span><span class="o">&gt;</span><span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="k">if</span> <span class="n">s</span><span class="o">&gt;</span><span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>      <span class="n">sopt</span><span class="o">=</span><span class="n">s</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>      <span class="n">epsopt</span><span class="o">=</span><span class="n">eps</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>      <span class="n">copt</span><span class="o">=</span><span class="n">c</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">target</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">copt</span><span class="p">)</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="nb">print</span><span class="p">(</span><span class="n">adjusted_rand_score</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">target</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">copt</span><span class="p">))</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_digits</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">6</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">umap.umap_</span><span class="w"> </span><span class="kn">import</span> <span class="n">UMAP</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">tr</span><span class="o">=</span><span class="n">UMAP</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">x</span><span class="o">=</span><span class="n">tr</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">data</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span><span class="n">x</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">target</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="_5">Что делает код<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><strong>Подготовка.</strong> <code>load_digits()</code> возвращает объект с полями <code>data</code>, <code>images</code>, <code>target</code>. В ноутбуке строка <code>data = load_digits()</code> пропущена, поэтому ячейка с t-SNE без неё падает. Это не ошибка метода, а пропущенная подготовка.</p>
+<p><strong>Фигура.</strong> <code>plt.figure(figsize=(9,9), constrained_layout=True)</code> создаёт квадратную фигуру 9×9 дюймов. <code>constrained_layout</code> автоматически раздвигает подграфики, чтобы подписи не налезали.</p>
+<p><strong>t-SNE.</strong> <code>TSNE(n_components=2)</code> создаёт преобразование в двумерное пространство. <code>fit_transform(data.data[:-1])</code> обучает его на всех изображениях, кроме последнего, и возвращает матрицу <code>x</code> размера <code>1797×2</code>. t-SNE стохастичен: при разных запусках картинка может немного отличаться.</p>
+<p><strong>Подбор <code>eps</code>.</strong> <code>np.linspace(1, 100, 20)</code> даёт 20 значений от 1 до 100. Для каждого создаётся <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>, считаются метки. Если кластеров больше одного, считается силуэт. Лучшее значение сохраняется в <code>sopt</code>, <code>epsopt</code>, <code>copt</code>. Переменная <code>sopt</code> инициализирована <code>-1</code>, потому что силуэт не может быть меньше <code>-1</code>.</p>
+<p><strong>Графики.</strong> <code>plt.subplot(1,2,1)</code> — левая половина фигуры, <code>plt.subplot(1,2,2)</code> — правая. Слева цвет задаётся истинными метками <code>data.target[:-1]</code>, справа — найденными <code>copt</code>. Сравнение двух картинок показывает, насколько кластеры совпали с цифрами.</p>
+<p><strong>ARI.</strong> <code>adjusted_rand_score</code> принимает две разметки одинаковой длины и возвращает число от −1 до 1. Единица означает полное совпадение, ноль — случайное, отрицательное — хуже случайного.</p>
+<p><strong>UMAP.</strong> <code>UMAP(n_components=2)</code> создаёт проекцию, <code>fit_transform</code> применяет её. Синтаксис совпадает с t-SNE, поэтому замена метода сводится к замене класса. <code>umap-learn</code> нужно установить отдельно: <code>pip install umap-learn</code>.</p>
+<h2 id="_6">Формулы<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Формула</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Линейная проекция</td>
+<td><span class="arithmatex">\(x_1=\sum_j a_jX_j,\quad x_2=\sum_j b_jX_j\)</span></td>
+<td>Новые координаты как скалярные произведения</td>
+</tr>
+<tr>
+<td>Лемма Джонсона–Линденштраусса</td>
+<td><span class="arithmatex">\((1-\varepsilon)\lVert x_i-x_j\rVert^2\le\lVert f(x_i)-f(x_j)\rVert^2\le(1+\varepsilon)\lVert x_i-x_j\rVert^2\)</span></td>
+<td>Попарные расстояния почти сохраняются при снижении размерности</td>
+</tr>
+<tr>
+<td>Задача <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr></td>
+<td><span class="arithmatex">\(\max_{\lVert w\rVert=1}\operatorname{Var}(Xw)\)</span></td>
+<td>Первая ось — направление максимального разброса</td>
+</tr>
+<tr>
+<td>Стресс MDS</td>
+<td><span class="arithmatex">\(\sum_{i&lt;j}\bigl(d_{ij}-\lVert y_i-y_j\rVert\bigr)^2\)</span></td>
+<td>Суммарная ошибка искажения расстояний</td>
+</tr>
+<tr>
+<td>SNE, исходное пространство</td>
+<td><span class="arithmatex">\(p_{j\mid i}\propto\exp\left(-\dfrac{\lVert x_i-x_j\rVert^2}{2\sigma_i^2}\right)\)</span></td>
+<td>Вероятность соседства в исходных координатах</td>
+</tr>
+<tr>
+<td>KL-дивергенция</td>
+<td><span class="arithmatex">\(KL(P\Vert Q)=\sum_{i\ne j}p_{ij}\log\dfrac{p_{ij}}{q_{ij}}\)</span></td>
+<td>Насколько распределения <span class="arithmatex">\(P\)</span> и <span class="arithmatex">\(Q\)</span> расходятся</td>
+</tr>
+<tr>
+<td>Ядро t-SNE</td>
+<td><span class="arithmatex">\(\bigl(1+\lVert y_i-y_j\rVert^2\bigr)^{-1}\)</span></td>
+<td>Тяжёлые хвосты распределения Стьюдента</td>
+</tr>
+<tr>
+<td>Коэффициент силуэта</td>
+<td><span class="arithmatex">\(s=\dfrac{b-a}{\max(a,b)}\)</span></td>
+<td>Плотность и отделённость кластера</td>
+</tr>
+<tr>
+<td>Adjusted Rand index</td>
+<td><span class="arithmatex">\(\mathrm{ARI}=\dfrac{RI-\mathbb E[RI]}{\max RI-\mathbb E[RI]}\)</span></td>
+<td>Совпадение разметок с поправкой на случайность</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">Задание / практика<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>Используя представление, полученное нелинейным методом (t-SNE или UMAP), нужно было:</p>
+<ol>
+<li>Кластеризовать точки <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>.</li>
+<li>Подобрать <code>eps</code> по коэффициенту силуэта.</li>
+<li>Посчитать <code>adjusted_rand_score</code> полученных меток относительно <code>target</code> и вывести число кластеров.</li>
+<li>Построить картинку: слева — своя кластеризация, справа — исходная разметка.</li>
+<li>Скинуть код и результат в чат.</li>
+</ol>
+<p>Пустая ячейка в ноутбуке оставлена под это решение: заменить <code>TSNE</code> на <code>UMAP</code> или наоборот и дописать кластеризацию с метриками.</p>
+<p>Дополнительно можно было сравнить:</p>
+<ul>
+<li>сколько кластеров находит <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> после t-SNE и после UMAP;</li>
+<li>как меняется ARI при изменении <code>eps</code>;</li>
+<li>какие цифры сливаются чаще всего (на занятии — 3, 8 и 9).</li>
+</ul>
+<h2 id="_8">Что спросят<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><strong>1. Зачем снижать размерность?</strong>
+Чтобы изобразить многомерные данные на плоскости и увидеть структуру: кластеры, выбросы, соседство. Человек лучше всего воспринимает двумерные графики.</p>
+<p><strong>2. Чем плоха проекция на два произвольных признака?</strong>
+Она выбрасывает остальные 62 координаты и не учитывает, какие направления важны. Два конкретных пикселя могут почти не различать цифры.</p>
+<p><strong>3. В чём идея случайных проекций?</strong>
+Взять две случайные прямые в исходном пространстве и спроецировать точки на них. По лемме Джонсона–Линденштраусса попарные расстояния при этом почти сохраняются.</p>
+<p><strong>4. Чем <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr> лучше случайных проекций?</strong>
+<abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr> выбирает оси не случайно, а вдоль максимального разброса. Это оптимальная линейная проекция по сохранённой дисперсии.</p>
+<p><strong>5. Как работает MDS?</strong>
+Считает попарные расстояния в исходном пространстве и размещает точки на плоскости так, чтобы двумерные расстояния были как можно ближе к исходным. Минимизирует сумму квадратов ошибок.</p>
+<p><strong>6. Зачем в t-SNE распределение Стьюдента?</strong>
+У него тяжёлые хвосты и острый пик. Это позволяет одновременно стягивать похожие точки и расталкивать непохожие, чего не даёт гауссиана с тонкими хвостами.</p>
+<p><strong>7. Почему евклидова геометрия может не подойти?</strong>
+Если оси имеют разные единицы измерения или пространство искривлено, единой евклидовой метрики нет. Пример — треугольник на сфере с суммой углов 270°.</p>
+<p><strong>8. Что такое Adjusted Rand index?</strong>
+Метрика совпадения двух разметок с поправкой на случайность. 1 — полное совпадение, 0 — случайное, отрицательное — хуже случайного.</p>
+<h2 id="_9">Связи<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>С предыдущей темой:</strong> EDA и типы признаков. Здесь признаки уже числовые и многомерные, поэтому вместо гистограмм используется проекция.</li>
+<li><strong>С практикой 4 и 5:</strong> кластеризация <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>, силуэт и ARI применяются к двумерному представлению; методы кластеризации выбираются под форму данных.</li>
+<li><strong>С машинным обучением:</strong> <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr> — базовое сжатие признаков, t-SNE и UMAP — визуализация эмбеддингов, KL-дивергенция — основа вариационных моделей.</li>
+<li><strong>В домашках:</strong> визуализация многомерных таблиц, проверка кластеризации, анализ эмбеддингов текстов и изображений.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Личный тренажёр для домашек
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "header.autohide"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax-loader.js"></script>
+      
+        <script src="../../../javascripts/a11y.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/lib/codemirror.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/sql/sql.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/python/python.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/closebrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/hint/show-hint.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/comment/comment.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/display/placeholder.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/selection/active-line.js"></script>
+      
+        <script src="../../../javascripts/sql-playground.js"></script>
+      
+        <script src="../../../javascripts/mssql-local.js"></script>
+      
+        <script src="../../../javascripts/igu-sandbox.js"></script>
+      
+        <script src="../../../javascripts/content-layer.js"></script>
+      
+        <script src="../../../javascripts/quiz.js"></script>
+      
+        <script src="../../../javascripts/mission.js"></script>
+      
+        <script src="../../../javascripts/review.js"></script>
+      
+        <script src="../../../javascripts/course-shell.js"></script>
+      
+        <script src="../../../javascripts/practice-dock.js"></script>
+      
+        <script src="../../../javascripts/sandbox-tabs.js"></script>
+      
+        <script src="../../../javascripts/audio-seek.js"></script>
+      
+        <script src="../../../javascripts/motion.js"></script>
+      
+        <script src="../../../javascripts/course-cards.js"></script>
+      
+        <script src="../../../javascripts/mermaid-precapture.js"></script>
+      
+        <script src="../../../javascripts/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../javascripts/sidebar-top.js"></script>
+      
+    
+  </body>
+</html>

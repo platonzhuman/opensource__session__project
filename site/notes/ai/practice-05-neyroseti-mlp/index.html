@@ -1,0 +1,1254 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Один заход — одна домашка">
+      
+      
+      
+        <link rel="canonical" href="https://platonzhuman.github.io/opensource__session__project/notes/ai/practice-05-neyroseti-mlp/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Нейронные сети: MLP, градиентный спуск и обратное распространение - Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/playground.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/service.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mission.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/review.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-shell.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/practice-dock.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/app.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-palette.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/liquid-glass.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/motion.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mssql-local.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-pages.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/lib/codemirror.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/addon/hint/show-hint.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mlp" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Learning" class="md-header__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Нейронные сети: MLP, градиентный спуск и обратное распространение
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Поделиться" aria-label="Поделиться" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Сегодня
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Записи
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Курсы
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../sandbox/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Практика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../review/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Повторение
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning" class="md-nav__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сегодня
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Записи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../courses/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курсы
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        О чём эта запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные идеи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный разбор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Полный разбор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Полносвязная сеть и сколько в ней параметров
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Датасет и первый классификатор
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Один нейрон, два нейрона и точность 100%
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Теорема Колмогорова–Арнольда и размеры слоёв
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Сколько параметров можно себе позволить
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Дистилляция, или удаление лишних связей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Почему у сети много правильных ответов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Задание: перебор размеров слоёв
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Градиентный спуск для одной переменной
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Градиентный спуск для двух переменных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Обратное распространение ошибки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-mse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Почему сигмоида с MSE не обучается
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-pytorch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Тот же спуск в PyTorch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Проклятие размерности
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делает код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формулы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание / практика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что спросят
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mlp">Нейронные сети: MLP, градиентный спуск и обратное распространение<a class="headerlink" href="#mlp" title="Permanent link">&para;</a></h1>
+<h2 id="_1">О чём эта запись<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Занятие начинается с самой простой нейронной архитектуры — полносвязной сети — и подсчёта её свободных параметров: на нейрон нужно <span class="arithmatex">\(n+1\)</span> число, а на сеть из нескольких слоёв — сумма произведений. Затем на датасете <code>res_oval.dat</code> обучается <code>MLPClassifier</code>, и выясняется, что один нейрон не может описать кольцевую область, а точность на обучающей выборке при этом равна единице. После этого разбирается, откуда берутся коэффициенты: ручной градиентный спуск для одной и двух переменных, проблема выбора скорости обучения, требование гладкости функции потерь и метод обратного распространения ошибки. В конце тот же спуск повторяется в PyTorch через <code>requires_grad</code> и <code>backward()</code>, а завершается занятие разговором о проклятии размерности.</p>
+<h2 id="_2">Главные идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Нейрон считает взвешенную сумму входов плюс смещение: <span class="arithmatex">\(z=\sum w_i x_i+b\)</span>. На один нейрон нужно <span class="arithmatex">\(n+1\)</span> параметров, на слой — <span class="arithmatex">\((n+1)\cdot k\)</span>.</li>
+<li>Полносвязная сеть соединяет каждый выход предыдущего слоя с каждым нейроном следующего; число параметров растёт быстро, поэтому размеры слоёв — главный гиперпараметр.</li>
+<li>Ориентиры для размеров дают теорема Колмогорова–Арнольда (<span class="arithmatex">\(n^2\)</span> и <span class="arithmatex">\(2n+1\)</span>) и правило «число параметров не больше числа объектов»; иначе система недоопределена.</li>
+<li><code>score</code> на обучающей выборке ничего не доказывает: сеть может идеально запомнить данные и при этом плохо разделять классы.</li>
+<li>Градиентный спуск делает шаг против градиента: <span class="arithmatex">\(w_{k+1}=w_k-\alpha\nabla f(w_k)\)</span>. Для функции нескольких переменных считаются частные производные, а вектор из них — градиент. Слишком большая <span class="arithmatex">\(\alpha\)</span> перепрыгивает минимум, слишком маленькая — почти не двигается.</li>
+<li>Обратное распространение — это правило цепочки: производные перемножаются вдоль последовательного пути и складываются, если путей несколько.</li>
+<li>Функция потерь должна быть гладкой, а её производная — не обращаться в ноль вне минимума; поэтому сигмоида на выходе вместе с MSE обучается плохо.</li>
+<li>Один и тот же результат сети может достигаться разными наборами весов: нейроны слоя можно переставить, если соответственно переставить веса следующего слоя.</li>
+</ul>
+<h2 id="_3">Полный разбор<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Полносвязная сеть и сколько в ней параметров<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>Самая простая архитектура — <strong>полносвязная нейронная сеть</strong> (fully connected). Входные данные подаются на слой нейронов. Каждый нейрон умножает каждый вход на свой коэффициент, складывает произведения и добавляет смещение:</p>
+<div class="arithmatex">\[z=\sum_{i=1}^{n} w_i x_i+b.\]</div>
+<p>Если входов четыре, то на один нейрон нужно четыре веса и одно смещение, то есть пять параметров. На три нейрона — пятнадцать. Именно этот вопрос задаётся первым: сколько свободных коэффициентов в сети, где четыре входа и три нейрона. Ответ 15, а не 12 и не 4: смещение есть у каждого нейрона.</p>
+<p>Дальше к первому слою добавляется второй. Выходы всех нейронов первого слоя подаются на вход каждого нейрона второго. Если в первом слое три нейрона, то на каждый нейрон второго слоя приходит три входа, значит, нужно <span class="arithmatex">\(3+1=4\)</span> параметра, а на три нейрона — 12. Наконец, если поставить один выходной нейрон, ему нужно <span class="arithmatex">\(3+1=4\)</span> параметра. Итого <span class="arithmatex">\(15+12+4=31\)</span>.</p>
+<p>Смысл подсчёта простой: если найти эти 31 число, сеть начнёт решать задачу. Количество параметров — это количество неизвестных, которые подбираются при обучении.</p>
+<h3 id="2">2. Датасет и первый классификатор<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>Практика начинается с файла <code>files/res_oval.dat</code>. В нём три столбца: две координаты точки <span class="arithmatex">\(x\)</span> и <span class="arithmatex">\(y\)</span> и цвет — класс 0 или 1. Файл читается построчно, каждая строка разбивается по пробелам, числа переводятся в <code>float</code> и собираются в массив NumPy. Затем <code>plt.scatter(d[:, 0], d[:, 1], c=d[:, 2])</code> рисует точки: первый столбец — координата по горизонтали, второй — по вертикали, цвет берётся из третьего столбца. Запись <code>d[:, 0]</code> означает «все строки первого столбца»: двоеточие перед запятой как раз это и означает.</p>
+<p>Классификатор — <code>MLPClassifier(hidden_layer_sizes=(40, 40))</code>. Это многослойный перцептрон, который моделирует полносвязную сеть: два скрытых слоя по 40 нейронов, выход каждого нейрона идёт на вход каждого нейрона следующего слоя. <code>fit(d[:, :2], d[:, 2])</code> обучает сеть: по данным подбираются все коэффициенты. <code>predict(d[:, :2])</code> прогоняет данные через сеть и возвращает ответы. <code>pp.scatter(..., c=yp)</code> раскрашивает точки по предсказаниям, и видно, какую область сеть отдала каждому классу.</p>
+<p>В записи отдельно оговаривается, что обучение идёт на всём датасете сразу и это неправильно: часть данных нужно отложить для проверки, иначе нельзя понять, работает модель или запомнила. Но на этом занятии про разделение выборок временно забывают, чтобы сосредоточиться на архитектуре.</p>
+<h3 id="3-100">3. Один нейрон, два нейрона и точность 100%<a class="headerlink" href="#3-100" title="Permanent link">&para;</a></h3>
+<p>Сначала ставится один нейрон в скрытом слое. Он умеет провести только одну разделяющую плоскость: слева должно оказаться побольше нулей, справа — побольше единиц. Для кольцевого датасета этого мало, и плоскость ложится почти произвольно. На картинке появляется большое тёмное окно, которое не соответствует форме классов.</p>
+<p>При этом <code>clf.score(d[:, :2], d[:, 2])</code> может показать 1.0. Это важный момент: <strong>accuracy на обучающей выборке ничего не доказывает</strong>. Сеть подбирала коэффициенты по этим же точкам и может идеально под них подстроиться. «Продавать» модель по такой цифре нельзя. Для сети <code>(40, 40)</code> в ноутбуке accuracy на обучении равна 0.9711 — цифра высокая, хотя картинка областей далека от идеала.</p>
+<p>Два нейрона дают уже два сечения. Двумя линиями можно грубо очертить кольцевую область, и картинка становится ближе к правде. Дальше размеры подбираются по теоретическим ориентирам.</p>
+<h3 id="4">4. Теорема Колмогорова–Арнольда и размеры слоёв<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>В записи приводится ориентир: для <span class="arithmatex">\(n\)</span>-мерного входа на первом скрытом слое должно быть порядка <span class="arithmatex">\(n^2\)</span> нейронов, а на втором — <span class="arithmatex">\(2n+1\)</span>. Для двумерного датасета это 4 нейрона на первом слое и 5 на втором. Если поставить 4, появляется что-то похожее на круг; если добавить 5, форма становится аккуратнее.</p>
+<p>Строго говоря, теорема Колмогорова–Арнольда утверждает, что любую непрерывную функцию нескольких переменных можно представить суперпозицией функций одной переменной. Конкретные числа <span class="arithmatex">\(n^2\)</span> и <span class="arithmatex">\(2n+1\)</span> — это педагогический ориентир из лекции, а не готовая формула для любой задачи. Теорема также ничего не говорит о том, какая нужна функция активации. В записи отмечается, что у <code>MLPClassifier</code> активация ступенчатая, «прямоугольная»; в современных версиях sklearn по умолчанию используется ReLU, поэтому на практике форма границы зависит от версии и параметров.</p>
+<p>Дальше возникает главный практический вопрос: сколько нейронов ставить. Готового ответа нет, это <strong>гиперпараметры</strong>, которые подбирают. Самый простой подход — поставить побольше, но здесь вступает ограничение по числу параметров.</p>
+<h3 id="5">5. Сколько параметров можно себе позволить<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>В датасете порядка 10 тысяч строк. Каждая строка — это одно «уравнение», которое сеть должна удовлетворить. Если неизвестных параметров больше, чем уравнений, система недоопределена: решений много, и обучение разваливается на произвол. Поэтому ориентир такой: число параметров должно быть порядка числа объектов или меньше.</p>
+<p>Отсюда следуют границы. На первый слой с двумя входами на каждый нейрон нужно три параметра. Чтобы уложиться в 10 тысяч, нейронов не может быть больше примерно 3333. Но тогда на второй слой, куда приходит 3333 выхода, остаётся всего около трёх нейронов — сеть получается странной. Разумнее взять около сотни нейронов на слой.</p>
+<p>Посчитаем сеть <span class="arithmatex">\(100 \to 100 \to 1\)</span>. Первый слой: <span class="arithmatex">\((2+1)\cdot100=300\)</span> параметров. Второй: <span class="arithmatex">\((100+1)\cdot100=10\,100\)</span>. Выходной: <span class="arithmatex">\(100+1=101\)</span>. Итого <span class="arithmatex">\(10\,501\)</span> — примерно столько же, сколько объектов. В ноутбуке для <code>MLPClassifier(hidden_layer_sizes=(40, 40))</code> получается <span class="arithmatex">\(120+1640+82=1842\)</span>: выходных параметров 82, потому что при бинарной классификации у сети два выхода, по одному на класс.</p>
+<h3 id="6">6. Дистилляция, или удаление лишних связей<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p>Когда сеть обучена, её можно облегчить. Для этого смотрят на коэффициенты и выбирают те, что меньше всего по модулю, то есть почти не влияют на результат. Их приравнивают к нулю, а соответствующие связи удаляют. Вычислений становится меньше, ответ — быстрее, но точность может немного упасть.</p>
+<p>В записи этот приём назван <strong>дистилляцией</strong>. Строго говоря, в машинном обучении дистилляция — это передача знаний от большой модели к маленькой, а описанное удаление весов называется <strong>прунингом</strong> (pruning, прореживание). В <code>MLPClassifier</code> такого механизма нет; его пробуют позже, в TensorFlow или PyTorch.</p>
+<h3 id="7">7. Почему у сети много правильных ответов<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<p>У полносвязной сети есть симметрия. Представим слой из нескольких нейронов. Если поменять два нейрона местами и одновременно поменять местами соответствующие веса в следующем слое, ответ сети не изменится ни в одной точке. Количество нейронов то же, вычисления те же, а наборы коэффициентов разные.</p>
+<p>Отсюда важный вывод: <strong>один и тот же результат достигается разными весами</strong>. Когда вы подбираете архитектуру и получаете «свои» коэффициенты, это не единственно верное решение. Поэтому результаты у разных студентов отличаются, и это нормально.</p>
+<h3 id="8">8. Задание: перебор размеров слоёв<a class="headerlink" href="#8" title="Permanent link">&para;</a></h3>
+<p>Нужно подобрать размеры скрытых слоёв так, чтобы <code>score</code> был максимален. Перебирать через единицу слишком долго, поэтому берут разумный шаг. Ориентиры: минимум 4 нейрона, максимум порядка 50 — выше не позволяют ни теорема, ни ограничение по числу параметров.</p>
+<p>Схема работы: обучить сеть, посчитать <code>score</code>, запомнить лучший классификатор (удобно через <code>copy.deepcopy</code>) и в конце выбрать размеры, при которых точность лучшая. Присылать можно несколько решений, но проверяется последнее. Картинка с разделяющими областями и найденные размеры — обязательная часть результата.</p>
+<h3 id="9">9. Градиентный спуск для одной переменной<a class="headerlink" href="#9" title="Permanent link">&para;</a></h3>
+<p>Обучение сети — это поиск минимума <strong>функции потерь</strong>. Минимум ищут итеративно: коэффициенты инициализируют случайно и шагами спускаются туда, где функция меньше.</p>
+<p>Направление шага задаёт производная. Если <span class="arithmatex">\(f'(v)&gt;0\)</span>, функция растёт, и идти надо в противоположную сторону. Если <span class="arithmatex">\(f'(v)&lt;0\)</span>, функция убывает, и двигаться надо в сторону роста <span class="arithmatex">\(v\)</span>. Поэтому производную берут с обратным знаком. Длина шага — <strong>скорость обучения</strong> <span class="arithmatex">\(\alpha\)</span>, обычно от <span class="arithmatex">\(10^{-2}\)</span> до <span class="arithmatex">\(10^{-6}\)</span>.</p>
+<p>Правило обновления:</p>
+<div class="arithmatex">\[v_{k+1}=v_k-\alpha f'(v_k).\]</div>
+<p>Разбирается функция <span class="arithmatex">\(f(x)=(x-5)^2\)</span>. Она неотрицательна, минимум равен нулю при <span class="arithmatex">\(x=5\)</span>, производная <span class="arithmatex">\(f'(x)=2(x-5)\)</span>. В коде старт из <span class="arithmatex">\(x=10\)</span>, <span class="arithmatex">\(\alpha=10^{-2}\)</span>, остановка при <span class="arithmatex">\(|x-5|&lt;10^{-4}\)</span>. Получается 535 шагов. Если увеличить <span class="arithmatex">\(\alpha\)</span> до <span class="arithmatex">\(0.1\)</span>, получается 48 шагов. Если взять слишком маленькую <span class="arithmatex">\(\alpha\)</span>, шагов будет очень много; если слишком большую — точка будет проскакивать минимум и может не сойтись за отведённый лимит.</p>
+<p>Когда производная обращается в ноль, шаги прекращаются сами: в минимуме сдвигаться некуда. <code>break</code> выходит из цикла, не дожидаясь лимита в 1000 итераций; лимит страхует от зацикливания.</p>
+<h3 id="10">10. Градиентный спуск для двух переменных<a class="headerlink" href="#10" title="Permanent link">&para;</a></h3>
+<p>Теперь функция <span class="arithmatex">\(F(x,y)=(x-5)^2+(y-7)^2\)</span>. Минимум — в точке <span class="arithmatex">\((5,7)\)</span>: функция неотрицательна, ноль достигается, когда обе координаты равны нужным значениям. Для функции нескольких переменных считаются <strong>частные производные</strong>: при дифференцировании по <span class="arithmatex">\(x\)</span> величина <span class="arithmatex">\(y\)</span> считается константой, и наоборот.</p>
+<div class="arithmatex">\[\frac{\partial F}{\partial x}=2(x-5), \qquad \frac{\partial F}{\partial y}=2(y-7).\]</div>
+<p>Вектор из частных производных называется <strong>градиентом</strong>:</p>
+<div class="arithmatex">\[\nabla F=\left(\frac{\partial F}{\partial x},\frac{\partial F}{\partial y}\right).\]</div>
+<p>Шаг делается сразу по обеим координатам:</p>
+<div class="arithmatex">\[x_{k+1}=x_k-\alpha\frac{\partial F}{\partial x}, \qquad y_{k+1}=y_k-\alpha\frac{\partial F}{\partial y}.\]</div>
+<p>В коде старт из <span class="arithmatex">\((10,10)\)</span>, <span class="arithmatex">\(\alpha=0.1\)</span>, выход по условию, что обе координаты подошли к <span class="arithmatex">\((5,7)\)</span> с точностью <span class="arithmatex">\(10^{-4}\)</span>. Получается 48 шагов. При меньшей <span class="arithmatex">\(\alpha=0.01\)</span> в записи называется около 301 шага; это ожидаемо, потому что шаг короче. На картинке компоненты рисуются разными маркерами — кружками и квадратиками.</p>
+<p>Чтобы спуск сходился, функция потерь должна быть <strong>гладкой</strong>: производная должна существовать везде, без резких скачков. Кроме того, производная не должна обращаться в ноль нигде, кроме точки минимума, иначе спуск застрянет на плато.</p>
+<h3 id="11">11. Обратное распространение ошибки<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p>Производные функции потерь считают <strong>методом обратного распространения ошибки</strong> — это правило дифференцирования сложной функции, или правило цепочки.</p>
+<p>Возьмём сеть из одного нейрона с одним входом: модель <span class="arithmatex">\(\varphi(vx+b)\)</span>, функция потерь — MSE:</p>
+<div class="arithmatex">\[L=\sum_t\left(y_t-\varphi(vx_t+b)\right)^2.\]</div>
+<p>Дифференцирование по <span class="arithmatex">\(v\)</span> и по <span class="arithmatex">\(b\)</span> даёт:</p>
+<div class="arithmatex">\[\frac{\partial L}{\partial v}=\sum_t 2\left(y_t-\varphi(vx_t+b)\right)\varphi'(vx_t+b)x_t,\]</div>
+<div class="arithmatex">\[\frac{\partial L}{\partial b}=\sum_t 2\left(y_t-\varphi(vx_t+b)\right)\varphi'(vx_t+b)\cdot 1.\]</div>
+<p>Здесь видно, из чего складывается множитель: <span class="arithmatex">\(2(y_t-\text{модель})\)</span> приходит из функции потерь, <span class="arithmatex">\(\varphi'\)</span> — производная функции активации, а <span class="arithmatex">\(x_t\)</span> или единица — производная внутренней линейной части по соответствующему параметру.</p>
+<p>Если нейроны стоят <strong>последовательно</strong>, производные перемножаются: <span class="arithmatex">\(L_1\varphi_1'\varphi_2'\varphi_3'\)</span>. Если к нейрону ведёт <strong>несколько путей</strong>, вклады складываются: <span class="arithmatex">\(L_1\varphi_1'\varphi_2'\varphi_3'+L_1\varphi_1'\varphi_3'\varphi_4'\)</span>. Это и есть всё правило: вдоль пути умножаем, между путями складываем. В стандартных библиотеках это уже реализовано, и вручную считать не нужно.</p>
+<h3 id="12-mse">12. Почему сигмоида с MSE не обучается<a class="headerlink" href="#12-mse" title="Permanent link">&para;</a></h3>
+<p>Из формулы видно требование к функции активации: её производная должна быть гладкой и почти нигде не обращаться в ноль. У сигмоиды на хвостах производная близка к нулю: функция почти константа, и градиент через неё не проходит. Если поставить сигмоиду на выход и обучать через MSE, обучение почти не идёт. С гиперболическим тангенсом та же проблема.</p>
+<p>Отсюда практический вывод: функцию активации и функцию потерь подбирают друг под друга. Для вероятностей на выходе обычно берут сигмоиду с кросс-энтропией, а не с MSE; для регрессии — линейный выход и MSE.</p>
+<h3 id="13-pytorch">13. Тот же спуск в PyTorch<a class="headerlink" href="#13-pytorch" title="Permanent link">&para;</a></h3>
+<p>PyTorch — фреймворк, на котором пишут нейронные сети. Простые сети на нём писать неудобно, зато сложные — компактно. Чтобы фреймворк считал производные, тензор создают с <code>requires_grad=True</code>: с этого момента PyTorch запоминает операции над ним, а рядом с тензором появляется место под производные.</p>
+<ul>
+<li><code>w = torch.tensor([[10.0], [10.0]], requires_grad=True)</code> — начальная точка;</li>
+<li><code>function = (w[0]-5)**2 + (w[1]-7)**2</code> — функция потерь;</li>
+<li><code>function.backward()</code> — считает производные и записывает их в <code>.grad</code>;</li>
+<li><code>w.data = w.data - alpha * w.grad</code> — шаг градиентного спуска;</li>
+<li><code>w.grad.zero_()</code> — обнуление градиента после шага.</li>
+</ul>
+<p>Меняется именно <code>w.data</code>, потому что значение тензора, по которому считаются производные, напрямую перезаписывать нельзя. В ноутбуке условие остановки осталось от старой задачи с минимумом в <span class="arithmatex">\((0,3)\)</span>: при минимуме <span class="arithmatex">\((5,7)\)</span> оно никогда не выполняется, поэтому цикл честно проходит все 1000 шагов. Это не ошибка метода, а забытое условие; фактически до <span class="arithmatex">\((5,7)\)</span> хватает примерно 48 шагов, как и в ручной реализации.</p>
+<h3 id="14">14. Проклятие размерности<a class="headerlink" href="#14" title="Permanent link">&para;</a></h3>
+<p>В конце занятия речь заходит о кластеризации. Чтобы точки собирались в кучки, расстояния внутри кучки должны быть маленькими, а между кучками — большими. В многомерном пространстве это ломается.</p>
+<p><strong>Проклятие размерности</strong> формулируется так: если есть <span class="arithmatex">\(N\)</span> точек в <span class="arithmatex">\(M\)</span>-мерном пространстве и <span class="arithmatex">\(M&gt;N\)</span>, то велика вероятность, что все точки окажутся примерно на одинаковом расстоянии друг от друга. Если расстояния одинаковые, никакой алгоритм кластеризации не сможет их разделить.</p>
+<p>Поэтому размерность подбирают. Ориентир: для <span class="arithmatex">\(N\)</span> точек оптимальная размерность лежит где-то между логарифмом <span class="arithmatex">\(N\)</span> и корнем из <span class="arithmatex">\(N\)</span>. Для 1000 точек это примерно от 3 до 30 (если брать десятичный логарифм). Если исходное пространство 64-мерное, оно выпадает за эти пределы, и данные приходится понижать — например, методом главных компонент. Если данных всего два признака, наоборот, размерность иногда полезно повысить, чтобы точки разошлись.</p>
+<h2 id="_4">Код<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Чтение датасета и первый классификатор:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pp</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neural_network</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPClassifier</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'files/res_oval.dat'</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">d</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">d</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">()])</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">d</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">MLPClassifier</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">))</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">yp</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">])</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">pp</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">yp</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">pp</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'acc@train'</span><span class="p">,</span> <span class="n">clf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">d</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]))</span>
+</code></pre></div>
+<p>Градиентный спуск для одной переменной:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">dF</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">w</span> <span class="o">=</span> <span class="mi">10</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">A</span> <span class="o">=</span> <span class="mf">1e-2</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">dw</span> <span class="o">=</span> <span class="n">dF</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">w</span> <span class="o">-=</span> <span class="n">dw</span> <span class="o">*</span> <span class="n">A</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">w</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-4</span><span class="p">:</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="k">break</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">w</span><span class="p">))</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+</code></pre></div>
+<p>Градиентный спуск для двух переменных:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">F</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="mi">7</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">dF</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">5</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="mi">7</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">w</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">A</span> <span class="o">=</span> <span class="mf">0.1</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">dw</span><span class="p">,</span> <span class="n">db</span> <span class="o">=</span> <span class="n">dF</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">w</span> <span class="o">-=</span> <span class="n">dw</span> <span class="o">*</span> <span class="n">A</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">b</span> <span class="o">-=</span> <span class="n">db</span> <span class="o">*</span> <span class="n">A</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">w</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-4</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="mi">7</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-4</span><span class="p">:</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="k">break</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">F</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">F</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'s'</span><span class="p">)</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+</code></pre></div>
+<p>Тот же спуск в PyTorch:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">10.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">10.0</span><span class="p">]],</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.1</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">function</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">7</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">function</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">w</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">data</span> <span class="o">-</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">w</span><span class="o">.</span><span class="n">grad</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">w</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">zero_</span><span class="p">()</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-4</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">7</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-4</span><span class="p">:</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>        <span class="k">break</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="_5">Что делает код<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><strong>Блок датасета.</strong> <code>open('files/res_oval.dat')</code> открывает текстовый файл. <code>s.split()</code> без аргумента режет строку по любым пробелам, <code>float(x)</code> переводит каждый кусок в число. <code>np.array(d)</code> превращает список строк в матрицу. <code>d[:, 0]</code> — первый столбец, <code>d[:, 1]</code> — второй, <code>d[:, 2]</code> — метка класса. <code>d[:, :2]</code> — первые два столбца, то есть матрица признаков.</p>
+<p><strong>Блок <code>MLPClassifier</code>.</strong> <code>hidden_layer_sizes=(40, 40)</code> задаёт два скрытых слоя по 40 нейронов. <code>fit</code> подбирает все веса и смещения. <code>predict</code> возвращает классы для тех же точек. <code>score</code> считает долю правильных ответов. Внутри работает готовый оптимизатор; в записи он назван ньютоновским, но конкретный метод зависит от параметра <code>solver</code> (по умолчанию в sklearn — Adam).</p>
+<p><strong>Блок одномерного спуска.</strong> <code>dF</code> возвращает производную, <code>w -= dw * A</code> делает шаг, <code>abs(w - 5) &lt; 1e-4</code> проверяет сходимость. <code>plt.scatter</code> внутри цикла рисует траекторию, но из-за <code>break</code> точки после выхода из цикла не добавляются. <code>print(w, step)</code> показывает итоговое значение и номер последнего шага. При <code>A=1e-2</code> получается 535 шагов.</p>
+<p><strong>Блок двумерного спуска.</strong> <code>dF</code> возвращает сразу две производные, поэтому в строке <code>dw, db = dF(w, b)</code> две переменные. Обе координаты обновляются на одном шаге. Условие остановки требует, чтобы <strong>обе</strong> координаты подошли к цели. При <code>A=0.1</code> получается 48 шагов.</p>
+<p><strong>Блок PyTorch.</strong> <code>requires_grad=True</code> включает автодифференцирование. <code>function.backward()</code> считает производные и кладёт их в <code>w.grad</code>. <code>w.data = ...</code> обновляет значения, не ломая граф. <code>zero_()</code> очищает накопленный градиент. Условие остановки проверяет обе координаты и при правильных значениях действительно срабатывает примерно на 48-м шаге.</p>
+<h2 id="_6">Формулы<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Формула</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Выход нейрона</td>
+<td><span class="arithmatex">\(z=\sum_i w_i x_i+b\)</span></td>
+<td>взвешенная сумма входов и смещение</td>
+</tr>
+<tr>
+<td>Параметры нейрона</td>
+<td><span class="arithmatex">\(n+1\)</span></td>
+<td><span class="arithmatex">\(n\)</span> весов и одно смещение</td>
+</tr>
+<tr>
+<td>Параметры слоя</td>
+<td><span class="arithmatex">\((n+1)\cdot k\)</span></td>
+<td><span class="arithmatex">\(n\)</span> входов, <span class="arithmatex">\(k\)</span> нейронов</td>
+</tr>
+<tr>
+<td>Ориентир Колмогорова–Арнольда</td>
+<td><span class="arithmatex">\(n^2\)</span> и <span class="arithmatex">\(2n+1\)</span></td>
+<td>эвристика для размеров двух скрытых слоёв</td>
+</tr>
+<tr>
+<td>Градиентный спуск</td>
+<td><span class="arithmatex">\(w_{k+1}=w_k-\alpha\nabla f(w_k)\)</span></td>
+<td>шаг против градиента</td>
+</tr>
+<tr>
+<td>Частная производная</td>
+<td><span class="arithmatex">\(\partial F/\partial x=2(x-5)\)</span></td>
+<td>производная по одной переменной при фиксированных остальных</td>
+</tr>
+<tr>
+<td>MSE</td>
+<td><span class="arithmatex">\(L=\sum_t(y_t-\hat y_t)^2\)</span></td>
+<td>сумма квадратов ошибок</td>
+</tr>
+<tr>
+<td>Производная MSE по <span class="arithmatex">\(v\)</span></td>
+<td><span class="arithmatex">\(\sum_t 2(y_t-\hat y_t)\varphi'(vx_t+b)x_t\)</span></td>
+<td>цепочка: потеря → активация → линейная часть</td>
+</tr>
+<tr>
+<td>Производная сигмоиды</td>
+<td><span class="arithmatex">\(\sigma'(x)=\sigma(x)(1-\sigma(x))\)</span></td>
+<td>мала на хвостах, поэтому обучение затухает</td>
+</tr>
+<tr>
+<td>Проклятие размерности</td>
+<td>при <span class="arithmatex">\(M&gt;N\)</span> расстояния выравниваются</td>
+<td>точки перестают образовывать кучки</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">Задание / практика<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>На занятии нужно было:</p>
+<ol>
+<li>Прочитать <code>res_oval.dat</code>, нарисовать точки, окрашенные по классу.</li>
+<li>Обучить <code>MLPClassifier</code> с разным числом нейронов в скрытом слое: один, два, 4 и 5 по теореме, затем более крупные конфигурации. Нарисовать разделяющие области и посчитать <code>score</code>.</li>
+<li>Убедиться, что при одном нейроне <code>score</code> может быть равен единице, хотя картинка бессмысленная. Объяснить, почему accuracy на обучении не показатель.</li>
+<li>Подобрать размеры слоёв так, чтобы <code>score</code> был максимален: перебирать с разумным шагом в диапазоне примерно от 4 до 50, запоминать лучший классификатор, прислать картинку и найденные размеры.</li>
+<li>Реализовать градиентный спуск для <span class="arithmatex">\(f(x)=(x-5)^2\)</span> и посчитать число шагов при разных <span class="arithmatex">\(\alpha\)</span>.</li>
+<li>Реализовать спуск для <span class="arithmatex">\(F(x,y)=(x-5)^2+(y-7)^2\)</span>, нарисовать траектории обеих координат и проверить, что они сходятся к <span class="arithmatex">\((5,7)\)</span>.</li>
+<li>Повторить двумерный спуск в PyTorch через <code>requires_grad</code>, <code>backward()</code> и <code>zero_()</code>.</li>
+</ol>
+<h2 id="_8">Что спросят<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><strong>Сколько параметров у нейрона с четырьмя входами?</strong>
+Пять: четыре веса и одно смещение. На слой из трёх таких нейронов — пятнадцать.</p>
+<p><strong>Зачем нужна функция активации?</strong>
+Без неё последовательность линейных преобразований остаётся линейной, и сеть не может описывать нелинейные зависимости. Активация добавляет нелинейность.</p>
+<p><strong>Почему accuracy на обучающей выборке не доказывает качество?</strong>
+Сеть подбирала параметры по этим же объектам и может их запомнить. Проверять нужно на данных, которых модель не видела.</p>
+<p><strong>Как выбирать число нейронов в скрытых слоях?</strong>
+Это гиперпараметры. Ориентиры — теорема Колмогорова–Арнольда и ограничение «число параметров порядка числа объектов»; окончательно размеры подбираются перебором по качеству. Если параметров больше, чем объектов, система недоопределена: решений много, обучение получает произвол и может развалиться.</p>
+<p><strong>Как работает градиентный спуск?</strong>
+Считает градиент функции потерь и делает шаг в противоположную сторону, умножая на скорость обучения. Для нескольких переменных обновляются все координаты одновременно.</p>
+<p><strong>Что такое обратное распространение ошибки?</strong>
+Правило цепочки для вычисления производных сложной функции: производные перемножаются вдоль последовательных связей и складываются, если к параметру ведёт несколько путей.</p>
+<p><strong>Почему сигмоида плохо работает с MSE?</strong>
+На хвостах её производная близка к нулю, поэтому градиент через неё почти не проходит и обучение затухает.</p>
+<p><strong>Почему у сети может быть несколько правильных наборов весов?</strong>
+Из-за симметрии: нейроны слоя можно переставить, если соответственно переставить веса следующего слоя. Ответ от этого не меняется.</p>
+<h2 id="_9">Связи<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>С предыдущей темой:</strong> ансамбли объединяют несколько моделей; нейронная сеть — тоже композиция простых элементов, но обучается целиком, а не по частям.</li>
+<li><strong>Со следующей темой:</strong> оптимизаторы PyTorch заменяют ручной шаг градиентного спуска; <code>requires_grad</code> и <code>backward()</code> остаются теми же инструментами.</li>
+<li><strong>С анализом данных:</strong> разделение на обучающую и тестовую выборки, переобучение и подбор гиперпараметров — общие для всех моделей; здесь они проявляются в выборе размеров слоёв.</li>
+<li><strong>В домашках:</strong> при обучении сети нужно обосновывать архитектуру числом параметров, а качество показывать на отложенной выборке, а не на обучающей.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Личный тренажёр для домашек
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "header.autohide"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax-loader.js"></script>
+      
+        <script src="../../../javascripts/a11y.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/lib/codemirror.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/sql/sql.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/python/python.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/closebrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/hint/show-hint.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/comment/comment.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/display/placeholder.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/selection/active-line.js"></script>
+      
+        <script src="../../../javascripts/sql-playground.js"></script>
+      
+        <script src="../../../javascripts/mssql-local.js"></script>
+      
+        <script src="../../../javascripts/igu-sandbox.js"></script>
+      
+        <script src="../../../javascripts/content-layer.js"></script>
+      
+        <script src="../../../javascripts/quiz.js"></script>
+      
+        <script src="../../../javascripts/mission.js"></script>
+      
+        <script src="../../../javascripts/review.js"></script>
+      
+        <script src="../../../javascripts/course-shell.js"></script>
+      
+        <script src="../../../javascripts/practice-dock.js"></script>
+      
+        <script src="../../../javascripts/sandbox-tabs.js"></script>
+      
+        <script src="../../../javascripts/audio-seek.js"></script>
+      
+        <script src="../../../javascripts/motion.js"></script>
+      
+        <script src="../../../javascripts/course-cards.js"></script>
+      
+        <script src="../../../javascripts/mermaid-precapture.js"></script>
+      
+        <script src="../../../javascripts/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../javascripts/sidebar-top.js"></script>
+      
+    
+  </body>
+</html>

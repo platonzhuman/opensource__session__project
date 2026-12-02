@@ -1,0 +1,1494 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Один заход — одна домашка">
+      
+      
+      
+        <link rel="canonical" href="https://platonzhuman.github.io/opensource__session__project/notes/da/practice-09-acf-sezonnost/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Стационарность, ACF, сезонность и Бокс—Кокс - Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/playground.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/service.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mission.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/review.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-shell.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/practice-dock.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/app.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-palette.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/liquid-glass.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/motion.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mssql-local.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-pages.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/lib/codemirror.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/addon/hint/show-hint.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#acf" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Learning" class="md-header__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Стационарность, ACF, сезонность и Бокс—Кокс
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Поделиться" aria-label="Поделиться" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Сегодня
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Записи
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Курсы
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../sandbox/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Практика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../review/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Повторение
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning" class="md-nav__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сегодня
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Записи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../courses/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курсы
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        О чём эта запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные идеи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный разбор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Полный разбор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Синтетический ряд: что в нём смешано
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Стационарность: определения и путаница в записи
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Проверка среднего по двум половинам
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Тест Дики—Фуллера
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Автокорреляционная функция и радиус корреляции
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Сезонная декомпозиция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Преобразование Бокса—Кокса
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Дифференцирование: обычное и сезонное
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-arima" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. ARIMA на синтетическом ряде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-arma202" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Солнечные пятна и ARMA(2,0,2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Итоговая схема анализа временного ряда
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делает код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формулы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание / практика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что спросят
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="acf">Стационарность, ACF, сезонность и Бокс—Кокс<a class="headerlink" href="#acf" title="Permanent link">&para;</a></h1>
+<h2 id="_1">О чём эта запись<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Практика посвящена тому, как проверить временной ряд на стационарность и как сделать его стационарным, если это нужно для прогноза. Сначала строится синтетический ряд из сезонной составляющей, линейного тренда и шума. Затем его среднее сравнивается по двум половинам, применяется тест Дики—Фуллера, строится автокорреляционная функция и сезонная декомпозиция. После этого пробуются преобразование Бокса—Кокса, обычное и сезонное дифференцирование.</p>
+<p>Во второй половине занятия на этом же ряде обучается ARIMA, а затем модель переносится на реальные данные — числа солнечных пятен. Главный вывод: стационарность нужна не ради красоты, а чтобы модель, обученная на прошлом, продолжала работать в будущем. Если среднее или сезонная структура «уезжают», прогноз быстро выходит на среднее и перестаёт быть полезным.</p>
+<h2 id="_2">Главные идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Стационарность в узком смысле — неизменность совместного распределения; в широком смысле — постоянство среднего, дисперсии и зависимости автоковариации только от лага.</li>
+<li>Простейшая проверка нестационарности по среднему — разделить ряд на две половины и сравнить средние с помощью <span class="arithmatex">\(t\)</span>- или <span class="arithmatex">\(z\)</span>-статистики.</li>
+<li>Тест Дики—Фуллера проверяет гипотезу единичного корня: если <span class="arithmatex">\(p\)</span>-значение большое, ряд нельзя считать стационарным.</li>
+<li>ACF показывает, как корреляция зависит от лага; медленное убывание — признак тренда, периодические всплески — признак сезонности.</li>
+<li>Сезонная декомпозиция раскладывает ряд на тренд, сезон и остаток; период — гиперпараметр, его нужно подбирать и проверять.</li>
+<li>Бокс—Кокс стабилизирует дисперсию, а не убирает тренд; при <span class="arithmatex">\(\lambda\approx1\)</span> он почти ничего не меняет.</li>
+<li>Дифференцирование <span class="arithmatex">\(x_t-x_{t-1}\)</span> убирает линейный тренд; сезонное дифференцирование <span class="arithmatex">\(x_t-x_{t-s}\)</span> убирает повторяющийся сезон.</li>
+<li>ARIMA(<span class="arithmatex">\(p,d,q\)</span>) объединяет авторегрессию, скользящее среднее и <span class="arithmatex">\(d\)</span> дифференцирований; прогноз дифференцированного ряда затем интегрируется обратно.</li>
+</ul>
+<h2 id="_3">Полный разбор<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Синтетический ряд: что в нём смешано<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>В ноутбуке ряд создаётся вручную, чтобы были известны все компоненты:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">zx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="o">/</span><span class="mf">5.1</span><span class="p">))</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">zy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="o">/</span><span class="mf">5.1</span><span class="p">))</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">ty</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="mf">0.5</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">err</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">datax</span> <span class="o">=</span> <span class="n">zx</span> <span class="o">+</span> <span class="n">ty</span> <span class="o">+</span> <span class="n">err</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">datay</span> <span class="o">=</span> <span class="n">zy</span> <span class="o">+</span> <span class="n">err</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">datax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'datax'</span><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">pp</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'t'</span><span class="p">)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">pp</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'data'</span><span class="p">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">pp</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</code></pre></div>
+<p>Здесь <span class="arithmatex">\(t\)</span> — 300 точек от <span class="arithmatex">\(0\)</span> до <span class="arithmatex">\(100\)</span>. Компонента <code>zx</code> — синус с частотой <span class="arithmatex">\(1/2\)</span> радиана на единицу <span class="arithmatex">\(t\)</span>, амплитуда которого модулируется выражением <span class="arithmatex">\(10(1+\cos(t/5.1))\)</span>. Из-за модуляции амплитуда периодически то растёт, то падает почти до нуля — это даёт эффект биений. <code>zy</code> — такой же сигнал, но с косинусом; <code>datay</code> вычисляется, но не выводится: строка закомментирована.</p>
+<p><code>ty = 0.5*t</code> — линейный тренд от <span class="arithmatex">\(0\)</span> до <span class="arithmatex">\(50\)</span>. <code>err</code> — гауссов шум с нулевым средним и стандартным отклонением <span class="arithmatex">\(10\)</span>. Итоговый <code>datax</code> — сумма сезонной компоненты, тренда и шума. Именно поэтому ряд нестационарен: среднее растёт вместе с трендом, а амплитуда колебаний меняется во времени.</p>
+<p>По формулам генератора несущая имеет период около <span class="arithmatex">\(38\)</span> отсчётов, а модуляция — около <span class="arithmatex">\(96\)</span>. Поэтому одного «чистого» сезона в ряде нет: есть быстрая несущая и медленная модуляция, и это важно для выбора периода декомпозиции.</p>
+<p>В ноутбуке не хватает двух импортов: <code>ss</code> и <code>pp</code> используются, но не импортированы в первой ячейке (там только <code>import numpy as np</code>). Рабочий вариант начинается так:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pp</span>
+</code></pre></div>
+<p>Без этих строк код упадёт с <code>NameError</code>, хотя в сохранённом ноутбуке графики построены — значит, импорты были выполнены в другой, несохранённой ячейке.</p>
+<h3 id="2">2. Стационарность: определения и путаница в записи<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>В записи говорится, что «широкий смысл — самый общий, любые характеристики не меняются», а «в узком смысле — среднее и <abbr title="Среднеквадратичное отклонение">СКО</abbr>». Это перепутано. Стандартные определения такие:</p>
+<ul>
+<li><strong>Стационарность в узком смысле</strong> (strict, сильная) — распределение любого набора значений <span class="arithmatex">\(x_{t_1},\ldots,x_{t_k}\)</span> не меняется при сдвиге всех моментов времени на одно и то же <span class="arithmatex">\(\tau\)</span>.</li>
+<li><strong>Стационарность в широком смысле</strong> (weak, слабая) — среднее <span class="arithmatex">\(\mu\)</span> постоянно, дисперсия <span class="arithmatex">\(\sigma^2\)</span> конечна и постоянна, а автоковариация <span class="arithmatex">\(\gamma(t,t+k)\)</span> зависит только от лага <span class="arithmatex">\(k\)</span>, но не от <span class="arithmatex">\(t\)</span>.</li>
+</ul>
+<p>Слабая стационарность — это ровно то, что нужно для ARMA и большинства линейных моделей. Строгая стационарность сильнее: из неё при конечной дисперсии следует слабая, но не наоборот.</p>
+<p>Если у ряда есть тренд, среднее меняется — ряд нестационарен в широком смысле. Если амплитуда колебаний растёт, меняется дисперсия — тоже нестационарен. Если частота «плывёт», меняется автоковариация — снова нестационарен. В записи пример с меняющейся частотой описан правильно, но названия «узкий» и «широкий» стоят наоборот.</p>
+<p>Для прогноза это критично: параметры, подходящие для начала ряда, могут не подходить для конца, и прогноз быстро «схлопывается» к среднему. Поэтому ряд приводят к стационарному виду, строят модель, а результат интегрируют обратно.</p>
+<h3 id="3">3. Проверка среднего по двум половинам<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>Самый простой тест — разделить ряд на две равные части и сравнить средние. В ноутбуке:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">datax</span><span class="p">[:</span><span class="mi">150</span><span class="p">],</span> <span class="n">datax</span><span class="p">[</span><span class="mi">150</span><span class="p">:]</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">m1</span><span class="p">,</span> <span class="n">s1</span> <span class="o">=</span> <span class="n">x1</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">x1</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">m2</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="n">x2</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">x2</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">n1</span><span class="p">,</span> <span class="n">n2</span> <span class="o">=</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">150</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">T</span> <span class="o">=</span> <span class="p">(</span><span class="n">m1</span> <span class="o">-</span> <span class="n">m2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n1</span> <span class="o">+</span> <span class="n">s2</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n2</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'pv:'</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">T</span><span class="p">)))</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+<p>Статистика</p>
+<div class="arithmatex">\[
+T=\frac{m_1-m_2}{\sqrt{\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}}}
+\]</div>
+<p>проверяет гипотезу <span class="arithmatex">\(H_0:\ \mu_1=\mu_2\)</span>. При больших <span class="arithmatex">\(n\)</span> распределение <span class="arithmatex">\(T\)</span> близко к нормальному; при малых лучше использовать распределение Стьюдента с поправкой Уэлча. В записи говорится, что при <span class="arithmatex">\(n&gt;40\)</span>-<span class="arithmatex">\(50\)</span> разница между <span class="arithmatex">\(t\)</span>-распределением и нормальным практически исчезает, поэтому здесь взято нормальное.</p>
+<p>В сохранённом выводе:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>T = -12.90098393497258
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>pv: 0.0
+</code></pre></div>
+<p><span class="arithmatex">\(|T|\approx12{,}9\)</span> — очень большое значение. При <span class="arithmatex">\(H_0\)</span> такие значения почти невозможны, поэтому <span class="arithmatex">\(p\)</span>-значение округляется до нуля. Вывод: средние двух половин различаются, ряд нестационарен по среднему. Это согласуется с графиком: слева значения ниже, справа выше из-за тренда.</p>
+<p>Тест проверяет только сдвиг среднего между половинами. О дисперсии, автокорреляции и форме сезонности он ничего не говорит, поэтому его дополняют ACF, декомпозицией и тестом на единичный корень.</p>
+<h3 id="4">4. Тест Дики—Фуллера<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>Более формальная проверка — augmented Dickey—Fuller (ADF). В записи он назван «критерий Киттифудера», а функция — «puller»; на самом деле это <code>adfuller</code>, то есть ADF.</p>
+<p>Идея теста: оценить регрессию</p>
+<div class="arithmatex">\[
+\Delta y_t=\alpha+\gamma y_{t-1}
++\sum_{i=1}^{k}\delta_i\Delta y_{t-i}+\varepsilon_t
+\]</div>
+<p>и проверить гипотезу <span class="arithmatex">\(H_0:\ \gamma=0\)</span>. Если <span class="arithmatex">\(\gamma=0\)</span>, в ряде есть единичный корень, и он нестационарен. Если <span class="arithmatex">\(\gamma&lt;0\)</span>, ряд возвращается к среднему, то есть стационарен. Статистика — это <span class="arithmatex">\(\hat\gamma\)</span> делить на его стандартную ошибку; критические значения отрицательные и зависят от наличия тренда и длины ряда.</p>
+<p>В ноутбуке:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">adfuller</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">X</span> <span class="o">=</span> <span class="n">datax</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">adfuller</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'ADF Statistic: </span><span class="si">%f</span><span class="s1">'</span> <span class="o">%</span> <span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'p-value: </span><span class="si">%f</span><span class="s1">'</span> <span class="o">%</span> <span class="n">result</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'Critical Values:'</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\t</span><span class="si">%s</span><span class="s1">: </span><span class="si">%.3f</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+</code></pre></div>
+<p>Сохранённый вывод:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ADF Statistic: -2.419709
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>p-value: 0.136251
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Critical Values:
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    1%: -3.453
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    5%: -2.871
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    10%: -2.572
+</code></pre></div>
+<p>Статистика <span class="arithmatex">\(-2{,}42\)</span> больше (то есть менее отрицательна), чем критическое значение <span class="arithmatex">\(5\%\)</span> <span class="arithmatex">\(-2{,}87\)</span>. Значит, на уровне <span class="arithmatex">\(5\%\)</span> нулевую гипотезу единичного корня отвергнуть нельзя. <span class="arithmatex">\(p\)</span>-значение <span class="arithmatex">\(0{,}136&gt;0{,}05\)</span> подтверждает это. Вывод: ряд следует считать нестационарным.</p>
+<p>Здесь есть противоречие, которое нужно зафиксировать. В ноутбуке напечатано:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>гипотеза стационарности H0 отвергается, ряд нестационарен
+</code></pre></div>
+<p>Формулировка неверна: в ADF нулевая гипотеза — это единичный корень, то есть <strong>нестационарность</strong>, а не стационарность. Мы её как раз <strong>не</strong> отвергаем. Вывод «ряд нестационарен» при этом правильный, но обоснование другое: мы не смогли отвергнуть нестационарность, а не отвергли стационарность.</p>
+<p>В записи преподаватель говорит, что <span class="arithmatex">\(p\)</span>-значение меньше <span class="arithmatex">\(0{,}05\)</span> и поэтому ряд нестационарен. В сохранённом выводе <span class="arithmatex">\(p=0{,}136\)</span>, то есть больше <span class="arithmatex">\(0{,}05\)</span>. Вывод «нестационарен» совпадает, а числа разные. Возможно, запись относится к другому запуску или к другому ряду. В тексте ниже используется значение из ноутбука, потому что оно воспроизводимо.</p>
+<p>У ADF есть известное ограничение: при коротком ряде и наличии тренда тест может «не увидеть» нестационарность, то есть его мощность невысока. Поэтому на практике его дополняют тестом KPSS, у которого нулевая гипотеза противоположная — стационарность. Если ADF говорит «не отвергаем единичный корень», а KPSS отвергает стационарность, вывод согласован. Если тесты противоречат друг другу, ряд находится в пограничной области, и нужно смотреть на график и экономический смысл.</p>
+<h3 id="5">5. Автокорреляционная функция и радиус корреляции<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>ACF показывает корреляцию ряда с его сдвинутой копией:</p>
+<div class="arithmatex">\[
+\rho(k)=\frac{\gamma(k)}{\gamma(0)},
+\qquad
+\gamma(k)=\mathbb{E}\big[(x_t-\mu)(x_{t+k}-\mu)\big].
+\]</div>
+<p>При <span class="arithmatex">\(k=0\)</span> всегда <span class="arithmatex">\(\rho(0)=1\)</span>. Если ряд стационарен, ACF быстро затухает; если есть тренд, она убывает медленно; если есть сезонность, в ней появляются периодические всплески.</p>
+<p>В ноутбуке:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">acf</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">bd</span> <span class="o">=</span> <span class="n">acf</span><span class="p">(</span><span class="n">datax</span><span class="p">,</span> <span class="n">nlags</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">bd</span><span class="p">,</span> <span class="s2">"-*"</span><span class="p">)</span>
+</code></pre></div>
+<p><code>nlags=100</code> означает, что считаются лаги от <span class="arithmatex">\(0\)</span> до <span class="arithmatex">\(100\)</span>. На графике видно, что ACF колеблется и медленно затухает: это смесь сезонности и тренда. В записи говорится, что «радиус корреляции где-то в районе 85»: то есть после примерно 85 отсчётов корреляция становится незначимой. Это чтение графика, а не формальный порог; в ноутбуке горизонтальная линия значимости не нарисована.</p>
+<p>Отдельно в ноутбуке считается корреляция на конкретном лаге <span class="arithmatex">\(T=176\)</span>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">T</span> <span class="o">=</span> <span class="mi">176</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">R</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">pearsonr</span><span class="p">(</span><span class="n">datax</span><span class="p">[:</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">T</span><span class="p">],</span> <span class="n">datax</span><span class="p">[</span><span class="n">T</span><span class="p">:</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">Sp</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">spearmanr</span><span class="p">(</span><span class="n">datax</span><span class="p">[:</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">T</span><span class="p">],</span> <span class="n">datax</span><span class="p">[</span><span class="n">T</span><span class="p">:</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'Pearson:'</span><span class="p">,</span> <span class="n">R</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'pv'</span><span class="p">,</span> <span class="n">R</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">Spearman:'</span><span class="p">,</span> <span class="n">Sp</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+<p>Здесь сравниваются первые <span class="arithmatex">\(300-176=124\)</span> значения и последние <span class="arithmatex">\(124\)</span>, сдвинутые на 176. Результаты:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Pearson: -0.07753546463018812  pv 0.3920289446352379
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Spearman: -0.0790936270653029
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>Pv Pearson: 0.3920289446352379  pv 0.3920289446352379
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Spearman: 0.38255494941905843
+</code></pre></div>
+<p>Оба <span class="arithmatex">\(p\)</span>-значения больше <span class="arithmatex">\(0{,}05\)</span>, поэтому значимой линейной или монотонной связи на этом лаге нет. Это не противоречит ACF: ACF учитывает весь ряд и все лаги, а Пирсон на одном лаге — только одну пару срезов. К тому же при лаге 176 остаётся всего 124 пары, и оценка корреляции шумная.</p>
+<p>Ручной цикл ниже строит ACF «вручную»:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">cg</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="n">R</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">pearsonr</span><span class="p">(</span><span class="n">datax</span><span class="p">[:</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">i</span><span class="p">],</span> <span class="n">datax</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">cg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">R</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">cg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cg</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">cg</span><span class="p">)</span>
+</code></pre></div>
+<p>Для каждого лага берутся перекрывающиеся срезы и считается Пирсон. Это близко к ACF, но нормировка отличается; для качественного вывода о периодичности этого достаточно.</p>
+<h3 id="6">6. Сезонная декомпозиция<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p>Аддитивная модель раскладывает ряд на три части:</p>
+<div class="arithmatex">\[
+y_t=T_t+S_t+R_t,
+\]</div>
+<p>где <span class="arithmatex">\(T_t\)</span> — тренд, <span class="arithmatex">\(S_t\)</span> — сезонная составляющая с периодом <span class="arithmatex">\(s\)</span>, <span class="arithmatex">\(R_t\)</span> — остаток. Если амплитуда сезона растёт вместе с уровнем ряда, используют мультипликативную модель <span class="arithmatex">\(y_t=T_t\cdot S_t\cdot R_t\)</span>.</p>
+<p>В ноутбуке:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.seasonal</span><span class="w"> </span><span class="kn">import</span> <span class="n">seasonal_decompose</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">seasonal_decompose</span><span class="p">(</span><span class="n">datax</span><span class="p">[:],</span> <span class="n">period</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</code></pre></div>
+<p><code>period=45</code> — длина сезона в отсчётах. Функция возвращает четыре графика: исходный ряд, тренд, сезон и остаток. По ним видно, насколько хорошо выбранный период описывает повторяемость.</p>
+<p>Затем периоды перебираются:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">80</span><span class="p">):</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">seasonal_decompose</span><span class="p">(</span><span class="n">datax</span><span class="p">[:],</span> <span class="n">period</span><span class="o">=</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+</code></pre></div>
+<p>Здесь проверяются значения <span class="arithmatex">\(70,\ldots,79\)</span>. В записи назывались и <span class="arithmatex">\(34\)</span>, и <span class="arithmatex">\(72\)</span>; в ноутбуке для сезонного дифференцирования позже взято <span class="arithmatex">\(s=72\)</span>. Это не строгий вывод, а подбор: у синтетического ряда нет одного чистого периода, потому что он состоит из несущей и медленной модуляции. Разные <span class="arithmatex">\(s\)</span> дают разные разложения, и выбирать нужно по тому, насколько остаток похож на белый шум, а сезон — на устойчивую повторяющуюся форму.</p>
+<p>Период должен соответствовать смыслу данных: <span class="arithmatex">\(s=24\)</span> для суточных, <span class="arithmatex">\(s=7\)</span> для недельных, <span class="arithmatex">\(s=12\)</span> для месячных. Если смысла нет, его подбирают по первому большому всплеску ACF.</p>
+<h3 id="7">7. Преобразование Бокса—Кокса<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<p>Бокс—Кокс — семейство преобразований, которое стабилизирует дисперсию:</p>
+<div class="arithmatex">\[
+y^{(\lambda)}=
+\begin{cases}
+\dfrac{y^\lambda-1}{\lambda}, &amp; \lambda\ne0,\\[4pt]
+\ln y, &amp; \lambda=0.
+\end{cases}
+\]</div>
+<p>Параметр <span class="arithmatex">\(\lambda\)</span> подбирается по данным. Если <span class="arithmatex">\(\lambda=1\)</span>, преобразование сводится к <span class="arithmatex">\(y-1\)</span>, то есть почти к сдвигу; если <span class="arithmatex">\(\lambda=0\)</span> — к логарифму; если <span class="arithmatex">\(\lambda=0{,}5\)</span> — к корню.</p>
+<p>Проблема: логарифм и дробные степени определены только для положительных значений. В ноутбуке ряд сдвигают:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">boxcox</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">result</span><span class="p">,</span> <span class="n">lmbda</span> <span class="o">=</span> <span class="n">boxcox</span><span class="p">(</span><span class="n">datax</span> <span class="o">-</span> <span class="mf">1.1</span> <span class="o">*</span> <span class="n">datax</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'optimal lambda'</span><span class="p">,</span> <span class="n">lmbda</span><span class="p">)</span>
+</code></pre></div>
+<p>Минимум отрицателен, сдвиг на <span class="arithmatex">\(1{,}1\cdot\min(datax)\)</span> делает их положительными. В сохранённом выводе:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>optimal lambda 1.0385469959565143
+</code></pre></div>
+<p><span class="arithmatex">\(\lambda\approx1{,}04\)</span> — почти единица. Это означает, что преобразование практически не меняет форму ряда: оно лишь сдвигает и масштабирует значения. Поэтому неудивительно, что проверка среднего после Бокса—Кокса даёт почти то же самое:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">result</span><span class="p">[:</span><span class="mi">150</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="mi">150</span><span class="p">:]</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="o">...</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">T</span> <span class="o">=</span> <span class="o">-</span><span class="mf">12.93445580935029</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">pv</span><span class="p">:</span> <span class="mf">0.0</span>
+</code></pre></div>
+<p>Средние по-прежнему различаются, ряд остаётся нестационарным по среднему. В записи это комментируется разочарованно: «никакой гарантии результата». Причина не в том, что метод «плохой», а в том, что он решает другую задачу. Бокс—Кокс стабилизирует дисперсию и делает распределение ближе к нормальному, но не убирает тренд. Для тренда нужно дифференцирование.</p>
+<p>Ещё одна тонкость: <code>scipy.stats.boxcox</code> подбирает <span class="arithmatex">\(\lambda\)</span> по максимуму правдоподобия в предположении нормальности преобразованных данных, а не по критерию стационарности. В записи говорится, что <span class="arithmatex">\(\lambda\)</span> подбирается «чтобы сделать ряд стационарным»; это неточно. Стационарность — не целевая функция Бокса—Кокса.</p>
+<p>Если преобразование всё же применяют, прогноз нужно вернуть в исходный масштаб:</p>
+<div class="arithmatex">\[
+y=\big(\lambda z+1\big)^{1/\lambda}
+\]</div>
+<p>для <span class="arithmatex">\(\lambda\ne0\)</span> (и <span class="arithmatex">\(y=e^z\)</span> для <span class="arithmatex">\(\lambda=0\)</span>), после чего прибавить сдвиг, который вычитали до преобразования. В ноутбуке обратное преобразование не делается, потому что цель — только проверить стационарность.</p>
+<h3 id="8">8. Дифференцирование: обычное и сезонное<a class="headerlink" href="#8" title="Permanent link">&para;</a></h3>
+<p>Первое дифференцирование убирает линейный тренд:</p>
+<div class="arithmatex">\[
+\Delta x_t=x_t-x_{t-1}.
+\]</div>
+<p>В ноутбуке:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">d_datax</span> <span class="o">=</span> <span class="n">datax</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">-</span> <span class="n">datax</span><span class="p">[:</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">d_datax</span><span class="p">)</span>
+</code></pre></div>
+<p>Длина становится 299. Проверка среднего по двум половинам:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">d_datax</span><span class="p">[:</span><span class="mi">150</span><span class="p">],</span> <span class="n">d_datax</span><span class="p">[</span><span class="mi">150</span><span class="p">:]</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="o">...</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">T</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.050964979000838545</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">pv</span><span class="p">:</span> <span class="mf">0.9593534269733086</span>
+</code></pre></div>
+<p><span class="arithmatex">\(|T|\approx0{,}05\)</span>, <span class="arithmatex">\(p\approx0{,}96\)</span> — средние неразличимы. Ряд стал стационарным по среднему. На графике тренд исчез, остались колебания вокруг нуля.</p>
+<p>Сезонное дифференцирование убирает повторяющийся сезон:</p>
+<div class="arithmatex">\[
+\Delta_s x_t=x_t-x_{t-s}.
+\]</div>
+<p>В ноутбуке берётся <span class="arithmatex">\(s=72\)</span>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">s</span> <span class="o">=</span> <span class="mi">72</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">d_datax</span> <span class="o">=</span> <span class="n">datax</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">-</span> <span class="n">datax</span><span class="p">[:</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">s</span><span class="p">]</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">d_datax</span><span class="p">)</span>
+</code></pre></div>
+<p>Если в ряде есть сезон с периодом <span class="arithmatex">\(s\)</span>, то <span class="arithmatex">\(x_t\)</span> и <span class="arithmatex">\(x_{t-s}\)</span> содержат одинаковую сезонную фазу, и вычитание её убирает. В записи сначала называется <span class="arithmatex">\(s=34\)</span>, потом <span class="arithmatex">\(s=72\)</span>; в ноутбуке зафиксировано <span class="arithmatex">\(72\)</span>. Для синтетического ряда с несущей около <span class="arithmatex">\(38\)</span> и модуляцией около <span class="arithmatex">\(96\)</span> ни <span class="arithmatex">\(34\)</span>, ни <span class="arithmatex">\(72\)</span> не являются точным периодом, поэтому сезонная разность убирает структуру лишь приблизительно.</p>
+<p>Обратная операция для прогноза — интегрирование:</p>
+<div class="arithmatex">\[
+x_t=x_{t-1}+\Delta x_t
+\]</div>
+<p>для обычной разности и</p>
+<div class="arithmatex">\[
+x_t=x_{t-s}+\Delta_s x_t
+\]</div>
+<p>для сезонной. Начальное значение берётся из последнего наблюдения. Если применялись и обычная, и сезонная разности, интегрирование выполняется в обратном порядке.</p>
+<h3 id="9-arima">9. ARIMA на синтетическом ряде<a class="headerlink" href="#9-arima" title="Permanent link">&para;</a></h3>
+<p>После того как ряд сделан стационарным, на нём строят ARIMA. В ноутбуке:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.arima.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARIMA</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ARIMA</span><span class="p">(</span><span class="n">datax</span><span class="p">[:</span><span class="o">-</span><span class="mi">100</span><span class="p">],</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">model_fit</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="n">yp</span> <span class="o">=</span> <span class="n">model_fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">datax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'source'</span><span class="p">)</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">yp</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'prediction'</span><span class="p">)</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</code></pre></div>
+<p>Обучающая часть — первые 200 точек (<code>datax[:-100]</code>), тестовая — последние 100. Порядок <span class="arithmatex">\((25,1,10)\)</span> означает: 25 лагов авторегрессии, одно дифференцирование, 10 лагов скользящего среднего. В записи называется порядок 15, а не 25; в ноутбуке стоит 25. Это расхождение стоит запомнить: чем больше <span class="arithmatex">\(p\)</span> и <span class="arithmatex">\(q\)</span>, тем дороже обучение и тем выше риск переобучения.</p>
+<p>На графике видно, что прогноз более-менее следует за рядом примерно на 20 точек вперёд, а затем выходит на среднее или на почти прямую линию. Причина в том, что модель не знает будущего тренда и сезонной модуляции; после того как информация о последних значениях исчерпана, ARIMA возвращается к своему долгосрочному среднему. Для нестационарного ряда это особенно заметно.</p>
+<p><code>predict(start=0, end=datax.shape[0])</code> снова даёт на одно значение больше длины ряда, потому что <code>end</code> включительно. Для корректного сравнения лучше писать <code>end=datax.shape[0]-1</code> и отдельно считать ошибку на последних 100 точках.</p>
+<p>ARIMA дорога: в space-state представлении матрицы растут с <span class="arithmatex">\(p\)</span> и <span class="arithmatex">\(q\)</span>, а фильтр Калмана прогоняется по каждому наблюдению. На десятках тысяч точек большие порядки могут занять гигабайты памяти, поэтому их часто приходится ограничивать.</p>
+<h3 id="10-arma202">10. Солнечные пятна и ARMA(2,0,2)<a class="headerlink" href="#10-arma202" title="Permanent link">&para;</a></h3>
+<p>Вторая часть практики — реальные данные. Файл <code>SN_d_tot_V2.0.txt</code> читается так:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'files/SN_d_tot_V2.0.txt'</span><span class="p">)</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="n">d</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">d</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">5</span><span class="p">]])</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+<p>Здесь берётся столбец с индексом 4, то есть пятый по счёту, — число солнечных пятен. В лекции 5 год брался из <code>d[3]</code>, а число пятен — из <code>d[4]</code>. В записи говорится «четвёртый столбец»; если считать с единицы, то <code>d[3]</code> — четвёртый, но код берёт <code>d[4]</code>, то есть пятый. Фактически в <code>X</code> попадает именно ряд чисел пятен, а не год.</p>
+<p>Модель:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.arima.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARIMA</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="n">arma</span> <span class="o">=</span> <span class="n">ARIMA</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"ARMA model params:"</span><span class="p">,</span> <span class="n">arma</span><span class="o">.</span><span class="n">params</span><span class="p">)</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="n">arpred</span> <span class="o">=</span> <span class="n">arma</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'OBS'</span><span class="p">)</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">arpred</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'PRED'</span><span class="p">)</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="n">pp</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">60</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="n">pp</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"RMSE:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">arma</span><span class="o">.</span><span class="n">resid</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+</code></pre></div>
+<p>Порядок <span class="arithmatex">\((2,0,2)\)</span> — это ARMA(2,2): два лага авторегрессии и два лага скользящего среднего, без дифференцирования. В выводе:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ARMA model params: [ 7.91515655e+01  6.15283227e-01  3.29281095e-01
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>                     3.02435249e-02 -1.25426945e-01  9.99011030e+02]
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>RMSE: 31.607328247445654
+</code></pre></div>
+<p>Первое число — константа, следующие два — AR-коэффициенты, следующие два — MA-коэффициенты, последнее — оценка дисперсии. RMSE <span class="arithmatex">\(31{,}6\)</span> — это корень из среднего квадрата остатков <strong>на обучающих данных</strong>, а не на тесте. Поэтому оно характеризует, насколько хорошо модель описала прошлое, а не качество прогноза.</p>
+<p>Перебор порядков выглядит так:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">iopt</span><span class="p">,</span> <span class="n">jopt</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">rmseopt</span> <span class="o">=</span> <span class="mf">1e100</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>        <span class="n">model</span> <span class="o">=</span> <span class="n">ARIMA</span><span class="p">(</span><span class="n">X</span><span class="p">[:</span><span class="o">-</span><span class="mi">60</span><span class="p">],</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">))</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>        <span class="n">model_fit</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>        <span class="n">yp</span> <span class="o">=</span> <span class="n">model_fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">arma</span><span class="o">.</span><span class="n">resid</span><span class="p">[</span><span class="o">-</span><span class="mi">60</span><span class="p">:]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">&lt;</span> <span class="n">rmseopt</span><span class="p">:</span>
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>            <span class="n">rmseopt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">arma</span><span class="o">.</span><span class="n">resid</span><span class="p">[</span><span class="o">-</span><span class="mi">60</span><span class="p">:]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>            <span class="n">iopt</span><span class="p">,</span> <span class="n">jopt</span> <span class="o">=</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span>
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"RMSE:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">arma</span><span class="o">.</span><span class="n">resid</span><span class="p">[</span><span class="o">-</span><span class="mi">60</span><span class="p">:]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+</code></pre></div>
+<p>Здесь есть ошибка: в условии используется <code>arma.resid</code> — остатки <strong>старой</strong> модели ARMA(2,0,2), а не <code>model_fit.resid</code> новой модели. Поэтому RMSE не зависит от <span class="arithmatex">\(i\)</span> и <span class="arithmatex">\(j\)</span>: первая же комбинация <span class="arithmatex">\((1,1)\)</span> запоминается как «лучшая», а все следующие только печатают свои индексы. В сохранённом выводе так и происходит: после <code>1 1 RMSE: 19.821...</code> идут строки без RMSE, а на <code>(3,1)</code> выполнение прерывается <code>KeyboardInterrupt</code>.</p>
+<p>Кроме того, <code>X[:-60]</code> — обучающая часть, а <code>predict(start=0, end=X.shape[0])</code> выходит за её пределы; для честной оценки нужно предсказать последние 60 точек и сравнить с <code>X[-60:]</code>, а не смотреть на остатки обучения. Правильная идея:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">forecast</span> <span class="o">=</span> <span class="n">model_fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">-</span><span class="mi">60</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">rmse_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">X</span><span class="p">[</span><span class="o">-</span><span class="mi">60</span><span class="p">:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">forecast</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre></div>
+<p>Это не код из ноутбука, а исправление его логики; оно показывает, как должен выглядеть честный перебор. В самом ноутбуке результат перебора недостоверен.</p>
+<h3 id="11">11. Итоговая схема анализа временного ряда<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p>Порядок такой: график и ACF, проверка стационарности (средние, ADF/KPSS), при необходимости Бокс—Кокс и дифференцирование, подбор <span class="arithmatex">\(p,q\)</span> на обучении, проверка остатков, прогноз на тесте и обратное преобразование.</p>
+<p>Главная ошибка новичка — подбирать модель по обучающей ошибке. Вторая — забывать обратное преобразование. Третья — считать, что один тест (ADF или сравнение средних) полностью решает вопрос о стационарности.</p>
+<h2 id="_4">Код<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pp</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="c1"># 1. Синтетический ряд</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="n">zx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="o">/</span><span class="mf">5.1</span><span class="p">))</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="n">zy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="o">/</span><span class="mf">5.1</span><span class="p">))</span>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="n">ty</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="mf">0.5</span>
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="n">err</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a>
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="n">datax</span> <span class="o">=</span> <span class="n">zx</span> <span class="o">+</span> <span class="n">ty</span> <span class="o">+</span> <span class="n">err</span>
+<a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="n">datay</span> <span class="o">=</span> <span class="n">zy</span> <span class="o">+</span> <span class="n">err</span>
+<a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a>
+<a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">datax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'datax'</span><span class="p">)</span>
+<a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="n">pp</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'t'</span><span class="p">)</span>
+<a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="n">pp</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'data'</span><span class="p">)</span>
+<a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="n">pp</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a>
+<a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a><span class="c1"># 2. ACF</span>
+<a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">acf</span>
+<a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a><span class="n">bd</span> <span class="o">=</span> <span class="n">acf</span><span class="p">(</span><span class="n">datax</span><span class="p">,</span> <span class="n">nlags</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">bd</span><span class="p">,</span> <span class="s2">"-*"</span><span class="p">)</span>
+<a id="__codelineno-25-25" name="__codelineno-25-25" href="#__codelineno-25-25"></a>
+<a id="__codelineno-25-26" name="__codelineno-25-26" href="#__codelineno-25-26"></a><span class="c1"># 3. Сезонная декомпозиция</span>
+<a id="__codelineno-25-27" name="__codelineno-25-27" href="#__codelineno-25-27"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.seasonal</span><span class="w"> </span><span class="kn">import</span> <span class="n">seasonal_decompose</span>
+<a id="__codelineno-25-28" name="__codelineno-25-28" href="#__codelineno-25-28"></a><span class="n">seasonal_decompose</span><span class="p">(</span><span class="n">datax</span><span class="p">[:],</span> <span class="n">period</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<a id="__codelineno-25-29" name="__codelineno-25-29" href="#__codelineno-25-29"></a>
+<a id="__codelineno-25-30" name="__codelineno-25-30" href="#__codelineno-25-30"></a><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">80</span><span class="p">):</span>
+<a id="__codelineno-25-31" name="__codelineno-25-31" href="#__codelineno-25-31"></a>    <span class="n">seasonal_decompose</span><span class="p">(</span><span class="n">datax</span><span class="p">[:],</span> <span class="n">period</span><span class="o">=</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<a id="__codelineno-25-32" name="__codelineno-25-32" href="#__codelineno-25-32"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+<a id="__codelineno-25-33" name="__codelineno-25-33" href="#__codelineno-25-33"></a>
+<a id="__codelineno-25-34" name="__codelineno-25-34" href="#__codelineno-25-34"></a><span class="c1"># 4. Проверка среднего по двум половинам</span>
+<a id="__codelineno-25-35" name="__codelineno-25-35" href="#__codelineno-25-35"></a><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">datax</span><span class="p">[:</span><span class="mi">150</span><span class="p">],</span> <span class="n">datax</span><span class="p">[</span><span class="mi">150</span><span class="p">:]</span>
+<a id="__codelineno-25-36" name="__codelineno-25-36" href="#__codelineno-25-36"></a><span class="n">m1</span><span class="p">,</span> <span class="n">s1</span> <span class="o">=</span> <span class="n">x1</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">x1</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<a id="__codelineno-25-37" name="__codelineno-25-37" href="#__codelineno-25-37"></a><span class="n">m2</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="n">x2</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">x2</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<a id="__codelineno-25-38" name="__codelineno-25-38" href="#__codelineno-25-38"></a><span class="n">n1</span><span class="p">,</span> <span class="n">n2</span> <span class="o">=</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">150</span>
+<a id="__codelineno-25-39" name="__codelineno-25-39" href="#__codelineno-25-39"></a><span class="n">T</span> <span class="o">=</span> <span class="p">(</span><span class="n">m1</span> <span class="o">-</span> <span class="n">m2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n1</span> <span class="o">+</span> <span class="n">s2</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n2</span><span class="p">)</span>
+<a id="__codelineno-25-40" name="__codelineno-25-40" href="#__codelineno-25-40"></a><span class="nb">print</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+<a id="__codelineno-25-41" name="__codelineno-25-41" href="#__codelineno-25-41"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'pv:'</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">T</span><span class="p">)))</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-25-42" name="__codelineno-25-42" href="#__codelineno-25-42"></a>
+<a id="__codelineno-25-43" name="__codelineno-25-43" href="#__codelineno-25-43"></a><span class="c1"># 5. ADF</span>
+<a id="__codelineno-25-44" name="__codelineno-25-44" href="#__codelineno-25-44"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">adfuller</span>
+<a id="__codelineno-25-45" name="__codelineno-25-45" href="#__codelineno-25-45"></a><span class="n">result</span> <span class="o">=</span> <span class="n">adfuller</span><span class="p">(</span><span class="n">datax</span><span class="p">)</span>
+<a id="__codelineno-25-46" name="__codelineno-25-46" href="#__codelineno-25-46"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'ADF Statistic: </span><span class="si">%f</span><span class="s1">'</span> <span class="o">%</span> <span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-25-47" name="__codelineno-25-47" href="#__codelineno-25-47"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'p-value: </span><span class="si">%f</span><span class="s1">'</span> <span class="o">%</span> <span class="n">result</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-25-48" name="__codelineno-25-48" href="#__codelineno-25-48"></a><span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-25-49" name="__codelineno-25-49" href="#__codelineno-25-49"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\t</span><span class="si">%s</span><span class="s1">: </span><span class="si">%.3f</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+<a id="__codelineno-25-50" name="__codelineno-25-50" href="#__codelineno-25-50"></a>
+<a id="__codelineno-25-51" name="__codelineno-25-51" href="#__codelineno-25-51"></a><span class="c1"># 6. Бокс—Кокс</span>
+<a id="__codelineno-25-52" name="__codelineno-25-52" href="#__codelineno-25-52"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">boxcox</span>
+<a id="__codelineno-25-53" name="__codelineno-25-53" href="#__codelineno-25-53"></a><span class="n">result_bc</span><span class="p">,</span> <span class="n">lmbda</span> <span class="o">=</span> <span class="n">boxcox</span><span class="p">(</span><span class="n">datax</span> <span class="o">-</span> <span class="mf">1.1</span> <span class="o">*</span> <span class="n">datax</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+<a id="__codelineno-25-54" name="__codelineno-25-54" href="#__codelineno-25-54"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">result_bc</span><span class="p">)</span>
+<a id="__codelineno-25-55" name="__codelineno-25-55" href="#__codelineno-25-55"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'optimal lambda'</span><span class="p">,</span> <span class="n">lmbda</span><span class="p">)</span>
+<a id="__codelineno-25-56" name="__codelineno-25-56" href="#__codelineno-25-56"></a>
+<a id="__codelineno-25-57" name="__codelineno-25-57" href="#__codelineno-25-57"></a><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">result_bc</span><span class="p">[:</span><span class="mi">150</span><span class="p">],</span> <span class="n">result_bc</span><span class="p">[</span><span class="mi">150</span><span class="p">:]</span>
+<a id="__codelineno-25-58" name="__codelineno-25-58" href="#__codelineno-25-58"></a><span class="n">m1</span><span class="p">,</span> <span class="n">s1</span> <span class="o">=</span> <span class="n">x1</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">x1</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<a id="__codelineno-25-59" name="__codelineno-25-59" href="#__codelineno-25-59"></a><span class="n">m2</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="n">x2</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">x2</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<a id="__codelineno-25-60" name="__codelineno-25-60" href="#__codelineno-25-60"></a><span class="n">T</span> <span class="o">=</span> <span class="p">(</span><span class="n">m1</span> <span class="o">-</span> <span class="n">m2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n1</span> <span class="o">+</span> <span class="n">s2</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n2</span><span class="p">)</span>
+<a id="__codelineno-25-61" name="__codelineno-25-61" href="#__codelineno-25-61"></a><span class="nb">print</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+<a id="__codelineno-25-62" name="__codelineno-25-62" href="#__codelineno-25-62"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'pv:'</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">T</span><span class="p">)))</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-25-63" name="__codelineno-25-63" href="#__codelineno-25-63"></a>
+<a id="__codelineno-25-64" name="__codelineno-25-64" href="#__codelineno-25-64"></a><span class="c1"># 7. Дифференцирование</span>
+<a id="__codelineno-25-65" name="__codelineno-25-65" href="#__codelineno-25-65"></a><span class="n">d_datax</span> <span class="o">=</span> <span class="n">datax</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">datax</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<a id="__codelineno-25-66" name="__codelineno-25-66" href="#__codelineno-25-66"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">d_datax</span><span class="p">)</span>
+<a id="__codelineno-25-67" name="__codelineno-25-67" href="#__codelineno-25-67"></a>
+<a id="__codelineno-25-68" name="__codelineno-25-68" href="#__codelineno-25-68"></a><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">d_datax</span><span class="p">[:</span><span class="mi">150</span><span class="p">],</span> <span class="n">d_datax</span><span class="p">[</span><span class="mi">150</span><span class="p">:]</span>
+<a id="__codelineno-25-69" name="__codelineno-25-69" href="#__codelineno-25-69"></a><span class="n">m1</span><span class="p">,</span> <span class="n">s1</span> <span class="o">=</span> <span class="n">x1</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">x1</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<a id="__codelineno-25-70" name="__codelineno-25-70" href="#__codelineno-25-70"></a><span class="n">m2</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="n">x2</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">x2</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<a id="__codelineno-25-71" name="__codelineno-25-71" href="#__codelineno-25-71"></a><span class="n">T</span> <span class="o">=</span> <span class="p">(</span><span class="n">m1</span> <span class="o">-</span> <span class="n">m2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n1</span> <span class="o">+</span> <span class="n">s2</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n2</span><span class="p">)</span>
+<a id="__codelineno-25-72" name="__codelineno-25-72" href="#__codelineno-25-72"></a><span class="nb">print</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+<a id="__codelineno-25-73" name="__codelineno-25-73" href="#__codelineno-25-73"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'pv:'</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">T</span><span class="p">)))</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-25-74" name="__codelineno-25-74" href="#__codelineno-25-74"></a>
+<a id="__codelineno-25-75" name="__codelineno-25-75" href="#__codelineno-25-75"></a><span class="c1"># 8. Сезонное дифференцирование</span>
+<a id="__codelineno-25-76" name="__codelineno-25-76" href="#__codelineno-25-76"></a><span class="n">s</span> <span class="o">=</span> <span class="mi">72</span>
+<a id="__codelineno-25-77" name="__codelineno-25-77" href="#__codelineno-25-77"></a><span class="n">d_seasonal</span> <span class="o">=</span> <span class="n">datax</span><span class="p">[</span><span class="n">s</span><span class="p">:]</span> <span class="o">-</span> <span class="n">datax</span><span class="p">[:</span><span class="o">-</span><span class="n">s</span><span class="p">]</span>
+<a id="__codelineno-25-78" name="__codelineno-25-78" href="#__codelineno-25-78"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">d_seasonal</span><span class="p">)</span>
+<a id="__codelineno-25-79" name="__codelineno-25-79" href="#__codelineno-25-79"></a>
+<a id="__codelineno-25-80" name="__codelineno-25-80" href="#__codelineno-25-80"></a><span class="c1"># 9. ARIMA на синтетическом ряде</span>
+<a id="__codelineno-25-81" name="__codelineno-25-81" href="#__codelineno-25-81"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.arima.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARIMA</span>
+<a id="__codelineno-25-82" name="__codelineno-25-82" href="#__codelineno-25-82"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ARIMA</span><span class="p">(</span><span class="n">datax</span><span class="p">[:</span><span class="o">-</span><span class="mi">100</span><span class="p">],</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<a id="__codelineno-25-83" name="__codelineno-25-83" href="#__codelineno-25-83"></a><span class="n">model_fit</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<a id="__codelineno-25-84" name="__codelineno-25-84" href="#__codelineno-25-84"></a><span class="n">yp</span> <span class="o">=</span> <span class="n">model_fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">datax</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-25-85" name="__codelineno-25-85" href="#__codelineno-25-85"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">datax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'source'</span><span class="p">)</span>
+<a id="__codelineno-25-86" name="__codelineno-25-86" href="#__codelineno-25-86"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">yp</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'prediction'</span><span class="p">)</span>
+<a id="__codelineno-25-87" name="__codelineno-25-87" href="#__codelineno-25-87"></a><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-25-88" name="__codelineno-25-88" href="#__codelineno-25-88"></a>
+<a id="__codelineno-25-89" name="__codelineno-25-89" href="#__codelineno-25-89"></a><span class="c1"># 10. Солнечные пятна: ARMA(2,0,2)</span>
+<a id="__codelineno-25-90" name="__codelineno-25-90" href="#__codelineno-25-90"></a><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'files/SN_d_tot_V2.0.txt'</span><span class="p">)</span>
+<a id="__codelineno-25-91" name="__codelineno-25-91" href="#__codelineno-25-91"></a><span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-25-92" name="__codelineno-25-92" href="#__codelineno-25-92"></a><span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-25-93" name="__codelineno-25-93" href="#__codelineno-25-93"></a>    <span class="n">d</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<a id="__codelineno-25-94" name="__codelineno-25-94" href="#__codelineno-25-94"></a>    <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">d</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">5</span><span class="p">]])</span>
+<a id="__codelineno-25-95" name="__codelineno-25-95" href="#__codelineno-25-95"></a><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-25-96" name="__codelineno-25-96" href="#__codelineno-25-96"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-25-97" name="__codelineno-25-97" href="#__codelineno-25-97"></a>
+<a id="__codelineno-25-98" name="__codelineno-25-98" href="#__codelineno-25-98"></a><span class="n">arma</span> <span class="o">=</span> <span class="n">ARIMA</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<a id="__codelineno-25-99" name="__codelineno-25-99" href="#__codelineno-25-99"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"ARMA model params:"</span><span class="p">,</span> <span class="n">arma</span><span class="o">.</span><span class="n">params</span><span class="p">)</span>
+<a id="__codelineno-25-100" name="__codelineno-25-100" href="#__codelineno-25-100"></a><span class="n">arpred</span> <span class="o">=</span> <span class="n">arma</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-25-101" name="__codelineno-25-101" href="#__codelineno-25-101"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'OBS'</span><span class="p">)</span>
+<a id="__codelineno-25-102" name="__codelineno-25-102" href="#__codelineno-25-102"></a><span class="n">pp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">arpred</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'PRED'</span><span class="p">)</span>
+<a id="__codelineno-25-103" name="__codelineno-25-103" href="#__codelineno-25-103"></a><span class="n">pp</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">60</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-25-104" name="__codelineno-25-104" href="#__codelineno-25-104"></a><span class="n">pp</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-25-105" name="__codelineno-25-105" href="#__codelineno-25-105"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"RMSE:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">arma</span><span class="o">.</span><span class="n">resid</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+</code></pre></div>
+<h3 id="_5">Что делает код<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>Первый блок создаёт синтетический ряд: сезонную компоненту с модуляцией, линейный тренд и гауссов шум. <code>datax</code> — то, что анализируется; <code>datay</code> — запасной вариант, который дальше не используется.</p>
+<p>Второй блок считает ACF до лага 100. По графику видно затухание и периодические всплески; это подсказка для выбора периода декомпозиции.</p>
+<p>Третий блок раскладывает ряд на тренд, сезон и остаток с периодом 45, затем перебирает периоды 70–79. Каждый вызов <code>plot()</code> рисует четыре панели; <code>plt.title</code> подписывает период.</p>
+<p>Четвёртый блок делит ряд на две половины по 150 точек, считает средние и стандартные отклонения, затем <span class="arithmatex">\(T\)</span>-статистику и нормальное <span class="arithmatex">\(p\)</span>-значение. Это проверка сдвига среднего, а не полный тест стационарности.</p>
+<p>Пятый блок запускает ADF. <code>result[0]</code> — статистика, <code>result[1]</code> — <span class="arithmatex">\(p\)</span>-значение, <code>result[4]</code> — критические значения. Если статистика меньше критического (более отрицательна), гипотеза единичного корня отвергается.</p>
+<p>Шестой блок применяет Бокс—Кокс к сдвинутому ряду. <code>boxcox</code> возвращает преобразованные значения и оптимальную <span class="arithmatex">\(\lambda\)</span>; <code>print</code> показывает <span class="arithmatex">\(\lambda\approx1{,}04\)</span>. Затем повторяется проверка среднего — она показывает, что преобразование не убрало тренд.</p>
+<p>Седьмой блок считает первые разности и снова проверяет среднее. <span class="arithmatex">\(p\)</span>-значение около <span class="arithmatex">\(0{,}96\)</span> означает, что средние половин неразличимы.</p>
+<p>Восьмой блок считает сезонные разности с <span class="arithmatex">\(s=72\)</span> и рисует результат. Формально проверка стационарности для них не выводится, но по графику ряд выглядит стабильнее.</p>
+<p>Девятый блок обучает ARIMA(25,1,10) на первых 200 точках и прогнозирует весь ряд. <code>end=datax.shape[0]-1</code> даёт ровно 300 значений, чтобы длины совпадали.</p>
+<p>Десятый блок читает солнечные пятна, обучает ARMA(2,0,2) и строит прогноз. <code>RMSE</code> считается по остаткам обучения, поэтому это не тестовая ошибка. Перебор порядков в ноутбуке содержит ошибку с <code>arma.resid</code>; в разделе 10 объяснено, как её исправить.</p>
+<h2 id="_6">Формулы<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Формула</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Среднее</td>
+<td><span class="arithmatex">\(\bar x=\frac1n\sum x_i\)</span></td>
+<td>Оценка уровня</td>
+</tr>
+<tr>
+<td>Стандартное отклонение</td>
+<td><span class="arithmatex">\(s=\sqrt{\frac1n\sum(x_i-\bar x)^2}\)</span></td>
+<td>Разброс</td>
+</tr>
+<tr>
+<td>Тест средних</td>
+<td><span class="arithmatex">\(T=\frac{m_1-m_2}{\sqrt{s_1^2/n_1+s_2^2/n_2}}\)</span></td>
+<td>Сравнение двух половин</td>
+</tr>
+<tr>
+<td>ADF-регрессия</td>
+<td><span class="arithmatex">\(\Delta y_t=\alpha+\gamma y_{t-1}+\sum\delta_i\Delta y_{t-i}+\varepsilon_t\)</span></td>
+<td>Проверка единичного корня</td>
+</tr>
+<tr>
+<td>ACF</td>
+<td><span class="arithmatex">\(\rho(k)=\gamma(k)/\gamma(0)\)</span></td>
+<td>Корреляция с лагом</td>
+</tr>
+<tr>
+<td>Автоковариация</td>
+<td><span class="arithmatex">\(\gamma(k)=\mathbb{E}[(x_t-\mu)(x_{t+k}-\mu)]\)</span></td>
+<td>Зависимость от лага</td>
+</tr>
+<tr>
+<td>Аддитивная декомпозиция</td>
+<td><span class="arithmatex">\(y_t=T_t+S_t+R_t\)</span></td>
+<td>Тренд + сезон + остаток</td>
+</tr>
+<tr>
+<td>Бокс—Кокс</td>
+<td><span class="arithmatex">\(y^{(\lambda)}=(y^\lambda-1)/\lambda\)</span></td>
+<td>Стабилизация дисперсии</td>
+</tr>
+<tr>
+<td>Логарифм</td>
+<td><span class="arithmatex">\(y^{(0)}=\ln y\)</span></td>
+<td>Частный случай <span class="arithmatex">\(\lambda=0\)</span></td>
+</tr>
+<tr>
+<td>Первая разность</td>
+<td><span class="arithmatex">\(\Delta x_t=x_t-x_{t-1}\)</span></td>
+<td>Удаление линейного тренда</td>
+</tr>
+<tr>
+<td>Сезонная разность</td>
+<td><span class="arithmatex">\(\Delta_s x_t=x_t-x_{t-s}\)</span></td>
+<td>Удаление сезона</td>
+</tr>
+<tr>
+<td>ARIMA</td>
+<td><span class="arithmatex">\(\Delta^d x_t\)</span> описывается ARMA(<span class="arithmatex">\(p,q\)</span>)</td>
+<td>Модель с интегрированием</td>
+</tr>
+<tr>
+<td>MSE</td>
+<td><span class="arithmatex">\(\frac1n\sum(y_i-\hat y_i)^2\)</span></td>
+<td>Квадрат ошибки</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td><span class="arithmatex">\(\sqrt{\mathrm{MSE}}\)</span></td>
+<td>Ошибка в единицах ряда</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">Задание / практика<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>Нужно:</p>
+<ol>
+<li>Построить синтетический ряд и посмотреть на его компоненты.</li>
+<li>Построить ACF и сезонную декомпозицию; подобрать период.</li>
+<li>Проверить стационарность по среднему и тестом Дики—Фуллера.</li>
+<li>Применить Бокс—Кокс и убедиться, помогает ли он.</li>
+<li>Применить обычное и сезонное дифференцирование, проверить результат.</li>
+<li>Обучить ARIMA на обучающей части, предсказать тестовую, построить график.</li>
+<li>Для солнечных пятен обучить ARMA/ARIMA, предсказать последние 60 точек и посчитать RMSE на тесте.</li>
+<li>Перебрать <span class="arithmatex">\(p\)</span> и <span class="arithmatex">\(q\)</span>, выбрать лучшую модель по тестовой ошибке, прислать параметры и график.</li>
+</ol>
+<p>В записи советуют брать обучающую часть побольше, а порядки модели поменьше: ARIMA с большими <span class="arithmatex">\(p\)</span> и <span class="arithmatex">\(q\)</span> долго обучается и легко переобучается. Оценивать качество нужно только на тестовой части.</p>
+<h2 id="_8">Что спросят<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><strong>Что такое стационарность в широком смысле?</strong>
+Постоянное среднее, конечная постоянная дисперсия и автоковариация, зависящая только от лага. Это минимальное условие для ARMA.</p>
+<p><strong>Чем отличается строгая стационарность?</strong>
+Требует неизменности всего совместного распределения при сдвиге времени, а не только первых двух моментов.</p>
+<p><strong>Как проверить нестационарность по среднему?</strong>
+Разделить ряд на две части, сравнить средние статистикой <span class="arithmatex">\(T=(m_1-m_2)/\sqrt{s_1^2/n_1+s_2^2/n_2}\)</span> и посмотреть <span class="arithmatex">\(p\)</span>-значение.</p>
+<p><strong>Что проверяет ADF?</strong>
+Нулевую гипотезу единичного корня, то есть нестационарность. Если <span class="arithmatex">\(p\)</span> мало, гипотеза отвергается в пользу стационарности.</p>
+<p><strong>Почему в ноутбуке ADF даёт <span class="arithmatex">\(p=0{,}136\)</span>, а вывод всё равно «нестационарен»?</strong>
+Потому что при <span class="arithmatex">\(p&gt;0{,}05\)</span> мы не отвергаем единичный корень. Это и означает, что ряд нельзя считать стационарным. Формулировка в ноутбуке про «отвержение <abbr title="Нулевая гипотеза">H0</abbr> стационарности» неверна.</p>
+<p><strong>Что показывает ACF?</strong>
+Корреляцию ряда с его сдвинутой копией. Медленное убывание — тренд, периодические всплески — сезонность.</p>
+<p><strong>Что делает Бокс—Кокс?</strong>
+Стабилизирует дисперсию через степень <span class="arithmatex">\(\lambda\)</span>. Он не убирает тренд; при <span class="arithmatex">\(\lambda\approx1\)</span> почти ничего не меняет.</p>
+<p><strong>Чем обычное дифференцирование отличается от сезонного?</strong>
+Обычное вычитает предыдущее значение и убирает тренд; сезонное вычитает значение на период назад и убирает сезон.</p>
+<p><strong>Что означают <span class="arithmatex">\(p,d,q\)</span> в ARIMA?</strong>
+<span class="arithmatex">\(p\)</span> — порядок авторегрессии, <span class="arithmatex">\(d\)</span> — число дифференцирований, <span class="arithmatex">\(q\)</span> — порядок скользящего среднего.</p>
+<p><strong>Как вернуть прогноз в исходный масштаб?</strong>
+Проинтегрировать разности и обратить Бокс—Кокс, если он применялся.</p>
+<h2 id="_9">Связи<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li>С лекцией 5: ARMA/ARIMA и стационарность — продолжение темы параметрического спектра и временных рядов.</li>
+<li>С практикой 8: там ARIMA применялась к короткому ряду и обсуждались окна; здесь акцент на подготовке ряда и проверке стационарности.</li>
+<li>С теорией вероятностей: <span class="arithmatex">\(t\)</span>-тест, нормальное приближение, автоковариация и MSE — базовые статистические инструменты.</li>
+<li>С домашками: анализ солнечных пятен, подбор периода и прогноз ARIMA — типичные задания на временные ряды.</li>
+<li>С реальными задачами: схема «график → ACF → тест → преобразование → модель → проверка на тесте» применима к продажам, трафику, температуре и любым рядам с трендом и сезоном.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Личный тренажёр для домашек
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "header.autohide"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax-loader.js"></script>
+      
+        <script src="../../../javascripts/a11y.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/lib/codemirror.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/sql/sql.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/python/python.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/closebrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/hint/show-hint.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/comment/comment.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/display/placeholder.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/selection/active-line.js"></script>
+      
+        <script src="../../../javascripts/sql-playground.js"></script>
+      
+        <script src="../../../javascripts/mssql-local.js"></script>
+      
+        <script src="../../../javascripts/igu-sandbox.js"></script>
+      
+        <script src="../../../javascripts/content-layer.js"></script>
+      
+        <script src="../../../javascripts/quiz.js"></script>
+      
+        <script src="../../../javascripts/mission.js"></script>
+      
+        <script src="../../../javascripts/review.js"></script>
+      
+        <script src="../../../javascripts/course-shell.js"></script>
+      
+        <script src="../../../javascripts/practice-dock.js"></script>
+      
+        <script src="../../../javascripts/sandbox-tabs.js"></script>
+      
+        <script src="../../../javascripts/audio-seek.js"></script>
+      
+        <script src="../../../javascripts/motion.js"></script>
+      
+        <script src="../../../javascripts/course-cards.js"></script>
+      
+        <script src="../../../javascripts/mermaid-precapture.js"></script>
+      
+        <script src="../../../javascripts/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../javascripts/sidebar-top.js"></script>
+      
+    
+  </body>
+</html>

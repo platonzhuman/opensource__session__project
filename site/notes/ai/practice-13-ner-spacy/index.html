@@ -1,0 +1,1409 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Один заход — одна домашка">
+      
+      
+      
+        <link rel="canonical" href="https://platonzhuman.github.io/opensource__session__project/notes/ai/practice-13-ner-spacy/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>NER: BIO-разметка и spaCy - Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/playground.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/service.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mission.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/review.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-shell.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/practice-dock.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/app.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-palette.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/liquid-glass.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/motion.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mssql-local.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-pages.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/lib/codemirror.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/addon/hint/show-hint.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ner-bio-spacy" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Learning" class="md-header__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              NER: BIO-разметка и spaCy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Поделиться" aria-label="Поделиться" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Сегодня
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Записи
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Курсы
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../sandbox/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Практика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../review/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Повторение
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning" class="md-nav__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сегодня
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Записи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../courses/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курсы
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        О чём эта запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные идеи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный разбор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Полный разбор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ner-bio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Задача NER и схема BIO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Формат датасета
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Сборка рецептов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Визуализация разметки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Конвертер слов и тегов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Архитектура модели
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Что модель видит на самом деле
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Обучение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-300-666" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Оценка: 300 рецептов и 666 токенов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Отчёт и перепутанные аргументы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-spacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. spaCy: готовая модель
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Вырезание главы регулярным выражением
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Сущности и их типы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-spacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Где spaCy ошибается
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Два подхода рядом
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делает код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формулы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание / практика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что спросят
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ner-bio-spacy">NER: BIO-разметка и spaCy<a class="headerlink" href="#ner-bio-spacy" title="Permanent link">&para;</a></h1>
+<h2 id="_1">О чём эта запись<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Две практики об одной задаче — извлечении именованных сущностей (Named Entity Recognition, NER). В первой строится собственная модель для кулинарных рецептов: текст уже разбит на слова, каждому приписан тег BIO, и сеть <code>Embedding → LSTM → Dense</code> учится их предсказывать. Разбираются формат датасета, конвертация в индексы, архитектура, обучение и матрица ошибок. Во второй та же задача решается готовой моделью spaCy: из «Моби Дика» вырезается глава, первые 100 предложений подаются в <code>en_core_web_sm</code>, сущности выводятся списком и через <code>displacy</code>.</p>
+<p>Смысл пары: сравнить NER «с нуля» на доменном датасете и NER «из коробки» на предобученной модели.</p>
+<h2 id="_2">Главные идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>NER — это разметка последовательности: каждому токену назначается класс сущности, а не всей строке один класс.</li>
+<li>Схема BIO: <code>B-</code> начинает сущность, <code>I-</code> продолжает её, <code>OTHER</code> (аналог <code>O</code>) означает «вне сущности».</li>
+<li>В рецептах размечены количества (<code>QTY</code>), единицы (<code>UNIT</code>), названия ингредиентов (<code>NAME</code>), комментарии (<code>COMMENT</code>), индексы (<code>INDEX</code>) и концы диапазонов (<code>RANGE_END</code>).</li>
+<li>Модель в ноутбуке сжимает шесть слов в один вектор LSTM и разворачивает его в 60 логитов; это упрощение, а не полноценный token classification.</li>
+<li><code>Softmax(axis=1)</code> в этой модели нормирует вероятности по позициям, а не по тегам, что не соответствует попозиционной кросс-энтропии.</li>
+<li>Качество на 666 токенах: accuracy 0.70, macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> 0.53; хорошо работают частые классы <code>B-QTY</code>, <code>B-UNIT</code>, <code>B-NAME</code>, редкие — почти не предсказываются.</li>
+<li>spaCy даёт готовые типы <code>PERSON</code>, <code>GPE</code>, <code>DATE</code>, <code>CARDINAL</code>, <code>NORP</code> и другие, но без обучения на домене и с ошибками на неоднозначных словах.</li>
+</ul>
+<h2 id="_3">Полный разбор<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1-ner-bio">1. Задача NER и схема BIO<a class="headerlink" href="#1-ner-bio" title="Permanent link">&para;</a></h3>
+<p>Извлечение именованных сущностей отвечает на вопрос, какие фрагменты текста являются именами, организациями, датами, суммами. В отличие от классификации всего текста, здесь нужен ответ для каждого слова, поэтому задача формулируется как <strong>разметка последовательности</strong>: на входе список токенов, на выходе список тегов той же длины.</p>
+<p>Схема BIO кодирует границы сущности:</p>
+<ul>
+<li><code>B-X</code> — первый токен сущности типа <code>X</code> (begin);</li>
+<li><code>I-X</code> — продолжение сущности типа <code>X</code> (inside);</li>
+<li><code>O</code> — вне сущности (outside). В этом датасете вместо <code>O</code> используется <code>OTHER</code>.</li>
+</ul>
+<p>Пример из ноутбука:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1$1/4      B-QTY
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cups       B-UNIT
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cooked     B-COMMENT
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>and        I-COMMENT
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>butternut  B-NAME
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>squash     I-NAME
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>,          OTHER
+</code></pre></div>
+<p>Читается так: количество — <code>1$1/4</code>, единица — <code>cups</code>, комментарий начинается на <code>cooked</code> и продолжается на <code>and</code>, название ингредиента — «butternut squash», запятая — вне сущности.</p>
+<p>Схема BIO решает проблему склеивания соседних сущностей одного типа: если бы все токены имени были помечены просто <code>NAME</code>, два стоящих рядом названия слились бы в одно. <code>B-</code> начинает новую сущность, <code>I-</code> продолжает.</p>
+<h3 id="2">2. Формат датасета<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">datafile</span> <span class="o">=</span> <span class="s1">'files/BIO_recipe_dataset.txt'</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">lines</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">datafile</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+</code></pre></div>
+<p>Файл читается целиком, обрезается по краям и делится по переводу строки. Каждая непустая строка — «слово табуляция тег», пустая строка разделяет рецепты.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">form_vocabulary_and_tagset</span><span class="p">(</span><span class="n">recipes</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">dictionary</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">labels</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">recipes</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>            <span class="n">word</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>            <span class="n">dictionary</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            <span class="n">labels</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">return</span> <span class="n">dictionary</span><span class="p">,</span> <span class="n">labels</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">vocabulary</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">form_vocabulary_and_tagset</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+</code></pre></div>
+<p><code>set</code> убирает повторы: словарь — это все уникальные слова, а не все вхождения. <code>line.split('\t')</code> делит строго по табуляции; если в слове встретится табуляция, разбор сломается, но в этом датасете такого нет.</p>
+<p>Получается 5 194 уникальных слова и 10 тегов: <code>B-QTY</code>, <code>B-UNIT</code>, <code>B-NAME</code>, <code>B-COMMENT</code>, <code>B-INDEX</code>, <code>B-RANGE_END</code>, <code>I-COMMENT</code>, <code>I-NAME</code>, <code>I-UNIT</code>, <code>OTHER</code>. Обратите внимание: <code>I-QTY</code>, <code>I-INDEX</code>, <code>I-RANGE_END</code> отсутствуют — такие сущности всегда длины 1 или размечены иначе.</p>
+<p>Смысл тегов: <code>QTY</code> — количество («1», «1$1/2»); <code>UNIT</code> — единица («cups», «stalks»); <code>NAME</code> — название ингредиента; <code>COMMENT</code> — комментарий: нарезка, состояние, уточнение («cooked», «frozen»); <code>RANGE_END</code> — конец диапазона в «2-3»; <code>INDEX</code> — числовой индекс, точный смысл которого по одному примеру не восстановить (иногда стоит там, где ожидается <code>QTY</code>, — это особенность датасета); <code>OTHER</code> — запятые, союзы, предлоги.</p>
+<p>Токенизация уже сделана, знаки препинания — отдельные токены: модель не режет текст на слова, она получает готовые.</p>
+<h3 id="3">3. Сборка рецептов<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">prepare_data</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">recipes_w_tags</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">recipe</span><span class="p">,</span> <span class="n">tags</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>            <span class="n">word</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>            <span class="n">recipe</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>            <span class="n">tags</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">recipe</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>                <span class="n">recipes_w_tags</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">recipe</span><span class="p">,</span> <span class="n">tags</span><span class="p">))</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>            <span class="n">recipe</span><span class="p">,</span> <span class="n">tags</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="k">return</span> <span class="n">recipes_w_tags</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="n">recipes_w_tags</span> <span class="o">=</span> <span class="n">prepare_data</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">recipes_w_tags</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="nb">len</span><span class="p">(</span><span class="n">recipes_w_tags</span><span class="p">)</span>
+</code></pre></div>
+<p>Функция накапливает слова и теги, пока не встретит пустую строку, затем сохраняет пару списков и начинает новую. Результат — 49 847 рецептов. В первом рецепте интересно, что после <code>or</code> снова идёт <code>B-NAME</code> для <code>squash</code>, а <code>1</code> и <code>10-ounce package frozen</code> помечены как <code>I-COMMENT</code>. Разметка не идеальна, и модель учится в том числе на её шуме.</p>
+<p>Есть пограничный случай: если файл не заканчивается пустой строкой, последний рецепт не будет добавлен. В коде это не обработано; при 49 847 записях потеря одного рецепта незаметна, но в общем случае это ошибка.</p>
+<h3 id="4">4. Визуализация разметки<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>Для проверки разметки используется <code>ipymarkup</code>: <code>show_markup</code> склеивает слова через пробел, срезает у тегов префиксы <code>B-</code> и <code>I-</code>, чтобы сущность красилась одним цветом, и вычисляет <strong>символьные смещения</strong> начала и конца каждого отрезка. Когда тег меняется, текущий отрезок сохраняется и начинается новый. Смещения считаются по длинам слов плюс пробелы, потому что <code>ipymarkup</code> работает с позициями в строке. Функция полезна для отладки: рядом выводятся истинная и предсказанная разметка.</p>
+<h3 id="5">5. Конвертер слов и тегов<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>Модель не работает со строками, поэтому нужен словарь «строка → номер». Класс <code>Converter</code> сортирует словарь и теги, строит прямые и обратные отображения и умеет переводить список слов в массив <code>int32</code>, а индексы — обратно в теги. Сортировка делает отображение детерминированным: при повторном запуске те же слова получат те же номера. Без неё порядок зависел бы от входа в <code>set</code>.</p>
+<p>Здесь есть скрытая ошибка. Значение по умолчанию <code>max_words=-1</code>, а условие <code>len(words) &gt;= max_words</code> при <code>max_words=-1</code> всегда истинно. Тогда срез <code>[: -1]</code> отбрасывает <strong>последнее</strong> слово, а не «все слова». Если вызвать <code>words_to_index(recipe)</code> без второго аргумента, результат будет неполным. В ноутбуке везде передаётся <code>max_words=MAX_WORDS</code>, поэтому ошибка не проявляется, но это классическая ловушка с значением по умолчанию.</p>
+<p>Вторая особенность: если <code>len(words) &lt; max_words</code>, возвращается массив короче <code>max_words</code>, и форма не совпадает с ожидаемой моделью. Поэтому при обучении отбираются только рецепты длиной не меньше <code>MAX_WORDS</code>.</p>
+<p>Пример кодирования первого рецепта: <code>er: [57, 2245, 2133, 1520, 4060, 2650, …]</code>, <code>et: [3, 5, 0, 6, 6, 6, …]</code>. Числа — индексы в отсортированных словарях; <code>3</code> соответствует <code>B-QTY</code>, <code>5</code> — <code>B-UNIT</code>, <code>0</code> — <code>B-COMMENT</code> (точное соответствие зависит от сортировки).</p>
+<h3 id="6">6. Архитектура модели<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">EMBEDDING_DIM</span> <span class="o">=</span> <span class="mi">32</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">HIDDEN_DIM</span> <span class="o">=</span> <span class="mi">30</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">VOCAB_SIZE</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">converter</span><span class="o">.</span><span class="n">word_to_idx</span><span class="p">)</span>      <span class="c1"># 5194</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">TAGSET_SIZE</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">converter</span><span class="o">.</span><span class="n">tag_to_idx</span><span class="p">)</span>      <span class="c1"># 10</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">MAX_WORDS</span> <span class="o">=</span> <span class="mi">6</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">model</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">Sequential</span><span class="p">()</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">MAX_WORDS</span><span class="p">,)))</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">VOCAB_SIZE</span><span class="p">,</span> <span class="n">EMBEDDING_DIM</span><span class="p">))</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">LSTM</span><span class="p">(</span><span class="n">HIDDEN_DIM</span><span class="p">))</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="n">MAX_WORDS</span> <span class="o">*</span> <span class="n">TAGSET_SIZE</span><span class="p">))</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Reshape</span><span class="p">((</span><span class="n">MAX_WORDS</span><span class="p">,</span> <span class="n">TAGSET_SIZE</span><span class="p">)))</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Softmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+</code></pre></div>
+<p>Разберём по слоям.</p>
+<p><code>Embedding(5194, 32)</code> превращает номер слова в обучаемый вектор длины 32. Это компактнее one-hot на 5194 позиции и позволяет близким по смыслу словам получать близкие векторы.</p>
+<p><code>LSTM(30)</code> читает шесть векторов и возвращает <strong>один</strong> вектор длины 30 — последнее состояние. По умолчанию <code>return_sequences=False</code>, поэтому последовательность исчезает: остаётся её сжатое описание.</p>
+<p><code>Dense(60)</code> выдаёт 60 чисел — по 10 на каждую из 6 позиций. <code>Reshape((6, 10))</code> разворачивает их в таблицу «позиция × тег». <code>Softmax(axis=1)</code> нормирует по оси позиций.</p>
+<p>Параметры: <code>Embedding</code> — <span class="arithmatex">\(5194 \cdot 32 = 166\,208\)</span>; <code>LSTM</code> — <span class="arithmatex">\(4 \cdot ((32 + 30) \cdot 30 + 30) = 7560\)</span>; <code>Dense</code> — <span class="arithmatex">\(30 \cdot 60 + 60 = 1860\)</span>. Итого <span class="arithmatex">\(175\,628\)</span>, как в <code>summary</code>.</p>
+<p>У этой архитектуры два концептуальных недостатка. Во-первых, после LSTM остаётся один вектор на весь рецепт, поэтому различия между позициями восстанавливаются только из него; нормальная token classification использует <code>return_sequences=True</code>, чтобы у каждой позиции было своё состояние. Во-вторых, <code>Softmax(axis=1)</code> нормирует вероятности <strong>по шести позициям</strong> для каждого тега, а не по десяти тегам для каждой позиции; для попозиционной кросс-энтропии нужна <code>axis=-1</code>. Модель всё равно обучается, но это учебное упрощение, а не правильная схема.</p>
+<h3 id="7">7. Что модель видит на самом деле<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">encoded_recipe</span><span class="p">,</span> <span class="n">encoded_tags</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">p</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">recipe</span><span class="p">,</span> <span class="n">tags</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">training_data</span><span class="p">):</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">p</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">recipe</span><span class="p">))</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">recipe</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">MAX_WORDS</span><span class="p">:</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="n">encoded_recipe</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">converter</span><span class="o">.</span><span class="n">words_to_index</span><span class="p">(</span><span class="n">recipe</span><span class="p">,</span> <span class="n">max_words</span><span class="o">=</span><span class="n">MAX_WORDS</span><span class="p">))</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        <span class="n">tags</span> <span class="o">=</span> <span class="n">converter</span><span class="o">.</span><span class="n">tags_to_index</span><span class="p">(</span><span class="n">tags</span><span class="p">,</span> <span class="n">max_words</span><span class="o">=</span><span class="n">MAX_WORDS</span><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        <span class="n">encoded_tags</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>            <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">to_categorical</span><span class="p">(</span><span class="n">tags</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="n">TAGSET_SIZE</span><span class="p">))</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">encoded_recipe</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">encoded_recipe</span><span class="p">)</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">encoded_tags</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">encoded_tags</span><span class="p">)</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">encoded_recipe</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">encoded_tags</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</code></pre></div>
+<p><code>MAX_WORDS = 6</code> переопределяет более раннее значение 48 (максимальная длина рецепта). Обучение идёт только на рецептах длиной не меньше 6, и от каждого берутся <strong>первые шесть токенов</strong>. Получается 15 733 примера формы <code>(15733, 6)</code> и метки <code>(15733, 6, 10)</code> после one-hot.</p>
+<p>Это важное ограничение: модель никогда не видит середину и конец рецепта. В первых шести токенах обычно стоят количество, единица и начало комментария; название ингредиента часто попадает, но не всегда. Отсюда и распределение качества: частые классы начала строки предсказываются хорошо, редкие — плохо.</p>
+<h3 id="8">8. Обучение<a class="headerlink" href="#8" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">model</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s1">'adam'</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s1">'categorical_crossentropy'</span><span class="p">,</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>              <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">AUC</span><span class="p">(</span><span class="n">curve</span><span class="o">=</span><span class="s1">'PR'</span><span class="p">)])</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">callback</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">callbacks</span><span class="o">.</span><span class="n">EarlyStopping</span><span class="p">(</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">monitor</span><span class="o">=</span><span class="s1">'val_loss'</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'min'</span><span class="p">,</span> <span class="n">patience</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">restore_best_weights</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">encoded_recipe</span><span class="p">,</span> <span class="n">encoded_tags</span><span class="p">,</span> <span class="n">validation_split</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>          <span class="n">epochs</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">callback</span><span class="p">])</span>
+</code></pre></div>
+<p><code>categorical_crossentropy</code> сравнивает распределение по 10 тегам с one-hot целью на каждой из 6 позиций. <code>AUC(curve='PR')</code> — площадь под кривой precision-recall; для многоклассового выхода Keras усредняет по классам, поэтому метрика не так информативна, как для бинарной задачи.</p>
+<p><code>EarlyStopping</code> следит за <code>val_loss</code>, терпит три эпохи без улучшения и возвращает лучшие веса. В логе:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Epoch 1/100  loss: 0.3484  val_loss: 0.5103  auc: 0.7485  val_auc: 0.7133
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Epoch 2/100  loss: 0.3378  val_loss: 0.5088  auc: 0.7323  val_auc: 0.6872
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>Epoch 3/100  loss: 0.3294  val_loss: 0.5105  auc: 0.7075  val_auc: 0.6658
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>Epoch 4/100  loss: 0.3201  val_loss: 0.5165  auc: 0.6940  val_auc: 0.6488
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>Epoch 5/100  loss: 0.3134  val_loss: 0.5211  auc: 0.6701  val_auc: 0.6176
+</code></pre></div>
+<p>Обучение останавливается на пятой эпохе. Loss на обучении падает, а <code>val_loss</code> после второй эпохи растёт — признак переобучения. AUC падает и на обучении, и на валидации: метрика и loss ведут себя по-разному при многоклассовом усреднении и дисбалансе.</p>
+<h3 id="9-300-666">9. Оценка: 300 рецептов и 666 токенов<a class="headerlink" href="#9-300-666" title="Permanent link">&para;</a></h3>
+<p>Функция <code>predict_tags</code> кодирует рецепт, подаёт его в модель, берёт <code>argmax</code> по последней оси и переводит номера обратно в теги. Цикл 300 раз выбирает случайный рецепт из <code>test_data</code>, пропускает короткие и накапливает истинные и предсказанные теги. Тестовая часть — 9 847 рецептов, индексы берутся из первых 7000, поэтому часть теста не используется. Каждый рецепт даёт 6 предсказаний, всего 666 токенов.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">predict_tags</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">converter</span><span class="p">,</span> <span class="n">recipe</span><span class="p">):</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">encoded_recipe</span> <span class="o">=</span> <span class="n">converter</span><span class="o">.</span><span class="n">words_to_index</span><span class="p">(</span><span class="n">recipe</span><span class="p">,</span> <span class="n">max_words</span><span class="o">=</span><span class="n">MAX_WORDS</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">er</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">encoded_recipe</span><span class="p">])</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">encoded_tags</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">er</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="k">return</span> <span class="n">encoded_tags</span><span class="p">,</span> <span class="n">converter</span><span class="o">.</span><span class="n">indices_to_tags</span><span class="p">(</span><span class="n">encoded_tags</span><span class="p">)</span>
+</code></pre></div>
+<p>Матрица ошибок 10 × 10 (строки — истина, столбцы — предсказание):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>[[66,  5,  5,  2,  3,  2,  6,  2, 14, 34],
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a> [ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0],
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a> [ 2,  3, 82,  0,  6,  2,  3,  8,  1,  4],
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a> [ 0,  0,  0, 95,  0,  0,  1,  1,  0,  0],
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a> [ 0,  0,  0,  0,  4,  0,  0,  0,  0,  0],
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a> [ 0,  0,  0,  0,  3, 63,  0,  1,  0,  0],
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a> [ 9,  0,  3,  1, 10, 12, 89,  6,  2,  7],
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a> [ 3,  0,  4,  2,  2,  3,  5, 41,  2,  3],
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a> [ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0],
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a> [ 6,  1,  1,  2,  2,  1,  0,  2,  0, 29]]
+</code></pre></div>
+<p>Порядок классов — алфавитный: <code>B-COMMENT</code>, <code>B-INDEX</code>, <code>B-NAME</code>, <code>B-QTY</code>, <code>B-RANGE_END</code>, <code>B-UNIT</code>, <code>I-COMMENT</code>, <code>I-NAME</code>, <code>I-UNIT</code>, <code>OTHER</code>.</p>
+<p>Строки <code>B-INDEX</code> и <code>I-UNIT</code> целиком нулевые: в этой выборке из первых шести токенов таких истинных тегов нет. При этом модель всё равно иногда предсказывает <code>B-INDEX</code> и <code>I-UNIT</code> — эти классы есть в обучении, но не встречаются в данном срезе теста.</p>
+<h3 id="10">10. Отчёт и перепутанные аргументы<a class="headerlink" href="#10" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">classification_report</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">classification_report</span><span class="p">(</span><span class="n">yp_arr</span><span class="p">,</span> <span class="n">yt_arr</span><span class="p">)</span>
+</code></pre></div>
+<p>Здесь допущена ошибка: первым аргументом должно быть истинное <code>yt_arr</code>, вторым — предсказание <code>yp_arr</code> (сигнатура <code>classification_report(y_true, y_pred)</code>). Из-за перестановки accuracy остаётся правильной, precision и recall меняются местами, а <code>support</code> показывает число предсказаний, а не истинных объектов.</p>
+<p>Вывод:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>              precision  recall  f1-score  support
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>   B-COMMENT       0.47    0.77      0.59       86
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>     B-INDEX       0.00    0.00      0.00        9
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>      B-NAME       0.74    0.86      0.80       95
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>       B-QTY       0.98    0.93      0.95      102
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a> B-RANGE_END       1.00    0.13      0.24       30
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>      B-UNIT       0.94    0.76      0.84       83
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>   I-COMMENT       0.64    0.86      0.73      104
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>      I-NAME       0.63    0.67      0.65       61
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>      I-UNIT       0.00    0.00      0.00       19
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>       OTHER       0.66    0.38      0.48       77
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    accuracy                           0.70      666
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>   macro avg       0.61    0.54      0.53      666
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>weighted avg       0.71    0.70      0.68      666
+</code></pre></div>
+<p>Чтобы понять числа, посмотрим на строку <code>B-COMMENT</code> матрицы: из 139 истинных <code>B-COMMENT</code> правильно предсказано 66, то есть recall <span class="arithmatex">\(66/139 = 0.47\)</span>. В отчёте это число стоит в колонке <code>precision</code> — именно потому, что аргументы переставлены. Настоящая precision — <span class="arithmatex">\(66/86 = 0.77\)</span>, она стоит в колонке <code>recall</code>. <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> от перестановки не меняется: <span class="arithmatex">\(2 \cdot 0.47 \cdot 0.77 / (0.47 + 0.77) \approx 0.59\)</span>. Те же пары чисел получаются для <code>B-QTY</code> (recall 0.98, precision 0.93) и <code>B-NAME</code> (recall 0.74, precision 0.86).</p>
+<p>Итоговые выводы по качеству:</p>
+<ul>
+<li>accuracy 0.70 — доля правильно размеченных токенов;</li>
+<li>macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> 0.53 — среднее по классам без учёта их размера; низкое из-за редких классов;</li>
+<li>weighted <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> 0.68 — с учётом частот, ближе к реальному ощущению;</li>
+<li>сильные классы: <code>B-QTY</code> (0.95), <code>B-UNIT</code> (0.84), <code>B-NAME</code> (0.80) — они частые и стоят в начале рецепта;</li>
+<li>слабые: <code>B-RANGE_END</code> (0.24), <code>OTHER</code> (0.48), <code>B-INDEX</code> и <code>I-UNIT</code> (0) — редкие или отсутствующие в срезе.</li>
+</ul>
+<p>666 токенов — маленькая смещённая выборка; по ней нельзя судить о модели на полных рецептах.</p>
+<h3 id="11-spacy">11. spaCy: готовая модель<a class="headerlink" href="#11-spacy" title="Permanent link">&para;</a></h3>
+<p>Вторая практика начинается с загрузки модели:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">nlp</span> <span class="o">=</span> <span class="n">spacy</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"en_core_web_sm"</span><span class="p">)</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">nlp</span><span class="p">)</span>
+</code></pre></div>
+<p><code>spacy.load</code> загружает обученный пайплайн для английского языка. <code>en_core_web_sm</code> — маленькая версия: быстрая, но менее точная, чем <code>md</code> или <code>lg</code>. В объекте <code>nlp</code> уже есть токенизатор, разбиение на предложения и компонент NER; обучать ничего не нужно.</p>
+<h3 id="12">12. Вырезание главы регулярным выражением<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">spacy</span><span class="w"> </span><span class="kn">import</span> <span class="n">displacy</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"files/2701-0.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">text</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">matches</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"CHAPTER 1\. Loomings\.(.*?)CHAPTER 2\."</span><span class="p">,</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>                     <span class="n">text</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">chapter_1_text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">matches</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="n">doc_ch1</span> <span class="o">=</span> <span class="n">nlp</span><span class="p">(</span><span class="n">chapter_1_text</span><span class="p">)</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="n">first_100_sents</span> <span class="o">=</span> <span class="p">[</span><span class="n">sent</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">sent</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">doc_ch1</span><span class="o">.</span><span class="n">sents</span><span class="p">)[:</span><span class="mi">100</span><span class="p">]]</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">text_100_sents</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">first_100_sents</span><span class="p">)</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="n">doc2</span> <span class="o">=</span> <span class="n">nlp</span><span class="p">(</span><span class="n">text_100_sents</span><span class="p">)</span>
+</code></pre></div>
+<p><code>2701-0.txt</code> — текст «Моби Дика» с Project Gutenberg. Шаблон ищет заголовок первой главы и <strong>нежадно</strong> (<code>.*?</code>) захватывает всё до заголовка второй. <code>re.DOTALL</code> позволяет точке совпадать с переводом строки, иначе захват оборвался бы на первой строке.</p>
+<p><code>matches[-1]</code> берётся не случайно. Заголовок «CHAPTER 1. Loomings.» встречается дважды: в оглавлении и в начале главы. Первое совпадение — короткий кусок оглавления, последнее — реальный текст главы.</p>
+<p><code>re.sub(r"\s+", " ", ...)</code> заменяет все последовательности пробелов, табов и переводов строк на один пробел; абзацы теряются, но для NER это допустимо. <code>doc_ch1.sents</code> — генератор предложений, <code>list(...)[:100]</code> берёт первые сто, <code>sent.text</code> возвращает их текст. Предложения склеиваются и <strong>заново</strong> подаются в <code>nlp</code>: это не обязательно, но гарантирует, что NER видит ровно тот текст, который получился после склейки.</p>
+<h3 id="13">13. Сущности и их типы<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">for</span> <span class="n">ent</span> <span class="ow">in</span> <span class="n">doc2</span><span class="o">.</span><span class="n">ents</span><span class="p">:</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'word:'</span><span class="p">,</span> <span class="n">ent</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="s1">'label:'</span><span class="p">,</span> <span class="n">ent</span><span class="o">.</span><span class="n">label_</span><span class="p">)</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">displacy</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">doc2</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s1">'ent'</span><span class="p">,</span> <span class="n">jupyter</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p><code>doc2.ents</code> — список найденных сущностей. <code>ent.text</code> — фрагмент текста, <code>ent.label_</code> — тип. <code>displacy.render(..., style='ent')</code> рисует HTML с цветной подсветкой; <code>jupyter=True</code> нужен, чтобы результат отобразился в блокноте.</p>
+<p>Фрагмент вывода:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Some years ago   DATE
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>Cato             ORG
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>Manhattoes       PRODUCT
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>Indian           NORP
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>a few hours      TIME
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>Sabbath          PERSON
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>thousands upon thousands  CARDINAL
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>China            GPE
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>Prairies         FAC
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>Niagara          PERSON
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>thousand miles   QUANTITY
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>first            ORDINAL
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>the Van Rensselaers  ORG
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>Hardicanutes     LOC
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>the New Testament EVENT
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>a single penny   MONEY
+</code></pre></div>
+<p>Типы в отрывке: <code>DATE</code>/<code>TIME</code> — даты и время (<code>Some years ago</code>, <code>a few hours</code>); <code>PERSON</code> — люди и персонажи (<code>Niagara</code>, <code>Jove</code>, <code>Cook</code>); <code>ORG</code> — организации (<code>Cato</code>, <code>the Van Rensselaers</code>); <code>GPE</code>/<code>LOC</code>/<code>FAC</code> — страны, местности, объекты (<code>China</code>, <code>Hardicanutes</code>, <code>Prairies</code>); <code>NORP</code> — национальности и религиозные группы (<code>Indian</code>, <code>Persians</code>, <code>Stoics</code>); <code>PRODUCT</code> — продукты (<code>Manhattoes</code>); <code>EVENT</code> — события (<code>the New Testament</code>); <code>CARDINAL</code>/<code>ORDINAL</code>/<code>QUANTITY</code>/<code>MONEY</code> — числа и количества (<code>one</code>, <code>first</code>, <code>thousand miles</code>, <code>a single penny</code>).</p>
+<h3 id="14-spacy">14. Где spaCy ошибается<a class="headerlink" href="#14-spacy" title="Permanent link">&para;</a></h3>
+<p>Разметка выглядит правдоподобно, но в ней есть явные ошибки:</p>
+<ul>
+<li><code>Cato</code> помечен как <code>ORG</code>, хотя это человек (Катон);</li>
+<li><code>Sabbath</code> — <code>PERSON</code>, хотя это день недели;</li>
+<li><code>Niagara</code> — <code>PERSON</code>, хотя это водопад;</li>
+<li><code>forecastle</code> — <code>GPE</code>, хотя это часть корабля;</li>
+<li><code>Fates</code>, <code>Providence</code> — <code>GPE</code>, хотя это понятия/божества;</li>
+<li><code>don’t</code> — <code>CARDINAL</code>, <code>thing;—no</code> — <code>PERSON</code> — мусор на границах токенов.</li>
+</ul>
+<p>Причины: модель обучена на большом общем корпусе, а «Моби Дик» — проза XIX века с архаичной лексикой и необычными именами. Контекст <code>Niagara</code> может выглядеть как имя человека; модель статистическая и не знает мира, а версия <code>sm</code> уступает большим. NER всегда ошибается и на границах: <code>a few hours</code> — <code>TIME</code>, но артикль <code>a</code> вряд ли должен входить в сущность.</p>
+<p>В ноутбуке качество spaCy не измеряется: нет размеченного набора и метрик.</p>
+<h3 id="15">15. Два подхода рядом<a class="headerlink" href="#15" title="Permanent link">&para;</a></h3>
+<p>Своя модель обучена с нуля на 49 847 рецептах и знает доменные типы <code>QTY</code>, <code>UNIT</code>, <code>NAME</code>, <code>COMMENT</code>; оценка — accuracy 0.70 и macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> 0.53 на 666 токенах. spaCy ничего не обучает: у неё встроенная токенизация и общие типы (<code>PERSON</code>, <code>GPE</code>, <code>DATE</code>, <code>CARDINAL</code>, <code>NORP</code>), но домена рецептов она не знает. Практический вывод: для слотов «цена, единица, ингредиент» общую модель нужно дообучать; для людей, стран и дат spaCy подходит сразу.</p>
+<h2 id="_4">Код<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Первый ноутбук: подготовка данных и модель.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">lines</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'files/BIO_recipe_dataset.txt'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">prepare_data</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">recipes_w_tags</span><span class="p">,</span> <span class="n">recipe</span><span class="p">,</span> <span class="n">tags</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>        <span class="k">if</span> <span class="n">line</span><span class="p">:</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>            <span class="n">word</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>            <span class="n">recipe</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>            <span class="n">tags</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>            <span class="k">if</span> <span class="n">recipe</span><span class="p">:</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>                <span class="n">recipes_w_tags</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">recipe</span><span class="p">,</span> <span class="n">tags</span><span class="p">))</span>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>            <span class="n">recipe</span><span class="p">,</span> <span class="n">tags</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>    <span class="k">return</span> <span class="n">recipes_w_tags</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="n">recipes_w_tags</span> <span class="o">=</span> <span class="n">prepare_data</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="n">training_data</span> <span class="o">=</span> <span class="n">recipes_w_tags</span><span class="p">[:</span><span class="mi">40000</span><span class="p">]</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="n">test_data</span> <span class="o">=</span> <span class="n">recipes_w_tags</span><span class="p">[</span><span class="mi">40000</span><span class="p">:]</span>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>
+<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a><span class="n">vocabulary</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span> <span class="k">for</span> <span class="n">recipe</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">recipes_w_tags</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">recipe</span><span class="p">}</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a><span class="n">labels</span> <span class="o">=</span> <span class="p">{</span><span class="n">t</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">tags</span> <span class="ow">in</span> <span class="n">recipes_w_tags</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tags</span><span class="p">}</span>
+<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a><span class="n">converter</span> <span class="o">=</span> <span class="n">Converter</span><span class="p">(</span><span class="n">vocabulary</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>   <span class="c1"># класс из ноутбука</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a><span class="n">VOCAB_SIZE</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">converter</span><span class="o">.</span><span class="n">word_to_idx</span><span class="p">)</span>
+<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a><span class="n">TAGSET_SIZE</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">converter</span><span class="o">.</span><span class="n">tag_to_idx</span><span class="p">)</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a><span class="n">MAX_WORDS</span> <span class="o">=</span> <span class="mi">6</span>
+<a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a>
+<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a><span class="n">model</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">Sequential</span><span class="p">([</span>
+<a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a>    <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">MAX_WORDS</span><span class="p">,)),</span>
+<a id="__codelineno-16-30" name="__codelineno-16-30" href="#__codelineno-16-30"></a>    <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">VOCAB_SIZE</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span>
+<a id="__codelineno-16-31" name="__codelineno-16-31" href="#__codelineno-16-31"></a>    <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">LSTM</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span>
+<a id="__codelineno-16-32" name="__codelineno-16-32" href="#__codelineno-16-32"></a>    <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="n">MAX_WORDS</span> <span class="o">*</span> <span class="n">TAGSET_SIZE</span><span class="p">),</span>
+<a id="__codelineno-16-33" name="__codelineno-16-33" href="#__codelineno-16-33"></a>    <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Reshape</span><span class="p">((</span><span class="n">MAX_WORDS</span><span class="p">,</span> <span class="n">TAGSET_SIZE</span><span class="p">)),</span>
+<a id="__codelineno-16-34" name="__codelineno-16-34" href="#__codelineno-16-34"></a>    <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Softmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-16-35" name="__codelineno-16-35" href="#__codelineno-16-35"></a><span class="p">])</span>
+<a id="__codelineno-16-36" name="__codelineno-16-36" href="#__codelineno-16-36"></a><span class="n">model</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</code></pre></div>
+<p>Второй ноутбук:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">spacy</span><span class="w"> </span><span class="kn">import</span> <span class="n">displacy</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">nlp</span> <span class="o">=</span> <span class="n">spacy</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"en_core_web_sm"</span><span class="p">)</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="n">text</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"files/2701-0.txt"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">matches</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"CHAPTER 1\. Loomings\.(.*?)CHAPTER 2\."</span><span class="p">,</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>                     <span class="n">text</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="n">chapter</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">matches</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">sents</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">nlp</span><span class="p">(</span><span class="n">chapter</span><span class="p">)</span><span class="o">.</span><span class="n">sents</span><span class="p">)[:</span><span class="mi">100</span><span class="p">]</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="n">doc2</span> <span class="o">=</span> <span class="n">nlp</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sents</span><span class="p">))</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="k">for</span> <span class="n">ent</span> <span class="ow">in</span> <span class="n">doc2</span><span class="o">.</span><span class="n">ents</span><span class="p">:</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'word:'</span><span class="p">,</span> <span class="n">ent</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="s1">'label:'</span><span class="p">,</span> <span class="n">ent</span><span class="o">.</span><span class="n">label_</span><span class="p">)</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="n">displacy</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">doc2</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s1">'ent'</span><span class="p">,</span> <span class="n">jupyter</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="_5">Что делает код<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>Первый блок собирает рецепты, строит словари, делит данные и создаёт модель. Второй загружает spaCy, вырезает главу «Моби Дика», берёт первые сто предложений и выводит сущности. Параметры: <code>Embedding(5194, 32)</code>, <code>LSTM(30)</code>, <code>Dense(60)</code> (6 позиций × 10 тегов), <code>Softmax(axis=1)</code> — спорная нормировка по позициям.</p>
+<h2 id="_6">Формулы<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Формула</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precision</td>
+<td><span class="arithmatex">\(P = \frac{TP}{TP + FP}\)</span></td>
+<td>Доля правильных среди предсказанных</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td><span class="arithmatex">\(R = \frac{TP}{TP + FN}\)</span></td>
+<td>Доля найденных среди истинных</td>
+</tr>
+<tr>
+<td><abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr></td>
+<td><span class="arithmatex">\(F_1 = \frac{2PR}{P + R}\)</span></td>
+<td>Гармоническое среднее precision и recall</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td><span class="arithmatex">\(\text{acc} = \frac{1}{N}\sum_i [\hat{y}_i = y_i]\)</span></td>
+<td>Доля правильно размеченных токенов</td>
+</tr>
+<tr>
+<td>Macro <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr></td>
+<td><span class="arithmatex">\(\frac{1}{K}\sum_k F_{1,k}\)</span></td>
+<td>Среднее по классам, редкие классы весят столько же</td>
+</tr>
+<tr>
+<td>Weighted <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr></td>
+<td><span class="arithmatex">\(\sum_k \frac{n_k}{N}F_{1,k}\)</span></td>
+<td>Среднее с весом по числу объектов класса</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td><span class="arithmatex">\(p_k = \frac{e^{z_k}}{\sum_j e^{z_j}}\)</span></td>
+<td>Вероятности по тегам</td>
+</tr>
+<tr>
+<td>Кросс-энтропия</td>
+<td><span class="arithmatex">\(L = -\sum_k y_k \log p_k\)</span></td>
+<td>Штраф за неправильный тег</td>
+</tr>
+<tr>
+<td>Параметры LSTM</td>
+<td><span class="arithmatex">\(4((n_{\text{in}} + n_{\text{hid}})n_{\text{hid}} + n_{\text{hid}})\)</span></td>
+<td>Для <span class="arithmatex">\(32 \to 30\)</span>: 7560</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">Задание / практика<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p><strong>Часть 1. Своя NER-модель.</strong></p>
+<ol>
+<li>Прочитать <code>files/BIO_recipe_dataset.txt</code>, собрать словарь и набор тегов, разбить на рецепты по пустым строкам.</li>
+<li>Построить <code>Converter</code>, закодировать первый рецепт и убедиться, что теги превращаются в номера.</li>
+<li>Собрать <code>Embedding(5194, 32) → LSTM(30) → Dense(60) → Reshape(6, 10) → Softmax</code>, обучить на 40 000 рецептах с <code>validation_split=0.2</code> и <code>EarlyStopping</code>.</li>
+<li>На 300 случайных тестовых рецептах собрать предсказания, вывести матрицу ошибок и <code>classification_report</code>, разобрать сильные и слабые классы.</li>
+</ol>
+<p><strong>Часть 2. spaCy.</strong></p>
+<ol>
+<li>Загрузить <code>en_core_web_sm</code>.</li>
+<li>Вырезать первую главу «Моби Дика» регулярным выражением с <code>re.DOTALL</code>, нормализовать пробелы.</li>
+<li>Взять первые 100 предложений, прогнать через <code>nlp</code>, вывести все сущности с типами и подсветить через <code>displacy</code>.</li>
+<li>Найти в выводе минимум три ошибки и объяснить их.</li>
+</ol>
+<p>Результат — работающая модель с матрицей ошибок и список сущностей spaCy с разбором ошибок.</p>
+<h2 id="_8">Что спросят<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><strong>Что такое BIO и зачем нужны <code>B-</code> и <code>I-</code>?</strong>
+Это схема разметки последовательности: <code>B-X</code> начинает сущность типа <code>X</code>, <code>I-X</code> продолжает её, <code>OTHER</code>/<code>O</code> — вне сущности. <code>B-</code> не даёт двум соседним сущностям одного типа слиться в одну.</p>
+<p><strong>Почему в датасете <code>OTHER</code>, а не <code>O</code>?</strong>
+Это просто выбранное имя для «вне сущности»; смысл тот же.</p>
+<p><strong>Сколько в датасете рецептов, слов и тегов?</strong>
+49 847 рецептов, 5 194 уникальных слова, 10 тегов. Обучение — на первых 40 000, тест — остальные 9 847.</p>
+<p><strong>Почему модель обучается только на шести словах?</strong>
+<code>MAX_WORDS = 6</code> переопределяет максимальную длину 48 и обрезает каждый рецепт. Это ограничение эксперимента, а не свойство задачи; из-за него модель не видит конец рецепта.</p>
+<p><strong>Что не так с <code>Softmax(axis=1)</code>?</strong>
+Она нормирует вероятности по шести позициям для каждого тега, а нужна нормировка по десяти тегам для каждой позиции, то есть <code>axis=-1</code>. Иначе распределение не соответствует попозиционной кросс-энтропии.</p>
+<p><strong>Почему <code>classification_report</code> в ноутбуке перепутан?</strong>
+Аргументы поданы как <code>(yp_arr, yt_arr)</code> вместо <code>(y_true, y_pred)</code>. Accuracy и <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> не меняются, а precision и recall меняются местами; <code>support</code> показывает число предсказаний.</p>
+<p><strong>Зачем в spaCy <code>re.DOTALL</code> и почему <code>matches[-1]</code>?</strong>
+<code>DOTALL</code> позволяет точке захватывать переводы строк, иначе глава не вырезалась бы целиком. Заголовок встречается в оглавлении и в начале главы; последнее совпадение — настоящий текст.</p>
+<p><strong>Почему spaCy путает <code>Niagara</code> и <code>Sabbath</code>?</strong>
+Модель статистическая, обучена на общем корпусе и смотрит на контекст. В прозе XIX века необычные имена и архаичные конструкции дают смещения; маленькая модель <code>sm</code> к тому же менее точна.</p>
+<h2 id="_9">Связи<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li>С предыдущей темой: в практике 12 сеть предсказывала следующий символ; здесь та же идея «предсказание на каждой позиции», но класс — тег сущности, а не буква.</li>
+<li>С другой темой: <code>Embedding</code> и работа с текстом разбираются в практике по word2vec; метрики precision/recall/<abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> — в лекции по <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> и в практике по NER/PoS.</li>
+<li>Где это встречается в домашках: извлечение полей из чеков, резюме, медицинских записей и рецептов; проверка разметки BIO; сравнение собственной модели с готовой библиотекой.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Личный тренажёр для домашек
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "header.autohide"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax-loader.js"></script>
+      
+        <script src="../../../javascripts/a11y.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/lib/codemirror.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/sql/sql.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/python/python.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/closebrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/hint/show-hint.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/comment/comment.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/display/placeholder.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/selection/active-line.js"></script>
+      
+        <script src="../../../javascripts/sql-playground.js"></script>
+      
+        <script src="../../../javascripts/mssql-local.js"></script>
+      
+        <script src="../../../javascripts/igu-sandbox.js"></script>
+      
+        <script src="../../../javascripts/content-layer.js"></script>
+      
+        <script src="../../../javascripts/quiz.js"></script>
+      
+        <script src="../../../javascripts/mission.js"></script>
+      
+        <script src="../../../javascripts/review.js"></script>
+      
+        <script src="../../../javascripts/course-shell.js"></script>
+      
+        <script src="../../../javascripts/practice-dock.js"></script>
+      
+        <script src="../../../javascripts/sandbox-tabs.js"></script>
+      
+        <script src="../../../javascripts/audio-seek.js"></script>
+      
+        <script src="../../../javascripts/motion.js"></script>
+      
+        <script src="../../../javascripts/course-cards.js"></script>
+      
+        <script src="../../../javascripts/mermaid-precapture.js"></script>
+      
+        <script src="../../../javascripts/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../javascripts/sidebar-top.js"></script>
+      
+    
+  </body>
+</html>

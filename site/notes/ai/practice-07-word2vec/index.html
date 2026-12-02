@@ -1,0 +1,1207 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Один заход — одна домашка">
+      
+      
+      
+        <link rel="canonical" href="https://platonzhuman.github.io/opensource__session__project/notes/ai/practice-07-word2vec/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Векторные представления текста и word2vec - Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/playground.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/service.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mission.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/review.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-shell.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/practice-dock.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/app.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-palette.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/liquid-glass.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/motion.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mssql-local.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-pages.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/lib/codemirror.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/addon/hint/show-hint.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#word2vec" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Learning" class="md-header__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Векторные представления текста и word2vec
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Поделиться" aria-label="Поделиться" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Сегодня
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Записи
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Курсы
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../sandbox/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Практика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../review/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Повторение
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning" class="md-nav__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сегодня
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Записи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../courses/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курсы
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        О чём эта запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные идеи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный разбор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Полный разбор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Токен: что именно мы кодируем
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Мешок слов и бинарный вектор встречаемости
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-l1-l2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Нормировка L1 и L2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Вторая задача: биграммы вместо слов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-count-tf-idf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Count-вектор и TF-IDF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Что не так с мешком слов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Кодирование слова по соседям
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-word2vec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Обучаемые эмбеддинги и word2vec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-word2vec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Обучение word2vec на «Моби Дике»
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Поиск похожих слов и косинусное расстояние
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Векторные аналогии
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делает код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формулы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание / практика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что спросят
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="word2vec">Векторные представления текста и word2vec<a class="headerlink" href="#word2vec" title="Permanent link">&para;</a></h1>
+<h2 id="_1">О чём эта запись<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Практика посвящена тому, как превратить текст в числа, с которыми может работать модель. Начинаем с самого простого: считаем уникальные слова в датасете 20 newsgroups и кодируем каждый документ длинным вектором из нулей и единиц. Затем ту же схему повторяем для биграмм, добавляем частоты и TF-IDF, а после разбираем, почему у такого «мешка слов» есть принципиальные ограничения. Вторая половина занятия — про обучаемые векторные представления: кодирование слова по соседям, идея word2vec в вариантах CBOW и SkipGram, обучение модели на тексте «Моби Дика» через gensim, поиск похожих слов по косинусному расстоянию и визуализация эмбеддингов через t-SNE. В конце формулируется домашняя гипотеза про векторные аналогии.</p>
+<h2 id="_2">Главные идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Токен</strong> — базовая единица, с которой работает модель. Токеном может быть буква, слово, биграмма, предложение или целый документ; выбираем мы сами.</li>
+<li><strong>Мешок слов</strong> кодирует документ вектором встречаемости слов; порядок теряется, и вектор нужно <strong>нормировать</strong>: по L1 получается распределение вероятностей, по L2 — единичная длина.</li>
+<li>Чтобы построить вектор, нужна <strong>матрица соответствий</strong> «слово → номер позиции». Ошибка в её заполнении обнуляет всю конструкцию: если всем словам дать один индекс, вектор схлопнется в одну ячейку.</li>
+<li><strong>Биграммы</strong> (пары соседних символов или токенов) — простой способ учесть морфологию и порядок; размерность при этом зависит от корпуса, а не от числа слов.</li>
+<li><strong>Count, binary и TF-IDF</strong> — три разных способа заполнить одну и ту же матрицу «документы × признаки».</li>
+<li>Кодирование слова по соседям даёт матрицу совместной встречаемости размером порядка <span class="arithmatex">\(100\,000 \times 100\,000\)</span>; её приходится сжимать <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>, t-SNE или случайными проекциями.</li>
+<li><strong>Word2vec</strong> не придумывает эмбеддинг заранее, а обучает его вместе с моделью: <strong>CBOW</strong> предсказывает центральное слово по соседям, <strong>SkipGram</strong> — соседей по центральному слову.</li>
+<li>Близость слов измеряется <strong>косинусным расстоянием</strong>; на маленьком корпусе результат грубый, потому что редкие слова не успевают набрать статистику.</li>
+</ul>
+<h2 id="_3">Полный разбор<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Токен: что именно мы кодируем<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>Когда говорят «работа с текстом», первым делом нужно ответить на вопрос, что считается элементарной единицей. В записи это называется <strong>токеном</strong>. Токеном может быть что угодно: отдельная буква, слово, пара слов, предложение, абзац, глава или весь документ целиком. В датасете 20 newsgroups естественный выбор на первом шаге — одно сообщение как один документ. У нас есть текст 1, текст 2, текст 3 и так далее, и мы хотим каждый из них отличить от остальных, то есть получить для каждого набора чисел некоторое векторное представление.</p>
+<p>Дальше все задачи сводятся к одной схеме: текст превращается в вектор, векторы сравниваются или подаются в решающую модель. Способов превращения много, и они отличаются тем, что именно считается признаком: наличие слова, его частота, пара соседних символов или обученный эмбеддинг.</p>
+<h3 id="2">2. Мешок слов и бинарный вектор встречаемости<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>Самый простой метод — <strong>мешок слов</strong> (bag of words). Идея буквально такая: берём словарь всех уникальных слов корпуса и для каждого документа отмечаем, какие слова в нём встретились. Порядок слов при этом полностью игнорируется: «мама мыла раму» и «раму мыла мама» дадут одинаковый вектор.</p>
+<p>В записи это объясняется на игрушечном примере. Есть тексты, в них встречаются слова «мама», «мыло», «рама». Мы считаем, сколько раз встретилось каждое слово, и получаем вектор. В реальном корпусе слов не три, а порядка ста тысяч, поэтому вектор получается огромным. В 20 newsgroups преподаватель ожидает примерно полторы сотни тысяч уникальных слов; в ноутбуке после разбиения по <code>\W+</code> получается число <code>u</code>, которое и задаёт длину вектора.</p>
+<p>Первый вариант кодировки — <strong>бинарный</strong>: в позицию слова ставится единица, если слово встретилось в документе хотя бы один раз, и ноль, если не встретилось. Такой вектор ещё называют вектором встречаемости. Его удобно использовать, когда важно само наличие признака, а не количество повторов.</p>
+<p>Ключевой технический момент — <strong>матрица соответствий</strong>. Чтобы записать единицу в нужную позицию, каждому уникальному слову нужно присвоить свой номер. В коде это делается через словарь: первое встреченное слово получает индекс 0, второе — 1, третье — 2 и так далее. В ноутбуке есть важная эволюция кода: сначала в словарь записывалась просто единица, а потом это заменили на <code>stat[w] = u</code>, где <code>u</code> — текущий счётчик уникальных слов. Если оставить единицу, все слова будут писать в одну и ту же ячейку, и вектор потеряет смысл. Это хороший пример того, что «мешок слов» работает только при правильной нумерации словаря.</p>
+<p>После заполнения вектора можно посмотреть, сколько в документе уникальных слов: достаточно просуммировать все элементы. В записи на первом тексте получается около ста уникальных слов при общем словаре в 150 тысяч.</p>
+<h3 id="3-l1-l2">3. Нормировка L1 и L2<a class="headerlink" href="#3-l1-l2" title="Permanent link">&para;</a></h3>
+<p>Сырые счётчики зависят от длины документа: в длинном тексте любое слово встретится больше раз, чем в коротком. Чтобы сравнивать документы честно, вектор нормируют.</p>
+<p><strong>Нормировка по L1</strong> означает, что мы суммируем модули всех компонент и делим каждую компоненту на эту сумму:</p>
+<div class="arithmatex">\[\|v\|_1 = \sum_i |v_i|, \qquad p_i = \frac{v_i}{\|v\|_1}.\]</div>
+<p>После такой операции компоненты неотрицательны и в сумме дают единицу, то есть вектор превращается в распределение вероятностей. Именно поэтому в записи говорится: нормировка по L1 даёт вероятность встретить слово в тексте.</p>
+<p><strong>Нормировка по L2</strong> делит вектор на корень из суммы квадратов:</p>
+<div class="arithmatex">\[\|v\|_2 = \sqrt{\sum_i v_i^2}, \qquad \hat v = \frac{v}{\|v\|_2}.\]</div>
+<p>В результате длина вектора становится равной единице. В стотысячемерном пространстве это означает, что документ превращается в точку на единичной сфере, то есть в определённое направление. Оба варианта встречаются примерно одинаково часто; в записи отмечается, что для ручной работы проще L1, потому что результат интерпретируется как вероятность.</p>
+<h3 id="4">4. Вторая задача: биграммы вместо слов<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>После бинарного вектора преподаватель усложняет задачу: разбить текст не на слова, а на <strong>уникальные биграммы</strong> и сделать для каждого документа такое же векторное представление. Смысл в том, что биграмма — это уже кусочек контекста: пара соседних символов или пара соседних токенов. Для «мама мыла раму» символьные биграммы выглядят как «Ма», «ам», «ма», «а », « м», «мы», «ыл», «ла» и так далее; пробелы и знаки тоже попадают в куски, если их не вырезать.</p>
+<p>В ноутбуке функция <code>splitN</code> режет строку на все подряд идущие куски длины <code>N</code>. Для символьных биграмм размерность словаря получается около 9 тысяч (в выводе ноутбука — 9199), а матрица имеет форму <code>(11314, 9199)</code>: 11 314 документов на 9 199 биграмм. В записи преподаватель называет 11–13 тысяч текстов и размерность 9132 — числа немного расходятся с ноутбуком, потому что зависят от способа разбиения и версии датасета.</p>
+<p>Дальше полученную матрицу нужно <strong>визуализировать</strong>: спроецировать 9 199-мерные векторы на плоскость и нарисовать точками. Для этого используется t-SNE — метод, который старается сохранить соседство точек: близкие в исходном пространстве объекты остаются близкими и на картинке. В ноутбуке есть и закомментированная альтернатива через <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>: она работает быстрее, но картинка получается менее выразительной. В записи упоминается ещё Gaussian Random Projection — самый дешёвый способ, которому нужен только генератор случайных чисел.</p>
+<p>Здесь же преподаватель делает важное предупреждение о коде: в одной из версий матрица <code>emb</code> создавалась внутри цикла по документам, поэтому на каждом шаге обнулялась и в итоге сохранялась только последняя строка. Матрицу нужно создать один раз до цикла, а внутри только заполнять строку <code>emb[i, stat[w]]</code>. Это тот случай, когда код запускается без ошибки, но результат бессмысленный.</p>
+<h3 id="5-count-tf-idf">5. Count-вектор и TF-IDF<a class="headerlink" href="#5-count-tf-idf" title="Permanent link">&para;</a></h3>
+<p>Следующий вариант представления — <strong>count</strong>: вместо единицы в позицию слова записывается количество его вхождений. Затем вектор делится на сумму всех компонент, то есть нормируется по L1. В ноутбуке это буквально две строки: <code>emb[i, stat[w]] += 1</code>, а после прохода по документу <code>emb[i, :] /= emb[i, :].sum()</code>.</p>
+<p>Такой вектор уже различает тексты, где слово встретилось один раз и десять раз. Но у него есть известная проблема: самые частые слова — служебные. В любом тексте много предлогов, союзов и артиклей, и именно они дают наибольший вклад, хотя почти ничего не говорят о теме.</p>
+<p>Чтобы это исправить, вводят две величины. <strong>TF</strong> (term frequency) — сколько раз слово встречается в конкретном документе. <strong>DF</strong> (document frequency) — в скольких документах корпуса слово встречается хотя бы один раз. Служебное слово есть почти везде, поэтому у него большое DF. Редкое слово, наоборот, имеет маленькое DF, но может быть очень характерным для одного документа.</p>
+<p><strong>TF-IDF</strong> соединяет оба сигнала:</p>
+<div class="arithmatex">\[\mathrm{tfidf}(t,d) = tf_{t,d}\cdot \log\frac{N}{df_t}.\]</div>
+<p>Если слово есть во всех <span class="arithmatex">\(N\)</span> документах, логарифм единицы равен нулю, и вес обнуляется. Если слово встретилось только в одном документе, вес максимальный. В записи формула проговаривается сбивчиво — как «логарифм отношения text frequency к document frequency». В ноутбуках курса используется стандартная запись: частота внутри документа умножается на логарифм отношения числа документов к DF. Смысл тот же: частое внутри документа и редкое по корпусу слово получает большой вес, а служебное — близкий к нулю.</p>
+<h3 id="6">6. Что не так с мешком слов<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p>У всех описанных представлений есть общий недостаток: <strong>размерность</strong>. Вектор длиной 100 тысяч или 130 тысяч — это огромная матрица, с которой дорого работать. Приходится уменьшать размерность, строить сжатые представления и мириться с тем, что часть информации теряется.</p>
+<p>Второй недостаток — представление не учитывает смысл. «Мама» и «мать» для мешка слов — совершенно разные признаки, хотя означают почти одно и то же. Порядок слов тоже теряется: отрицание может стоять в другом месте, а вектор останется тем же.</p>
+<p>Третий недостаток — произвольность. Мы сами решили, что признаком будет слово, сами выбрали нормировку, сами выбрали метод сжатия. Нет гарантии, что полученное пространство хорошо отражает язык.</p>
+<h3 id="7">7. Кодирование слова по соседям<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<p>Первый шаг к смыслу — перейти от документа как токена к слову как токену и закодировать слово его окружением. Идея простая: значение слова определяется контекстом. Если вокруг слова стоят существительные, возможно, перед нами глагол; если слово окружено словами той же темы, оно, скорее всего, к этой теме относится.</p>
+<p>Технически это выглядит так. Берём словарь всех слов корпуса, затем для каждого слова бежим по тексту и смотрим на соседей в окне. Если стандартное окно равно пяти, смотрим несколько слов слева и несколько справа. Каждый раз, когда рядом с данным словом встретилось слово «мама», увеличиваем счётчик в позиции «мама». В результате для каждого слова получается вектор длиной в весь словарь, где записано, какие слова и сколько раз встречались рядом.</p>
+<p>Матрица получается размером порядка <span class="arithmatex">\(100\,000 \times 100\,000\)</span>. Работать с ней напрямую невозможно, поэтому её сжимают: применяют <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>, t-SNE, UMAP или Gaussian Random Projection и получают векторы меньшей размерности. Эти координаты уже можно считать эмбеддингами слов.</p>
+<p>У подхода есть принципиальные возражения, которые преподаватель перечисляет. Во-первых, мы сами придумали представление, и нет гарантии, что оно хорошее. Во-вторых, мы делаем преобразование размерности, не понимая до конца, почему именно <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr> или t-SNE даст полезные координаты. В-третьих, выбор метода сжатия произволен. Поэтому в современной практике такое кодирование по соседям в чистом виде почти не используется — его вытеснили обучаемые эмбеддинги.</p>
+<h3 id="8-word2vec">8. Обучаемые эмбеддинги и word2vec<a class="headerlink" href="#8-word2vec" title="Permanent link">&para;</a></h3>
+<p>Идея обучаемого эмбеддинга: давайте не считать вектор по формуле, а <strong>сделать его параметром модели</strong>. Выбираем размерность <span class="arithmatex">\(n\)</span>, например 300. Каждому слову ставим в соответствие столбец из <span class="arithmatex">\(n\)</span> неизвестных чисел. Дальше решаем какую-нибудь задачу — можно обучить нейронную сеть, можно решающее дерево — и одновременно с параметрами модели подбираем числа в векторах. В итоге получаются такие координаты, при которых задача решается лучше всего.</p>
+<p>Самая известная реализация — <strong>word2vec</strong>. В записи отмечается, что в 2024 году Нобелевскую премию по физике дали за нейронные сети (Хопфилду и Хинтону); преподаватель связывает это с популярностью идей, на которых вырос word2vec. Формально премия была не за сам word2vec, но связь между этими событиями в лекции проговаривается именно так.</p>
+<p>Word2vec обучается в двух вариантах.</p>
+<p><strong>CBOW</strong> (в расшифровке он превратился в «C++», но по смыслу речь именно о CBOW) — «угадай пропущенное слово». Берём контекстное окно, например два слова слева и два справа, и по соседям предсказываем центральное слово. Чтобы задача была простой и быстро обучалась, вводится упрощение: эмбеддинг центрального слова должен быть близок к сумме (или среднему) эмбеддингов контекстных слов. Тогда, зная окружение, мы можем восстановить центр.</p>
+<p><strong>SkipGram</strong> ставит задачу наоборот: дано центральное слово, нужно предсказать, какие слова будут стоять вокруг него. Если в тексте есть «мама … раму», модель по слову «мыло» должна выдать «мама» и «раму». SkipGram чаще используется для поиска интересов и в графовых нейронных сетях — так это сформулировано в записи.</p>
+<h3 id="9-word2vec">9. Обучение word2vec на «Моби Дике»<a class="headerlink" href="#9-word2vec" title="Permanent link">&para;</a></h3>
+<p>Для практики используется библиотека <strong>gensim</strong>. В ноутбуке модель обучается на тексте романа «Моби Дик» с Project Gutenberg (файл <code>files/2701-0.txt</code>). Основные параметры:</p>
+<ul>
+<li><code>vector_size=300</code> — длина вектора каждого слова. В записи говорится, что авторы word2vec называли оптимальным диапазон 200–500, поэтому выбрано 300.</li>
+<li><code>window=5</code> — размер контекстного окна. Лектор трактует его как «два слова до, два слова после»; в gensim это максимальное расстояние до соседа, то есть до пяти слов с каждой стороны. Трактовка в записи и поведение библиотеки здесь расходятся.</li>
+<li><code>min_count=3</code> — слово должно встретиться в тексте хотя бы три раза, иначе оно не попадает в словарь. Редкие слова не дают статистики, и искать для них вектор бессмысленно.</li>
+<li><code>workers=8</code> — число параллельных процессов обучения.</li>
+</ul>
+<p>В записи упоминается, что для нормального word2vec обычно берут Википедию: в сжатом виде английская занимает около 7 ГБ, русская — около 12 ГБ. «Моби Дик» — маленький корпус, поэтому качество векторов будет скромным.</p>
+<p>После обучения модель сохраняют через <code>model.save</code>, а вектор конкретного слова достают как <code>model.wv['whale']</code>. Это обычный массив из 300 чисел. Полученный эмбеддинг можно визуализировать: взять все векторы слов, подать в t-SNE и нарисовать точками. Тогда на картинке появляются группы близких по смыслу слов. В записи подчёркивается, что визуализация эмбеддингов — это не игрушка: её используют при исследовании больших языковых моделей, чтобы понимать, как модель организует пространство.</p>
+<h3 id="10">10. Поиск похожих слов и косинусное расстояние<a class="headerlink" href="#10" title="Permanent link">&para;</a></h3>
+<p>Когда векторы есть, близость слов считается по <strong>косинусному расстоянию</strong>:</p>
+<div class="arithmatex">\[\cos(a,b) = \frac{\langle a,b\rangle}{\|a\|\,\|b\|}.\]</div>
+<p>Чем ближе значение к единице, тем более похожи направления векторов. Векторы, длина которых не важна, удобно сравнивать именно по углу, а не по евклидову расстоянию.</p>
+<p>В gensim за это отвечает <code>model.wv.most_similar('whale', topn=5)</code>. Функция берёт вектор слова, перебирает все векторы словаря и возвращает пять ближайших по косинусу. В ноутбуке результат выглядит странно: рядом с «whale» оказываются «whale,», «by», «same», «most», «great». Причина в маленьком корпусе: частые слова встречаются в похожих контекстах почти с любым словом, поэтому их косинус близок к единице. На большой Википедии результат был бы содержательнее.</p>
+<p>Есть важная техническая деталь: в старом коде вызывается <code>model.init_sims(replace=True)</code>, но в gensim 4 этот вызов устарел — библиотека сама кэширует нормализованные векторы. Код продолжает работать, но выдаёт <code>DeprecationWarning</code>.</p>
+<h3 id="11">11. Векторные аналогии<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p>Финальная идея занятия — гипотеза о том, что в обученном пространстве смысловые отношения превращаются в арифметику над векторами. Классический пример: если взять вектор «Москва», вычесть «Россия» и прибавить «США», должно получиться что-то близкое к «Вашингтону», потому что Москва — столица России, а Вашингтон — столица США.</p>
+<p>В записи формула проговаривается сбивчиво, но смысл такой:</p>
+<div class="arithmatex">\[\text{vec}(\text{Вашингтон}) \approx \text{vec}(\text{Москва}) - \text{vec}(\text{Россия}) + \text{vec}(\text{США}).\]</div>
+<p>Дома предлагается проверить более общее утверждение: у двух пар слов, связанных по смыслу, расстояние между векторами меньше, чем у пар, которые по смыслу не связаны. Для этого нужно сгенерировать собственный набор пар, посчитать расстояния и сравнить. Это не доказательство свойства word2vec, а эксперимент на конкретном корпусе.</p>
+<h2 id="_4">Код<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Подсчёт уникальных слов и построение словаря с индексами:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">fetch_20newsgroups</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">train</span> <span class="o">=</span> <span class="n">fetch_20newsgroups</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="s1">'train'</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">stat</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="p">{},</span> <span class="mi">0</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">train</span><span class="o">.</span><span class="n">data</span><span class="p">:</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\W+'</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="k">if</span> <span class="n">w</span> <span class="ow">and</span> <span class="n">w</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">stat</span><span class="p">:</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            <span class="n">stat</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">u</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>            <span class="n">u</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'уникальных слов:'</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+</code></pre></div>
+<p>Бинарный вектор встречаемости для каждого документа:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">emb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="n">u</span><span class="p">))</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">data</span><span class="p">):</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\W+'</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="k">if</span> <span class="n">w</span><span class="p">:</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>            <span class="n">emb</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">stat</span><span class="p">[</span><span class="n">w</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">emb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'уникальных слов в первом документе:'</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">emb</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</code></pre></div>
+<p>Символьные биграммы, матрица «документы × биграммы» и проекция на плоскость:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">splitN</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">t</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">return</span> <span class="p">[</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">N</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">-</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">stat</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="p">{},</span> <span class="mi">0</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">train</span><span class="o">.</span><span class="n">data</span><span class="p">:</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">splitN</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="k">if</span> <span class="n">w</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">stat</span><span class="p">:</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>            <span class="n">stat</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">u</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>            <span class="n">u</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">emb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="n">u</span><span class="p">))</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">data</span><span class="p">):</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">splitN</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="n">emb</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">stat</span><span class="p">[</span><span class="n">w</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">emb</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span> <span class="o">/=</span> <span class="n">emb</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">emb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.manifold</span><span class="w"> </span><span class="kn">import</span> <span class="n">TSNE</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="n">X</span> <span class="o">=</span> <span class="n">TSNE</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">emb</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p>Word2vec на «Моби Дике» и вектор слова:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gensim.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Word2Vec</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gensim.models.word2vec</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineSentence</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">Word2Vec</span><span class="p">(</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">LineSentence</span><span class="p">(</span><span class="s1">'files/2701-0.txt'</span><span class="p">),</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">vector_size</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">window</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">min_count</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">workers</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="p">)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">model</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">'moby.word2vec.model'</span><span class="p">)</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="p">[</span><span class="s1">'whale'</span><span class="p">])</span>
+</code></pre></div>
+<p>Похожие слова и визуализация всех эмбеддингов:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="o">.</span><span class="n">most_similar</span><span class="p">(</span><span class="s1">'whale'</span><span class="p">,</span> <span class="n">topn</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">words</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="o">.</span><span class="n">index_to_key</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">word_vectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="p">[</span><span class="n">word</span><span class="p">]</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">])</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">X</span> <span class="o">=</span> <span class="n">TSNE</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">word_vectors</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="_5">Что делает код<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><strong>Блок словаря.</strong> <code>fetch_20newsgroups(subset='train')</code> загружает обучающую часть датасета; <code>train.data</code> — список текстов сообщений. Каждый текст режется регуляркой <code>\W+</code>: разделителем считается всё, что не буква, не цифра и не подчёркивание. Проверка <code>w and w not in stat</code> отбрасывает пустые строки, которые регулярка даёт на двойных пробелах и знаках. Новому слову присваивается текущее значение <code>u</code>, после чего <code>u</code> увеличивается. В результате <code>stat</code> — это и словарь частот, и матрица соответствий «слово → индекс».</p>
+<p><strong>Блок бинарного вектора.</strong> Матрица создаётся один раз, вне цикла. <code>emb[i, stat[w]] = 1</code> ставит единицу в позицию слова; повторные вхождения ничего не меняют, поэтому вектор действительно бинарный. <code>emb[0].sum()</code> складывает единицы и показывает, сколько разных слов встретилось в первом документе.</p>
+<p><strong>Блок биграмм.</strong> <code>splitN</code> возвращает список всех подстрок длины <code>N</code>, включая пробелы. Словарь биграмм строится так же, как словарь слов, но размерность получается около 9 тысяч. Внутри цикла по документам счётчик увеличивается на единицу, а после обработки документа вектор делится на свою сумму — это нормировка L1. <code>TSNE(n_components=2)</code> сжимает 9 199 измерений до двух; <code>fit_transform</code> сразу обучает проекцию и возвращает координаты. <code>s=2</code> задаёт маленький размер точек, иначе на картинке из 11 тысяч точек ничего не видно.</p>
+<p><strong>Блок word2vec.</strong> <code>LineSentence</code> читает файл построчно и отдаёт предложения по одному, не загружая весь текст в память. <code>Word2Vec</code> обучает модель; <code>vector_size</code> — длина вектора, <code>window</code> — радиус контекста, <code>min_count</code> — порог частоты, <code>workers</code> — число потоков. <code>model.wv['whale']</code> возвращает 300 чисел. <code>most_similar</code> перебирает векторы и сортирует по косинусу. В блоке визуализации <code>index_to_key</code> даёт список слов в порядке частоты, а <code>np.array([...])</code> собирает из них матрицу, которую можно подать в t-SNE.</p>
+<h2 id="_6">Формулы<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Формула</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Норма L1</td>
+<td><span class="arithmatex">\(\|v\|_1=\sum_i \lvert v_i\rvert\)</span></td>
+<td>сумма модулей; деление на неё даёт вероятности</td>
+</tr>
+<tr>
+<td>Норма L2</td>
+<td><span class="arithmatex">\(\|v\|_2=\sqrt{\sum_i v_i^2}\)</span></td>
+<td>длина вектора; деление на неё даёт единичный вектор</td>
+</tr>
+<tr>
+<td>Нормировка L1</td>
+<td><span class="arithmatex">\(p_i=v_i/\|v\|_1\)</span></td>
+<td>распределение слов в документе</td>
+</tr>
+<tr>
+<td>Нормировка L2</td>
+<td><span class="arithmatex">\(\hat v_i=v_i/\|v\|_2\)</span></td>
+<td>вектор единичной длины, важно только направление</td>
+</tr>
+<tr>
+<td>TF</td>
+<td><span class="arithmatex">\(tf_{t,d}\)</span></td>
+<td>сколько раз слово <span class="arithmatex">\(t\)</span> встретилось в документе <span class="arithmatex">\(d\)</span></td>
+</tr>
+<tr>
+<td>DF</td>
+<td><span class="arithmatex">\(df_t\)</span></td>
+<td>в скольких документах корпуса встретилось слово <span class="arithmatex">\(t\)</span></td>
+</tr>
+<tr>
+<td>TF-IDF</td>
+<td><span class="arithmatex">\(tf_{t,d}\cdot\log\frac{N}{df_t}\)</span></td>
+<td>вес слова: часто в документе, редко в корпусе</td>
+</tr>
+<tr>
+<td>Косинус</td>
+<td><span class="arithmatex">\(\cos(a,b)=\frac{\langle a,b\rangle}{\|a\|\|b\|}\)</span></td>
+<td>близость направлений векторов, от 0 до 1 для неотрицательных</td>
+</tr>
+<tr>
+<td>CBOW (упрощение)</td>
+<td>$v_{\text{центр}}\approx\frac{1}{</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">Задание / практика<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>На занятии нужно было:</p>
+<ol>
+<li>Посчитать количество уникальных слов в 20 newsgroups и собрать словарь с индексами.</li>
+<li>Построить бинарный вектор встречаемости для документа: единица, если слово есть, ноль, если нет. Проверить, что сумма вектора равна числу уникальных слов в тексте.</li>
+<li>Сделать то же самое для <strong>биграмм</strong>: разбить текст на пары символов, посчитать размерность словаря, заполнить матрицу и спроецировать её на плоскость через t-SNE или <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>. Прислать картинку.</li>
+<li>Повторить для <strong>count-вектора</strong>: считать не факт вхождения, а количество, затем нормировать по L1 и снова нарисовать проекцию.</li>
+<li>Обучить word2vec на «Моби Дике» с <code>vector_size=300</code>, <code>window=5</code>, <code>min_count=3</code>, вывести вектор слова <code>whale</code> и пять ближайших слов через <code>most_similar</code>.</li>
+<li>Визуализировать все эмбеддинги словаря: собрать матрицу векторов, подать в t-SNE, нарисовать точки.</li>
+<li>Дома — проверить гипотезу о векторных аналогиях: построить пары семантически связанных и несвязанных слов, посчитать расстояния и показать, что у связанных пар разность векторов ведёт себя предсказуемо.</li>
+</ol>
+<p>Результат — не одна цифра, а набор картинок и наблюдений: где на проекции собираются группы слов, какие слова оказались рядом с <code>whale</code>, почему на маленьком корпусе результат отличается от ожидаемого.</p>
+<h2 id="_8">Что спросят<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><strong>Что такое токен и кто его выбирает?</strong>
+Базовая неделимая единица, с которой работает модель. Токеном может быть буква, слово, биграмма, предложение или документ; выбор делает разработчик под задачу.</p>
+<p><strong>Что такое мешок слов и что он теряет?</strong>
+Кодирование документа вектором встречаемости слов без учёта порядка. Теряется порядок слов и связь между формами одного слова; «мама мыла раму» и «раму мыла мама» неразличимы.</p>
+<p><strong>Чем нормировка L1 отличается от L2?</strong>
+L1 делит на сумму модулей и даёт распределение вероятностей; L2 делит на корень из суммы квадратов и даёт вектор единичной длины, то есть чистое направление.</p>
+<p><strong>Зачем нужна матрица соответствий?</strong>
+Чтобы по слову найти позицию в векторе. Если двум разным словам дать один индекс, они сольются в одну компоненту, и вектор перестанет различать тексты.</p>
+<p><strong>Что такое биграмма и зачем она нужна?</strong>
+Пара соседних символов или токенов. Она грубо учитывает морфологию и порядок: одинаковые куски повторяются в однокоренных словах, а разные пары слов дают разные признаки.</p>
+<p><strong>Чем TF-IDF отличается от обычных частот?</strong>
+Он умножает частоту слова в документе на логарифм обратной доли документов, где слово встречается. Служебные слова с большим DF получают нулевой или маленький вес, а характерные для одного документа — большой.</p>
+<p><strong>Как работает CBOW и чем отличается от SkipGram?</strong>
+CBOW по контекстным словам предсказывает центральное; SkipGram по центральному предсказывает контекст. В CBOW вектор центра упрощённо считается близким к сумме или среднему векторов контекста.</p>
+<p><strong>Что означает косинусное расстояние и почему <code>most_similar</code> на «Моби Дике» даёт странные слова?</strong>
+Косинус — это мера угла между векторами; он не зависит от длины и сравнивает направление, то есть смысловую близость. На маленьком корпусе частые слова встречаются почти в любом контексте, поэтому их косинус с любым словом близок к единице; для содержательных результатов нужен большой корпус вроде Википедии.</p>
+<h2 id="_9">Связи<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>С предыдущей темой:</strong> TF-IDF и мешок слов — продолжение векторизации признаков; здесь те же матрицы «объекты × признаки», только признаками стали слова и биграммы.</li>
+<li><strong>Со следующей темой:</strong> обучаемые эмбеддинги — первый шаг к нейронным сетям для текста; word2vec использует ту же идею параметров, которые подбираются градиентным спуском.</li>
+<li><strong>С анализом данных:</strong> t-SNE и <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr> — методы понижения размерности; здесь они применяются не к таблице измерений, а к матрице текстовых признаков.</li>
+<li><strong>В домашках:</strong> при работе с текстом сначала выбирают токен и способ векторизации, затем проверяют качество на отложенной выборке; визуализация эмбеддингов помогает объяснить, почему модель ошибается.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Личный тренажёр для домашек
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "header.autohide"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax-loader.js"></script>
+      
+        <script src="../../../javascripts/a11y.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/lib/codemirror.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/sql/sql.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/python/python.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/closebrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/hint/show-hint.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/comment/comment.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/display/placeholder.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/selection/active-line.js"></script>
+      
+        <script src="../../../javascripts/sql-playground.js"></script>
+      
+        <script src="../../../javascripts/mssql-local.js"></script>
+      
+        <script src="../../../javascripts/igu-sandbox.js"></script>
+      
+        <script src="../../../javascripts/content-layer.js"></script>
+      
+        <script src="../../../javascripts/quiz.js"></script>
+      
+        <script src="../../../javascripts/mission.js"></script>
+      
+        <script src="../../../javascripts/review.js"></script>
+      
+        <script src="../../../javascripts/course-shell.js"></script>
+      
+        <script src="../../../javascripts/practice-dock.js"></script>
+      
+        <script src="../../../javascripts/sandbox-tabs.js"></script>
+      
+        <script src="../../../javascripts/audio-seek.js"></script>
+      
+        <script src="../../../javascripts/motion.js"></script>
+      
+        <script src="../../../javascripts/course-cards.js"></script>
+      
+        <script src="../../../javascripts/mermaid-precapture.js"></script>
+      
+        <script src="../../../javascripts/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../javascripts/sidebar-top.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1403 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Один заход — одна домашка">
+      
+      
+      
+        <link rel="canonical" href="https://platonzhuman.github.io/opensource__session__project/notes/da/practice-05-klasterizaciya/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Методы кластеризации: метрические, модельные и иерархические - Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/playground.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/service.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mission.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/review.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-shell.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/practice-dock.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/app.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-palette.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/liquid-glass.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/motion.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mssql-local.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-pages.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/lib/codemirror.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/addon/hint/show-hint.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Learning" class="md-header__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Методы кластеризации: метрические, модельные и иерархические
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Поделиться" aria-label="Поделиться" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Сегодня
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Записи
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Курсы
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../sandbox/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Практика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../review/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Повторение
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning" class="md-nav__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сегодня
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Записи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../courses/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курсы
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        О чём эта запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные идеи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный разбор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Полный разбор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Три семейства методов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dbscan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DBSCAN на хороших данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-dbscan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. DBSCAN на «подковах» и почему силуэт подводит
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Шум ломает метрические методы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-gaussian-mixture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Модельные методы: Gaussian Mixture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-em-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. EM-алгоритм
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-gmm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. GMM на данных с шумом
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-bic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. BIC: правдоподобие и бритва Оккама
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Иерархические методы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-gmsdb-gmm-dbscan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. GMSDB: GMM плюс DBSCAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Практика: кластеризация слов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Как выбирать метод
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делает код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формулы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание / практика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что спросят
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">Методы кластеризации: метрические, модельные и иерархические<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">О чём эта запись<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Практика продолжает тему кластеризации, начатую на занятии 4. Сначала сравнили поведение <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> на трёх типах данных: хорошо разделённых облаках, «подковах» и облаках с равномерным фоном. Выяснилось, что метрические методы ломаются на шуме и на кластерах сложной формы. Затем разобрали модельный подход — GaussianMixture и EM-алгоритм, а число компонент подобрали по <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr>. После этого обсудили иерархические методы (дивизивный и агломеративный) и гибрид GMSDB, у которого вместо обычного гиперпараметра выступает уровень значимости. В конце кластеризовали 15 слов по длине и обсудили, почему такая кластеризация формально работает, но содержательно слаба.</p>
+<h2 id="_3">Главные идеи<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Все методы кластеризации делят на три семейства: метрические, модельные и иерархические.</li>
+<li>У любого метода кластеризации есть хотя бы один гиперпараметр, и он всегда меняет результат.</li>
+<li><abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> хорошо работает на компактных, хорошо разделённых кластерах и плохо — на шуме и сложных формах.</li>
+<li>Метрические методы не требуют координат: достаточно матрицы расстояний.</li>
+<li>GaussianMixture моделирует данные смесью гауссовых распределений и устойчив к фоновому шуму, но ограничен формой модели.</li>
+<li>Параметры смеси подбирает EM-алгоритм: E-шаг считает вероятности принадлежности, M-шаг пересчитывает параметры.</li>
+<li>Число компонент выбирают по минимуму <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr>: логарифмическое правдоподобие плюс штраф за число параметров.</li>
+<li>Иерархические методы устойчивее к сдвигу гиперпараметра: малое изменение числа кластеров мало меняет результат.</li>
+<li>GMSDB объединяет <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr> и <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>, используя расстояние Махаланобиса и уровень значимости; плата — время вычислений.</li>
+<li>Для маленьких выборок лучше метрические методы, для больших и зашумлённых — модельные.</li>
+</ul>
+<h2 id="_4">Полный разбор<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Три семейства методов<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>Кластеризация — это разбиение точек на группы без учителя. Меток никто не даёт, имена групп условны. Методы отличаются тем, что именно они считают «близостью» и как ищут границы.</p>
+<p><strong>Метрические методы</strong> работают с расстоянием между точками. Им не обязательно знать координаты: достаточно, чтобы для каждой пары было определено расстояние. Гиперпараметр обычно связан с расстоянием. Пример — <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> с параметром <code>eps</code>.</p>
+<p><strong>Модельные методы</strong> предполагают, что точки порождены смесью распределений. Обычно это гауссовы «горбы»: у каждого свои центр, ширина и вес. Гиперпараметр — число моделей в смеси. Пример — <code>GaussianMixture</code>.</p>
+<p><strong>Иерархические методы</strong> последовательно делят один большой кластер на части или, наоборот, объединяют маленькие кластеры. Гиперпараметр — итоговое число кластеров. Пример — <code>AgglomerativeClustering</code>.</p>
+<p>Главное правило, которое преподаватель повторил несколько раз: <strong>у любой кластеризации есть хотя бы один гиперпараметр</strong>. Не существует метода, который сам определяет число кластеров без единого рычажка. Даже GMSDB, где основным параметром становится уровень значимости, имеет верхнюю границу числа компонент.</p>
+<h3 id="2-dbscan">2. <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> на хороших данных<a class="headerlink" href="#2-dbscan" title="Permanent link">&para;</a></h3>
+<p>Начали с <code>make_blobs</code> — трёх хорошо разделённых облаков по 1000 точек:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+<p><code>make_blobs</code> создаёт облака вокруг заданных центров. <code>centers=3</code> — три центра, <code>n_features=2</code> — две координаты, <code>n_samples=1000</code> — всего точек. <code>cluster_std</code> по умолчанию равен 1: чем он больше, тем сильнее облака размазаны и перекрываются.</p>
+<p>Дальше перебирали <code>eps</code> и выбирали значение по максимуму силуэта:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">):</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>            <span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">eps</span><span class="p">,</span> <span class="n">c</span>
+</code></pre></div>
+<p>На таких данных <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> разделяет облака почти идеально: точки внутри облака соединены короткими цепочками, а между облаками расстояние больше <code>eps</code>. Силуэт высокий, картинка совпадает с ожиданием.</p>
+<h3 id="3-dbscan">3. <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> на «подковах» и почему силуэт подводит<a class="headerlink" href="#3-dbscan" title="Permanent link">&para;</a></h3>
+<p>Затем взяли <code>make_moons</code> — две нелинейные «подковы»:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_moons</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+</code></pre></div>
+<p><code>noise</code> задаёт ширину подков: чем больше, тем сильнее точки размываются вокруг идеальной кривой. При <code>noise=0.1</code> подковы ещё различимы, при <code>0.3</code> — почти сливаются.</p>
+<p><abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> здесь работает хуже. Причина не в том, что алгоритм «плохой», а в том, что подковы невыпуклые. <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> соединяет точки цепочками и в принципе может пройти вдоль подковы, но подбор <code>eps</code> по силуэту мешает: силуэт предполагает компактные, почти шарообразные кластеры. Для подков он часто выбирает мелкое дробление или, наоборот, один большой кластер.</p>
+<p>Это первый важный вывод: <strong>метрика качества и алгоритм кластеризации должны соответствовать форме данных</strong>. Силуэт — не универсальный судья.</p>
+<h3 id="4">4. Шум ломает метрические методы<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>Самый показательный эксперимент — добавить к хорошо разделённым облакам тысячу равномерно разбросанных точек:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">X</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">30</span><span class="p">))</span>
+</code></pre></div>
+<p><code>np.random.rand(1000, 2)</code> даёт точки в квадрате <span class="arithmatex">\([0,1]^2\)</span>. Вычитание 0,5 сдвигает квадрат в <span class="arithmatex">\([-0{,}5,0{,}5]^2\)</span>, умножение на 30 растягивает до <span class="arithmatex">\([-15,15]^2\)</span>. В итоге тысяча случайных точек размазана по большой площади, а три исходных облака остаются компактными.</p>
+<p>Формально кластеры те же. Но <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> перестаёт их находить: случайные точки образуют цепочки, которые соединяют всё со всем, либо, наоборот, не дают выбрать <code>eps</code>, при котором облака не слипаются с фоном.</p>
+<p>Преподаватель сформулировал правило: если на картинке видны отдельные точки, разбросанные по всему полю, скорее всего, метрический метод не сработает. Метрические методы хороши на хорошо разделённых кластерах без фона.</p>
+<p>Почему так? <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> считает кластером всё, что достижимо цепочкой длины <code>eps</code>. Фоновая точка, случайно оказавшаяся рядом с облаком, становится «мостом», а цепочка случайных точек может протянуться через всё поле. Метод не различает «плотное облако» и «редкую цепочку», если формально расстояние между соседями меньше <code>eps</code>.</p>
+<h3 id="5-gaussian-mixture">5. Модельные методы: Gaussian Mixture<a class="headerlink" href="#5-gaussian-mixture" title="Permanent link">&para;</a></h3>
+<p>Если кластеры сложной формы или есть шум, нужен другой подход. Модельные методы предполагают, что данные порождены смесью распределений. В одномерном случае это выглядит как сумма «горбов» плотности:</p>
+<div class="arithmatex">\[f(x)=a_1 e^{-\frac{(x-\mu_1)^2}{2\sigma_1^2}}+a_2 e^{-\frac{(x-\mu_2)^2}{2\sigma_2^2}}+\dots\]</div>
+<p>Здесь <span class="arithmatex">\(a_k\)</span> — амплитуда (вес) компоненты, <span class="arithmatex">\(\mu_k\)</span> — центр, <span class="arithmatex">\(\sigma_k\)</span> — ширина. В многомерном случае вместо ширины появляется ковариационная матрица <span class="arithmatex">\(\Sigma_k\)</span>, а расстояние до центра считается по Махаланобису:</p>
+<div class="arithmatex">\[d_M(x,\mu)=\sqrt{(x-\mu)^T\Sigma^{-1}(x-\mu)}.\]</div>
+<p>Евклидово расстояние считает все направления одинаковыми. Махаланобис учитывает, что облако может быть вытянуто вдоль одной оси и сжато вдоль другой, и «нормирует» расстояние на эту форму. Поэтому гауссова компонента в двумерном случае выглядит как эллипс, а в трёхмерном — как эллипсоид.</p>
+<p>Модельный метод не ищет границы между точками напрямую. Он подбирает параметры горбов так, чтобы плотность вероятности в точках данных была максимальной. Точка относится к той компоненте, которая даёт для неё большую вероятность.</p>
+<h3 id="6-em-">6. EM-алгоритм<a class="headerlink" href="#6-em-" title="Permanent link">&para;</a></h3>
+<p>Параметры смеси подбирает <strong>EM-алгоритм</strong> (Expectation–Maximization). Его шаги:</p>
+<ol>
+<li>Случайно расставить центры компонент. В <code>GaussianMixture</code> для начального приближения обычно используется KMeans.</li>
+<li><strong>E-шаг.</strong> По текущим параметрам посчитать для каждой точки вероятность (или ответственность) того, что она принадлежит каждой компоненте.</li>
+<li><strong>M-шаг.</strong> Пересчитать параметры компонент по точкам с учётом этих вероятностей: центры, ковариации, веса.</li>
+<li>Повторять E- и M-шаги, пока параметры не перестанут заметно меняться.</li>
+</ol>
+<p>Названия шагов говорят сами за себя: Expectation — ожидание принадлежности, Maximization — максимизация правдоподобия при новых параметрах.</p>
+<p>В одномерном случае это легко представить. Сначала кинули два центра. Провели между ними условную границу: точки слева отнесли к первой компоненте, точки справа — ко второй. Посчитали по каждой группе среднее и ширину. Потом пересчитали границу: она сдвинулась. Снова посчитали средние и ширины. И так до сходимости.</p>
+<p>EM не гарантирует глобальный оптимум: результат зависит от начального приближения. Поэтому <code>GaussianMixture</code> может давать разные ответы при разных запусках. В ноутбуке это не фиксируется, но на практике полезно задавать <code>random_state</code>.</p>
+<h3 id="7-gmm">7. <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr> на данных с шумом<a class="headerlink" href="#7-gmm" title="Permanent link">&para;</a></h3>
+<p>Код перебирает число компонент и для каждой считает <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">sopt</span><span class="p">,</span> <span class="n">nopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">30</span><span class="p">))</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">GaussianMixture</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">s</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">bic</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">if</span> <span class="n">s</span> <span class="o">&lt;</span> <span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="n">sopt</span><span class="p">,</span> <span class="n">nopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span>
+</code></pre></div>
+<p><code>random_state=42</code> фиксирует исходные облака, но сам <code>GaussianMixture</code> запускается без фиксированного seed, поэтому результат может немного меняться. <code>fit_predict</code> возвращает метки, <code>bic(x)</code> — значение критерия.</p>
+<p>На данных с равномерным фоном <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr> часто выбирает больше трёх компонент: лишние гауссианы описывают шум. Это не ошибка кода, а свойство модели: фон тоже приходится чем-то объяснять. Если фон не нужен, его можно отфильтровать отдельно, но <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr> сам по себе не знает, что такое «шум».</p>
+<p>На <code>make_moons</code> <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr> работает плохо: подковы не похожи на эллипсы. Даже несколько гауссовых компонент не могут аккуратно описать изогнутую полосу — они покрывают её кусками, но границы получаются не там, где нужно. Это ограничение модели: <strong>модельный метод находит то, что заложено в модель</strong>.</p>
+<h3 id="8-bic">8. <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr>: правдоподобие и бритва Оккама<a class="headerlink" href="#8-bic" title="Permanent link">&para;</a></h3>
+<p>Как выбрать число компонент? Можно увеличивать их, пока модель не опишет каждую точку идеально, но это бессмысленное переобучение. Если поставить по гауссиане на каждую точку, правдоподобие станет максимальным, а кластеров не будет.</p>
+<p>Работают с <strong>правдоподобием</strong> — вероятностью увидеть все точки при данной модели. Для независимых наблюдений она равна произведению вероятностей отдельных точек:</p>
+<div class="arithmatex">\[L=\prod_{i=1}^{n} p(x_i\mid\theta).\]</div>
+<p>Произведение многих чисел меньше единицы быстро уходит в ноль, поэтому переходят к сумме логарифмов:</p>
+<div class="arithmatex">\[\ln L=\sum_{i=1}^{n}\ln p(x_i\mid\theta).\]</div>
+<p>Логарифм вероятности отрицателен, а максимум логарифмического правдоподобия соответствует наилучшей модели.</p>
+<p>Дальше применяют <strong>бритву Оккама</strong>: не надо множить сущности без необходимости. К правдоподобию добавляют штраф за число параметров. Получается <strong>байесовский информационный критерий</strong>:</p>
+<div class="arithmatex">\[\mathrm{BIC}=k\ln n-2\ln L,\]</div>
+<p>где <span class="arithmatex">\(k\)</span> — число параметров модели, <span class="arithmatex">\(n\)</span> — число наблюдений. Иногда пишут эквивалентную форму с другим знаком; важен смысл: чем больше параметров, тем больше штраф.</p>
+<p>Для двумерной гауссовой компоненты параметров около шести: два центра, три элемента ковариационной матрицы и вес. Значит, штраф растёт примерно на шесть параметров за каждую добавленную компоненту.</p>
+<p>С ростом числа гауссиан <span class="arithmatex">\(-\ln L\)</span> падает, а штраф растёт. Сумма сначала падает, потом начинает расти — появляется минимум. Он и соответствует оптимальному числу компонент.</p>
+<p>Важно: <strong>значение <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr> не интерпретируется</strong>. Нельзя сказать «<abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr> равен минус миллиону, значит, модель хорошая». Смотрят только на минимум по сетке моделей. <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr> — метрика сравнения, а не абсолютная величина качества.</p>
+<h3 id="9">9. Иерархические методы<a class="headerlink" href="#9" title="Permanent link">&para;</a></h3>
+<p>Недостаток <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> и <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr> — резкая зависимость от гиперпараметра. Чуть сдвинули <code>eps</code> — кластеры развалились. Чуть изменили число компонент — картинка стала другой. Иерархические методы устроены так, чтобы небольшое изменение гиперпараметра мало меняло результат.</p>
+<p><strong>Дивизивный метод</strong> идёт сверху вниз:</p>
+<ol>
+<li>Все точки — один кластер.</li>
+<li>Самый большой кластер делится на две части.</li>
+<li>Снова выбирается самый большой кластер и делится.</li>
+<li>Процесс продолжается, пока каждая точка не окажется в своём кластере.</li>
+</ol>
+<p>Гиперпараметр — итоговое число кластеров. Если нужно четыре, останавливаются на четырёх.</p>
+<p><strong>Агломеративный метод</strong> идёт снизу вверх:</p>
+<ol>
+<li>Каждая точка — отдельный кластер.</li>
+<li>Находятся два самых близких кластера и объединяются.</li>
+<li>Шаги повторяются, пока все точки не сольются в один кластер.</li>
+</ol>
+<p>Гиперпараметр — тоже итоговое число кластеров. Агломеративный вариант проще алгоритмизуется, поэтому используется чаще.</p>
+<p>В ноутбуке агломеративная кластеризация запускается на тех же облаках с шумом:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">sopt</span><span class="p">,</span> <span class="n">nopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">):</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">AgglomerativeClustering</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>            <span class="n">sopt</span><span class="p">,</span> <span class="n">nopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span>
+</code></pre></div>
+<p><code>n_clusters</code> — число кластеров. Перебор идёт от 2 до 29; для каждого варианта считается силуэт. Лучший результат запоминается.</p>
+<p>Иерархические методы устойчивее, но не всесильны. Они всё равно опираются на расстояние и форму кластеров, а результат зависит от способа измерения расстояния между кластерами (single, complete, average linkage). В ноутбуке этот параметр не трогают, используется значение по умолчанию.</p>
+<h3 id="10-gmsdb-gmm-dbscan">10. GMSDB: <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr> плюс <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr><a class="headerlink" href="#10-gmsdb-gmm-dbscan" title="Permanent link">&para;</a></h3>
+<p>Идея GMSDB — сделать метод, у которого гиперпараметр имеет понятное значение по умолчанию. В статистике такой параметр — уровень значимости, обычно <span class="arithmatex">\(\alpha=0{,}05\)</span>.</p>
+<p>Алгоритм:</p>
+<ol>
+<li>Разделить данные на гауссовы компоненты через <code>GaussianMixture</code>.</li>
+<li>Объединить близкие компоненты по принципу <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>, но расстояние считать по Махаланобису.</li>
+<li>Решение о близости принимать по уровню значимости: если расстояние статистически незначимо, компоненты сливаются.</li>
+</ol>
+<p>Расстояние Махаланобиса здесь играет роль Z-статистики: оно показывает, насколько вероятно, что точка (или центр компоненты) принадлежит данному гауссову распределению. Порог задаётся через <span class="arithmatex">\(\alpha\)</span>.</p>
+<p>В коде:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gmsdb</span><span class="w"> </span><span class="kn">import</span> <span class="n">GMSDB</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">GMSDB</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+</code></pre></div>
+<p><code>n_components=25</code> — не точное число кластеров, а верхняя граница числа гауссовых компонент. Её берут с запасом. Основной параметр — уровень значимости; в реализации он зашит внутри и соответствует порогу около двух стандартных отклонений, то есть <span class="arithmatex">\(\alpha\approx0{,}05\)</span>.</p>
+<p>Плата за удобство — время вычислений. GMSDB работает заметно дольше <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> и <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr>, потому что перебирает много компонент и попарных расстояний. Зато на сложных данных, где <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr> не справляется, он может дать осмысленное разбиение.</p>
+<h3 id="11">11. Практика: кластеризация слов<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p>В конце занятия кластеризовали 15 слов из <code>files/words.txt</code>. Самый простой признак — длина слова:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'files/words.txt'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">d</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">d</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">s</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)])</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">X</span> <span class="o">=</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+</code></pre></div>
+<p>Здесь:</p>
+<ul>
+<li>файл читается построчно;</li>
+<li><code>replace('\n', '')</code> убирает перевод строки, иначе длина будет на единицу больше;</li>
+<li>для каждого слова сохраняется пара «слово, длина»;</li>
+<li><code>d[:, 1]</code> берёт только длины;</li>
+<li><code>astype(float)</code> переводит в числа;</li>
+<li><code>[:, np.newaxis]</code> превращает одномерный массив в матрицу <span class="arithmatex">\(15\times1\)</span>, потому что sklearn ожидает двумерный вход.</li>
+</ul>
+<p>В файле после слова <code>five</code> стоит пробел, а <code>replace('\n', '')</code> его не удаляет. Поэтому длина получается 5, а не 4. Это ещё один пример того, что подготовка данных напрямую влияет на признак.</p>
+<p>Дальше перебирают число кластеров и считают силуэт:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">15</span><span class="p">):</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">AgglomerativeClustering</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'n = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">: silhouette = </span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</code></pre></div>
+<p>В прогоне максимум силуэта пришёлся на 5 кластеров. Получились группы по длине: короткие слова вроде <code>fine</code>, <code>fill</code>, <code>good</code>, <code>well</code>, <code>shoe</code>, <code>zip</code>; средние вроде <code>smiling</code>, <code>oklahoma</code>; длинные вроде <code>interesting</code>, <code>informatics</code>, <code>literature</code>; а самые длинные — <code>singularization</code>, <code>synchronization</code>, <code>extermination</code> — распались на две группы.</p>
+<p>Формально задача решена: каждой точке присвоен номер кластера. Содержательно — это кластеризация по длине, а не по смыслу. Слова <code>fine</code> и <code>good</code> попали вместе не потому, что близки по значению, а потому что в них четыре буквы. Это хороший пример того, что признак определяет результат: если взять длину, получим длину.</p>
+<p>Преподаватель отдельно отметил: модельным методам нужно больше точек, чем метрическим. На 15 словах <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr> или GMSDB будут неустойчивы. Для маленьких выборок лучше метрические или иерархические методы.</p>
+<h3 id="12">12. Как выбирать метод<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<p>Сводка, которую стоит держать в голове:</p>
+<table>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>Что попробовать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Хорошо разделённые компактные кластеры</td>
+<td><abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr></td>
+</tr>
+<tr>
+<td>Шум, фон, выбросы</td>
+<td>GaussianMixture, GMSDB</td>
+</tr>
+<tr>
+<td>Кластеры сложной формы</td>
+<td>GMSDB</td>
+</tr>
+<tr>
+<td>Мало точек</td>
+<td>Иерархические или метрические методы</td>
+</tr>
+<tr>
+<td>Много точек, важна скорость</td>
+<td><abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr></td>
+</tr>
+<tr>
+<td>Нужна устойчивость к гиперпараметру</td>
+<td>Иерархические методы</td>
+</tr>
+</tbody>
+</table>
+<p>Но это не догма. На практике смотрят на картинку, считают несколько метрик и проверяют, воспроизводится ли разбиение на новых данных.</p>
+<h2 id="_5">Код<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_blobs</span><span class="p">,</span> <span class="n">make_moons</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBSCAN</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.mixture</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianMixture</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgglomerativeClustering</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">silhouette_score</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">gmsdb</span><span class="w"> </span><span class="kn">import</span> <span class="n">GMSDB</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">):</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>        <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>            <span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">eps</span><span class="p">,</span> <span class="n">c</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'eps:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">epsopt</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'| silhouette:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sopt</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">copt</span><span class="p">)</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'make_blobs: DBSCAN'</span><span class="p">)</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_moons</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">):</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>        <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>            <span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">eps</span><span class="p">,</span> <span class="n">c</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'eps:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">epsopt</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'| silhouette:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sopt</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">copt</span><span class="p">)</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'make_moons: DBSCAN'</span><span class="p">)</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">X</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">30</span><span class="p">))</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">):</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>        <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>            <span class="n">sopt</span><span class="p">,</span> <span class="n">epsopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">eps</span><span class="p">,</span> <span class="n">c</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">copt</span><span class="p">)</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'DBSCAN на данных с шумом'</span><span class="p">)</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">sopt</span><span class="p">,</span> <span class="n">nopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">30</span><span class="p">))</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">):</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">GaussianMixture</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="n">s</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">bic</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="k">if</span> <span class="n">s</span> <span class="o">&lt;</span> <span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>        <span class="n">sopt</span><span class="p">,</span> <span class="n">nopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'оптимальное число компонент:'</span><span class="p">,</span> <span class="n">nopt</span><span class="p">)</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'BIC:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sopt</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">copt</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'GaussianMixture, n = </span><span class="si">{</span><span class="n">nopt</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">X</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">30</span><span class="p">))</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">sopt</span><span class="p">,</span> <span class="n">nopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">):</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">AgglomerativeClustering</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>        <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">sopt</span><span class="p">:</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>            <span class="n">sopt</span><span class="p">,</span> <span class="n">nopt</span><span class="p">,</span> <span class="n">copt</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'оптимальное число кластеров:'</span><span class="p">,</span> <span class="n">nopt</span><span class="p">,</span> <span class="s1">'| silhouette:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sopt</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">copt</span><span class="p">)</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'AgglomerativeClustering'</span><span class="p">)</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">n_features</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">X</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">30</span><span class="p">))</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">GMSDB</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'GMSDB на blobs с шумом'</span><span class="p">)</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_moons</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">X</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span><span class="p">))</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">GMSDB</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'GMSDB на make_moons'</span><span class="p">)</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'files/words.txt'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">d</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="n">d</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">s</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)])</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">X</span> <span class="o">=</span> <span class="n">d</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">15</span><span class="p">):</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>    <span class="n">clf</span> <span class="o">=</span> <span class="n">AgglomerativeClustering</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'n = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">: silhouette = </span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="_6">Что делает код<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><strong>Импорты.</strong> <code>make_blobs</code> и <code>make_moons</code> — генераторы синтетических данных. <code>DBSCAN</code>, <code>GaussianMixture</code>, <code>AgglomerativeClustering</code> — три метода кластеризации. <code>silhouette_score</code> — метрика качества. <code>GMSDB</code> — внешняя библиотека, её нужно установить отдельно.</p>
+<p><strong><abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> на blobs.</strong> <code>make_blobs</code> создаёт три облака. <code>np.linspace(0.1, 1.5, 20)</code> — 20 значений <code>eps</code>. <code>fit_predict</code> возвращает метки. <code>len(set(c)) &gt; 1</code> проверяет, что получилось хотя бы два разных значения меток. <code>silhouette_score(x, c)</code> считает силуэт по координатам и меткам. Лучшее значение запоминается.</p>
+<p><strong><abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> на moons.</strong> То же самое, но данные — две подковы. <code>noise=0.1</code> задаёт ширину. Результат ожидаемо хуже: силуэт ниже, границы не совпадают с подковами.</p>
+<p><strong>Шум.</strong> <code>np.random.rand(1000, 2)</code> — равномерные точки. <code>-0.5</code> сдвигает диапазон, <code>*30</code> растягивает. <code>np.concatenate</code> склеивает облака и фон по строкам. <code>s=3</code> в <code>scatter</code> делает точки маленькими, иначе тысяча точек превращается в сплошное пятно.</p>
+<p><strong><abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr>.</strong> <code>GaussianMixture(n_components=n)</code> создаёт смесь из <code>n</code> гауссовых компонент. <code>fit_predict</code> обучает модель и возвращает наиболее вероятную компоненту для каждой точки. <code>clf.bic(x)</code> считает <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr>. Поскольку <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr> нужно минимизировать, начальное значение <code>sopt</code> равно <code>np.inf</code>, а условие — <code>if s &lt; sopt</code>.</p>
+<p><strong>Иерархическая кластеризация.</strong> <code>AgglomerativeClustering(n_clusters=n)</code> каждый раз строит разбиение на <code>n</code> кластеров. Перебор идёт по числу кластеров, а не по расстоянию. Силуэт считается так же, как для <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>.</p>
+<p><strong>GMSDB.</strong> <code>GMSDB(n_components=25)</code> задаёт верхнюю границу числа гауссовых компонент. <code>fit_predict</code> возвращает метки. На blobs с шумом метод должен найти три облака, на moons — две подковы, несмотря на то что <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr> на moons не справлялся.</p>
+<p><strong>Слова.</strong> <code>open(..., encoding='utf-8')</code> читает файл в правильной кодировке. <code>replace('\n', '')</code> убирает перевод строки. <code>len(s)</code> — длина слова. <code>np.array(d)</code> создаёт массив строк и чисел; затем <code>d[:, 1]</code> берёт длины, <code>astype(float)</code> приводит к числу, <code>[:, np.newaxis]</code> добавляет измерение. Без этого sklearn получит одномерный массив и выдаст ошибку.</p>
+<h2 id="_7">Формулы<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Формула</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Гауссова смесь</td>
+<td><span class="arithmatex">\(f(x)=\sum_{k=1}^{K}\pi_k\mathcal N(x\mid\mu_k,\Sigma_k)\)</span></td>
+<td>Плотность как сумма компонент с весами <span class="arithmatex">\(\pi_k\)</span></td>
+</tr>
+<tr>
+<td>Расстояние Махаланобиса</td>
+<td><span class="arithmatex">\(d_M(x,\mu)=\sqrt{(x-\mu)^T\Sigma^{-1}(x-\mu)}\)</span></td>
+<td>Расстояние с учётом формы и масштаба облака</td>
+</tr>
+<tr>
+<td>Правдоподобие</td>
+<td><span class="arithmatex">\(L=\prod_{i=1}^{n}p(x_i\mid\theta)\)</span></td>
+<td>Вероятность увидеть все точки при модели</td>
+</tr>
+<tr>
+<td>Логарифмическое правдоподобие</td>
+<td><span class="arithmatex">\(\ln L=\sum_{i=1}^{n}\ln p(x_i\mid\theta)\)</span></td>
+<td>То же, но без переполнения произведения</td>
+</tr>
+<tr>
+<td><abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr></td>
+<td><span class="arithmatex">\(\mathrm{BIC}=k\ln n-2\ln L\)</span></td>
+<td>Правдоподобие плюс штраф за число параметров</td>
+</tr>
+<tr>
+<td>Коэффициент силуэта</td>
+<td><span class="arithmatex">\(s=\dfrac{b-a}{\max(a,b)}\)</span></td>
+<td>Насколько точка ближе к своим, чем к чужим</td>
+</tr>
+<tr>
+<td>E-шаг</td>
+<td><span class="arithmatex">\(r_{ik}=\dfrac{\pi_k\mathcal N(x_i\mid\mu_k,\Sigma_k)}{\sum_j\pi_j\mathcal N(x_i\mid\mu_j,\Sigma_j)}\)</span></td>
+<td>Ответственность компоненты <span class="arithmatex">\(k\)</span> за точку <span class="arithmatex">\(i\)</span></td>
+</tr>
+<tr>
+<td>M-шаг</td>
+<td><span class="arithmatex">\(\mu_k=\dfrac{\sum_i r_{ik}x_i}{\sum_i r_{ik}}\)</span></td>
+<td>Пересчёт центра по ответственностям</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">Задание / практика<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>На занятии нужно было:</p>
+<ol>
+<li>Сгенерировать <code>make_blobs</code> с тремя центрами и кластеризовать <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>, подобрав <code>eps</code> по силуэту.</li>
+<li>Повторить то же на <code>make_moons</code> с <code>noise=0.1</code> и <code>0.3</code>, сравнить результаты.</li>
+<li>Добавить к облакам тысячу случайных точек и показать, что <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> перестаёт работать.</li>
+<li>Заменить <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> на <code>GaussianMixture</code>, перебрать <code>n_components</code> от 2 до 29 и выбрать число по минимуму <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr>.</li>
+<li>Запустить <code>AgglomerativeClustering</code> на тех же данных с шумом, перебрать число кластеров и сравнить с <abbr title="Gaussian Mixture Model — смесь гауссовых распределений">GMM</abbr>.</li>
+<li>Запустить <code>GMSDB(n_components=25)</code> на blobs с шумом и на moons, убедиться, что он находит структуру.</li>
+<li>Кластеризовать 15 слов по длине, вывести для каждого слова номер кластера и число кластеров.</li>
+<li>Объяснить, почему кластеризация по длине не равна кластеризации по смыслу.</li>
+</ol>
+<p>Результат — графики для каждого метода, таблица «метод — гиперпараметр — результат» и вывод о том, какой метод уместен в какой ситуации.</p>
+<h2 id="_9">Что спросят<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p><strong>1. Какие три семейства методов кластеризации вы знаете?</strong>
+Метрические (расстояния между точками), модельные (смеси распределений), иерархические (последовательное деление или объединение).</p>
+<p><strong>2. Почему <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> плохо работает на шуме?</strong>
+Потому что он соединяет точки цепочками короче <code>eps</code>. Случайные точки образуют мосты между кластерами или тянутся через всё поле, и метод не отличает плотное облако от редкой цепочки.</p>
+<p><strong>3. Как устроен EM-алгоритм?</strong>
+E-шаг считает вероятности принадлежности точек к компонентам при текущих параметрах. M-шаг пересчитывает центры, ковариации и веса по этим вероятностям. Шаги повторяются до сходимости.</p>
+<p><strong>4. Зачем нужно расстояние Махаланобиса?</strong>
+Оно учитывает ковариационную матрицу, то есть форму и масштаб облака. Евклидово расстояние считает все направления равными, а Махаланобис — нет.</p>
+<p><strong>5. Что такое <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr> и как его использовать?</strong>
+<span class="arithmatex">\(\mathrm{BIC}=k\ln n-2\ln L\)</span>: логарифмическое правдоподобие плюс штраф за число параметров. Оптимальное число компонент соответствует минимуму <abbr title="Bayesian Information Criterion — байесовский информационный критерий">BIC</abbr>. Абсолютное значение не интерпретируется.</p>
+<p><strong>6. Чем дивизивная кластеризация отличается от агломеративной?</strong>
+Дивизивная идёт сверху вниз: один кластер делится на части. Агломеративная идёт снизу вверх: точки объединяются в кластеры. Агломеративную проще реализовать, поэтому её используют чаще.</p>
+<p><strong>7. В чём идея GMSDB?</strong>
+Сначала данные делятся на гауссовы компоненты, затем близкие компоненты объединяются по принципу <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> с расстоянием Махаланобиса. Порог задаётся уровнем значимости, обычно 0,05.</p>
+<p><strong>8. Почему кластеризация слов по длине — плохой пример?</strong>
+Потому что признак только один и он не отражает смысл. Слова <code>fine</code> и <code>good</code> попадут вместе из-за четырёх букв, а не из-за значения. Формально кластеры есть, содержательной интерпретации нет.</p>
+<h2 id="_10">Связи<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>С практикой 4:</strong> там начали кластеризацию, разобрали <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> и силуэт. Здесь — остальные семейства методов.</li>
+<li><strong>С лекцией 2:</strong> снижение размерности даёт двумерное представление, которое затем кластеризуют <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>; силуэт и ARI используются как метрики.</li>
+<li><strong>С лекцией 6:</strong> типы признаков определяют, как считать расстояния и что вообще означает близость.</li>
+<li><strong>В домашках:</strong> сегментация клиентов, поиск аномалий, группировка товаров и текстов; выбор метода зависит от размера данных и наличия шума.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Личный тренажёр для домашек
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "header.autohide"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax-loader.js"></script>
+      
+        <script src="../../../javascripts/a11y.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/lib/codemirror.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/sql/sql.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/python/python.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/closebrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/hint/show-hint.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/comment/comment.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/display/placeholder.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/selection/active-line.js"></script>
+      
+        <script src="../../../javascripts/sql-playground.js"></script>
+      
+        <script src="../../../javascripts/mssql-local.js"></script>
+      
+        <script src="../../../javascripts/igu-sandbox.js"></script>
+      
+        <script src="../../../javascripts/content-layer.js"></script>
+      
+        <script src="../../../javascripts/quiz.js"></script>
+      
+        <script src="../../../javascripts/mission.js"></script>
+      
+        <script src="../../../javascripts/review.js"></script>
+      
+        <script src="../../../javascripts/course-shell.js"></script>
+      
+        <script src="../../../javascripts/practice-dock.js"></script>
+      
+        <script src="../../../javascripts/sandbox-tabs.js"></script>
+      
+        <script src="../../../javascripts/audio-seek.js"></script>
+      
+        <script src="../../../javascripts/motion.js"></script>
+      
+        <script src="../../../javascripts/course-cards.js"></script>
+      
+        <script src="../../../javascripts/mermaid-precapture.js"></script>
+      
+        <script src="../../../javascripts/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../javascripts/sidebar-top.js"></script>
+      
+    
+  </body>
+</html>

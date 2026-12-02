@@ -1,0 +1,1249 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Один заход — одна домашка">
+      
+      
+      
+        <link rel="canonical" href="https://platonzhuman.github.io/opensource__session__project/notes/da/lecture-06-eda-i-dannye/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>EDA и типы данных: как читать таблицу до модели - Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/playground.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/service.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mission.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/review.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-shell.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/practice-dock.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/app.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-palette.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/liquid-glass.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/motion.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mssql-local.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-pages.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/lib/codemirror.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/addon/hint/show-hint.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#eda" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Learning" class="md-header__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              EDA и типы данных: как читать таблицу до модели
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Поделиться" aria-label="Поделиться" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Сегодня
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Записи
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Курсы
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../sandbox/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Практика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../review/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Повторение
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning" class="md-nav__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сегодня
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Записи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../courses/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курсы
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        О чём эта запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные идеи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный разбор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Полный разбор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Зачем смотреть на данные до модели
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Как отличить категориальный признак от числового
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Что меняется от типа признака
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Датасет: удовлетворённость работой и увольнения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-eda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. EDA на практике: гистограммы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Первая гипотеза: возраст и увольнение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-t-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. t-критерий: что он проверяет и где ломается
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-kde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Доверительные интервалы по процентилям и KDE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Что осталось за кадром
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делает код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формулы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание / практика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что спросят
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="eda">EDA и типы данных: как читать таблицу до модели<a class="headerlink" href="#eda" title="Permanent link">&para;</a></h1>
+<h2 id="_1">О чём эта запись<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>На занятии разбирали самый первый этап работы с таблицей — разведочный анализ данных (EDA). На датасете IBM об удовлетворённости сотрудников и увольнениях (<code>WA_Fn-UseC_-HR-Employee-Attrition.csv</code>) смотрели структуру таблицы, пропуски, распределения и, главное, учились отличать категориальные признаки от числовых. Затем сформулировали содержательную гипотезу «люди увольняются при достижении определённого возраста» и проверили её разными способами: методом интервалов, t-критерием, доверительными интервалами по процентилям и сглаженными плотностями распределения. Главный вывод: тип признака — не формальность, а то, какие операции, графики, критерии и преобразования вообще допустимы.</p>
+<h2 id="_2">Главные идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>EDA начинается не с модели, а с <code>head()</code>, <code>info()</code>, пропусков, типов колонок и распределений.</li>
+<li>Надёжный способ отличить категориальный признак от числового — доля уникальных значений: если уникальных меньше примерно 1% от числа строк, признак скорее категориальный.</li>
+<li>Тип признака определяет операции, кодирование, способ борьбы с дисбалансом, метрики сравнения, графики, заполнение пропусков и поиск выбросов.</li>
+<li>В датасете 1470 строк и 35 колонок; 22 колонки по эвристике 1% оказались категориальными.</li>
+<li>Целевая колонка — <code>Attrition</code> (<code>Yes</code>/<code>No</code>): предсказываем увольнение и, в идеале, его причины.</li>
+<li>Сравнение числового признака с категориальным — отдельная задача: сначала сравнивают распределения по группам, затем применяют критерий.</li>
+<li>Метод интервалов дал пересекающиеся интервалы и не позволил сделать вывод; t-критерий дал <code>T ≈ −5,83</code> и <code>p ≈ 5,6·10⁻⁹</code>.</li>
+<li>Средний возраст уволившихся — около 33,6 года, оставшихся — около 37,6; разница статистически значима, но распределения сильно перекрываются.</li>
+<li>KDE-график показывает сдвиг распределений, но этот сдвиг меньше ширины самих распределений, поэтому возраст — слабый одиночный предиктор.</li>
+</ul>
+<h2 id="_3">Полный разбор<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Зачем смотреть на данные до модели<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>Работа началась с чтения файла:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">read_csv</span><span class="p">(</span><span class="s1">'files/WA_Fn-UseC_-HR-Employee-Attrition.csv'</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</code></pre></div>
+<p><code>head()</code> показывает первые строки и помогает понять, что вообще лежит в таблице: имена колонок, примеры значений, единицы измерения. Уже на этом шаге видно, что часть колонок текстовая (<code>Attrition</code>, <code>BusinessTravel</code>, <code>Department</code>), а часть числовая (<code>Age</code>, <code>DailyRate</code>, <code>DistanceFromHome</code>).</p>
+<p>Следующий обязательный шаг — <code>data.info()</code>:</p>
+<ul>
+<li>сколько строк и колонок;</li>
+<li>какие типы данных назначил pandas;</li>
+<li>сколько непустых значений в каждой колонке;</li>
+<li>сколько памяти занимает таблица.</li>
+</ul>
+<p>В этом файле 1470 строк и 35 колонок, и все значения заполнены. Но проверять пропуски нужно всегда: pandas показывает их в <code>info()</code> как разницу между общим числом строк и <code>Non-Null Count</code>. Если в CSV стоит две запятые подряд, значение превращается в <code>NaN</code>. Небольшое число пропусков ещё позволяет работать, большое — требует решения: удалять строки, заполнять средним, медианой, модой или отдельной категорией.</p>
+<p>Отдельно преподаватель предупредил: уникальные числовые колонки не всегда являются измерениями. Это могут быть идентификаторы, хэши, коды пользователей. Формально они числовые, но арифметика над ними бессмысленна. Поэтому тип, который показывает pandas (<code>int64</code>, <code>float64</code>, <code>object</code>), — это тип хранения, а не обязательно тип измерения.</p>
+<h3 id="2">2. Как отличить категориальный признак от числового<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>Студенты предлагали разные эвристики: посмотреть на название колонки, на тип <code>object</code>, на наличие букв, на количество символов, помещающихся в <code>int64</code>. Все они не работают. Название можно дать любое; число может быть закодировано текстом; текст может быть числовым кодом.</p>
+<p>Рабочий критерий один — <strong>количество уникальных значений</strong>. Числовая величина непрерывна: между двумя значениями можно поставить третье, поэтому повторов почти нет. Категориальная величина дискретна: у неё конечный набор значений, и они многократно повторяются.</p>
+<p>В ноутбуке это делается циклом по колонкам:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">len1</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]))</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">if</span> <span class="p">(</span><span class="n">len1</span> <span class="o">/</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.01</span><span class="p">):</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">col</span><span class="p">,</span> <span class="n">len1</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">len1</span> <span class="o">/</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+<p>Логика такая:</p>
+<ol>
+<li><code>set(data[col])</code> собирает уникальные значения колонки.</li>
+<li><code>len(...)</code> считает их количество.</li>
+<li>Деление на <code>data.shape[0]</code> даёт долю уникальных значений.</li>
+<li>Если доля меньше <code>0,01</code>, колонка попадает в список «скорее категориальных».</li>
+</ol>
+<p>Порог 1% выбран интуитивно. Для 1470 строк это примерно 14–15 уникальных значений. Если значение повторяется чаще, его уже можно рассматривать как категорию. В результате нашлось 22 такие колонки: <code>Attrition</code>, <code>BusinessTravel</code>, <code>Department</code>, <code>Education</code>, <code>EducationField</code>, <code>EnvironmentSatisfaction</code>, <code>Gender</code>, <code>JobInvolvement</code>, <code>JobLevel</code>, <code>JobRole</code>, <code>JobSatisfaction</code>, <code>MaritalStatus</code>, <code>NumCompaniesWorked</code>, <code>Over18</code>, <code>OverTime</code>, <code>PerformanceRating</code>, <code>RelationshipSatisfaction</code>, <code>StockOptionLevel</code>, <code>TrainingTimesLastYear</code>, <code>WorkLifeBalance</code>, <code>EmployeeCount</code>, <code>StandardHours</code>.</p>
+<p>Здесь есть важные тонкости.</p>
+<ul>
+<li><code>Education</code> — числовой код уровня образования, но по смыслу это упорядоченная категория.</li>
+<li><code>JobLevel</code> — уровень в иерархии, тоже упорядоченная категория.</li>
+<li><code>EmployeeCount</code> и <code>StandardHours</code> имеют по одному уникальному значению: это константы, а не признаки.</li>
+<li><code>EmployeeNumber</code> — уникальный идентификатор, он не попал в список, потому что уникален почти для каждой строки.</li>
+<li><code>Attrition</code> — бинарная категория, целевая переменная.</li>
+</ul>
+<p>Значит, эвристика 1% — это фильтр-подсказка, а не приговор. После неё нужно глазами проверить смысл колонки: является ли число кодом категории, идентификатором или настоящим измерением.</p>
+<h3 id="3">3. Что меняется от типа признака<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>Преподаватель много раз возвращался к вопросу «зачем нам знать тип». Ответов несколько, и они определяют весь дальнейший анализ.</p>
+<p><strong>Операции и статистики.</strong> Для числовых признаков осмысленны среднее, медиана, дисперсия, корреляция. Для категориальных — частота, мода, доля. Складывать коды категорий бессмысленно: если <code>Department = 1</code>, <code>2</code>, <code>3</code>, то «средний отдел» не имеет смысла.</p>
+<p><strong>Кодирование для модели.</strong> Числовые признаки часто можно подать как есть, хотя масштаб иногда надо нормировать. Категориальные нужно преобразовать в вектор: one-hot, ordinal, target encoding и так далее. Без этого большинство моделей не смогут работать с текстовыми значениями.</p>
+<p><strong>Дисбаланс.</strong> Для категориальной целевой переменной есть понятие дисбаланса классов: например, увольняется 16% сотрудников, а остаётся 84%. С этим работают через веса классов, ресемплирование или специальную функцию потерь. Для числовой цели дисбаланса в таком смысле нет; там работают с выбросами и взвешиванием наблюдений.</p>
+<p><strong>Сравнение признаков.</strong> Две числовые переменные сравнивают коэффициентом корреляции. Две категориальные — через таблицу сопряжённости: V Крамера, индекс Рэнда, скорректированный индекс Рэнда. Если одна переменная числовая, а другая категориальная, корреляция Пирсона напрямую не подходит: нужно сравнивать распределения числовой переменной по группам категории.</p>
+<p><strong>Графики.</strong> Числовые данные рисуют гистограммами, диаграммами рассеяния, линиями зависимости. Категориальные — столбиками частот. Результаты регрессии смотрят как зависимость одной величины от другой, результаты классификации — как матрицу ошибок. Это разные визуальные языки.</p>
+<p><strong>Пропуски.</strong> Числовые пропуски можно заполнить средним, медианой или интерполяцией, потому что между двумя числами существует третье. Для категориальных это не работает: между «красным» и «синим» нет промежуточной категории. Там используют моду или отдельное значение «неизвестно».</p>
+<p><strong>Выбросы.</strong> Для числового признака выброс — это значение, сильно отстоящее от основной массы: его можно поймать по порогу, квантилям или правилу межквартильного размаха. Для категориального признака «выброс» — это редкая категория. Её ищут по частоте: если значение встречается в 0,1% строк, это подозрительно.</p>
+<p><strong>Тип задачи.</strong> Вспомогательная таблица, которую преподаватель просил держать в голове:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>категориальная цель</th>
+<th>числовая цель</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>с учителем</strong></td>
+<td>классификация</td>
+<td>регрессия</td>
+</tr>
+<tr>
+<td><strong>без учителя</strong></td>
+<td>кластеризация</td>
+<td>аппроксимация</td>
+</tr>
+</tbody>
+</table>
+<p>Тип признака и тип задачи вместе определяют, что вообще можно делать с данными.</p>
+<h3 id="4">4. Датасет: удовлетворённость работой и увольнения<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>Датасет описывает сотрудников компании. Каждая строка — один человек, колонки — его характеристики:</p>
+<ul>
+<li><code>Age</code> — возраст;</li>
+<li><code>Attrition</code> — уволился ли он (<code>Yes</code>/<code>No</code>);</li>
+<li><code>BusinessTravel</code> — частота командировок (редко, иногда, часто);</li>
+<li><code>Department</code> — отдел;</li>
+<li><code>Education</code> — уровень образования;</li>
+<li><code>EducationField</code> — направление образования;</li>
+<li><code>EnvironmentSatisfaction</code> — удовлетворённость обстановкой;</li>
+<li><code>Gender</code> — пол;</li>
+<li><code>JobInvolvement</code> — вовлечённость в работу;</li>
+<li><code>JobLevel</code> — уровень должности;</li>
+<li><code>JobRole</code> — роль;</li>
+<li><code>JobSatisfaction</code> — удовлетворённость работой;</li>
+<li><code>MaritalStatus</code> — семейное положение;</li>
+<li><code>NumCompaniesWorked</code> — сколько компаний сменил;</li>
+<li><code>OverTime</code> — перерабатывает ли;</li>
+<li><code>RelationshipSatisfaction</code> — удовлетворённость отношениями в коллективе;</li>
+<li><code>WorkLifeBalance</code> — баланс работы и отдыха;</li>
+<li><code>DistanceFromHome</code> — расстояние от дома;</li>
+<li><code>HourlyRate</code>, <code>DailyRate</code>, <code>MonthlyIncome</code>, <code>MonthlyRate</code> — разные денежные показатели;</li>
+<li><code>YearsAtCompany</code>, <code>YearsInCurrentRole</code>, <code>YearsSinceLastPromotion</code>, <code>YearsWithCurrManager</code> — стаж в разных разрезах.</li>
+</ul>
+<p>Целевая колонка — <code>Attrition</code>. Задача формулируется так: определить группу сотрудников, которые готовы уволиться, и научиться предсказывать вероятность увольнения для каждого человека. В идеале модель должна не только дать вероятность, но и подсказать признаки, из-за которых человек уходит: частые командировки, низкая удовлетворённость, маленькая зарплата, отсутствие повышения.</p>
+<p>При этом преподаватель отдельно оговорил: часть причин вообще не видна в таблице. Например, личные события вне работы. Их нельзя учесть по этому опроснику, как бы хороша ни была модель. Поэтому задача ставится не как «объяснить всё», а как «найти управляемые факторы и оценить риск».</p>
+<h3 id="5-eda">5. EDA на практике: гистограммы<a class="headerlink" href="#5-eda" title="Permanent link">&para;</a></h3>
+<p>Следующий шаг — построить распределения всех числовых колонок:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pp</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">data</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">pp</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p><code>DataFrame.hist()</code> проходит по числовым колонкам и для каждой рисует гистограмму. Получилась сетка 20×20, в которой около 30 графиков: категориальные колонки pandas пропускает, потому что для них гистограмма не имеет смысла.</p>
+<p>Что видно на картинках:</p>
+<ul>
+<li>возраст сотрудников чаще всего попадает в диапазон примерно 30–35 лет, есть заметный правый хвост до 60;</li>
+<li>расстояние от дома в основном небольшое, но есть сотрудники, живущие далеко;</li>
+<li>уровень должности распределён с сильным перекосом: много рядовых сотрудников и мало руководителей;</li>
+<li>удовлетворённость работой и обстановкой чаще всего равна 3 или 4;</li>
+<li>денежные показатели имеют несколько пиков и выбросы;</li>
+<li><code>EmployeeCount</code> и <code>StandardHours</code> выглядят как одна вертикальная полоса — это константы.</li>
+</ul>
+<p>По форме гистограммы уже можно грубо судить о типе: столбики, стоящие отдельно друг от друга, — признак дискретной или категориальной переменной; гладкая «горка» — признак непрерывной. Это не заменяет проверку уникальных значений, но помогает заметить ошибку.</p>
+<h3 id="6">6. Первая гипотеза: возраст и увольнение<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p>После EDA сформулировали гипотезу:</p>
+<blockquote>
+<p>Люди увольняются при достижении определённого возраста.</p>
+</blockquote>
+<p>Формально это утверждение о связи двух признаков: <code>Age</code> — числовой, <code>Attrition</code> — категориальный. Это одна из самых неудобных комбинаций: для двух числовых есть корреляция, для двух категориальных — таблица сопряжённости, а здесь нужно сравнивать распределение числа по двум группам.</p>
+<p>Самый простой способ — <strong>метод интервалов</strong>. Считаем среднее и стандартное отклонение возраста отдельно для уволившихся и оставшихся, затем строим приблизительный 95% интервал «среднее ± 2 стандартных отклонения».</p>
+<p>В ноутбуке сначала печатаются статистики:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">age_leave</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s1">'Attrition'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'Yes'</span><span class="p">,</span> <span class="s1">'Age'</span><span class="p">]</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">age_left</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s1">'Attrition'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'No'</span><span class="p">,</span> <span class="s1">'Age'</span><span class="p">]</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'leave:'</span><span class="p">,</span> <span class="n">age_leave</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">age_leave</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'left:'</span><span class="p">,</span> <span class="n">age_left</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">age_left</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+</code></pre></div>
+<p>Получилось:</p>
+<ul>
+<li>уволившиеся: среднее <code>33,61</code>, стандартное отклонение <code>9,69</code>;</li>
+<li>оставшиеся: среднее <code>37,56</code>, стандартное отклонение <code>8,89</code>.</li>
+</ul>
+<p>Отсюда интервалы:</p>
+<ul>
+<li>уволившиеся: примерно <code>33,6 ± 2·9,7</code>, то есть <code>14,2–53,0</code>;</li>
+<li>оставшиеся: примерно <code>37,6 ± 2·8,9</code>, то есть <code>19,8–55,3</code>.</li>
+</ul>
+<p>Интервалы пересекаются. По логике метода интервалов это означает: «мы не можем утверждать, что средние различаются». Пересечение не доказывает, что различий нет, — оно лишь говорит, что грубый метод не даёт ответа. Нужен более мощный критерий.</p>
+<h3 id="7-t-">7. t-критерий: что он проверяет и где ломается<a class="headerlink" href="#7-t-" title="Permanent link">&para;</a></h3>
+<p>Дальше считают двухвыборочный t-критерий. В ноутбуке он записан вручную:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">m1</span><span class="p">,</span><span class="n">s1</span><span class="p">,</span><span class="n">n1</span><span class="o">=</span><span class="n">age_leave</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span><span class="n">age_leave</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span><span class="n">age_leave</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">m2</span><span class="p">,</span><span class="n">s2</span><span class="p">,</span><span class="n">n2</span><span class="o">=</span><span class="n">age_left</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span><span class="n">age_left</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span><span class="n">age_left</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">T</span><span class="o">=</span><span class="p">(</span><span class="n">m1</span><span class="o">-</span><span class="n">m2</span><span class="p">)</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n1</span><span class="o">+</span><span class="n">s2</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n2</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">n1</span><span class="o">+</span><span class="n">n2</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">print</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">T</span><span class="p">)))</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+<p>Смысл формулы:</p>
+<ul>
+<li>в числителе — разность средних;</li>
+<li>в знаменателе — стандартная ошибка разности, собранная из двух выборочных дисперсий;</li>
+<li>деление на ошибку переводит разность в единицы стандартного отклонения.</li>
+</ul>
+<p>Получилось <code>n1 + n2 = 1470</code>, <code>T ≈ −5,83</code>, <code>p ≈ 5,6·10⁻⁹</code>. Нулевая гипотеза — «средний возраст в двух группах одинаков». p-value намного меньше 0,05, поэтому её отвергают: средние различаются. Знак минус означает, что у уволившихся средний возраст меньше. Разница — около четырёх лет.</p>
+<p>Преподаватель дал практическое правило: если <code>n1 + n2</code> больше примерно 50, можно грубо сравнивать <code>|T|</code> с двойкой. Здесь <code>|T| = 5,83</code>, то есть различия явные.</p>
+<p>Но у этого расчёта есть ограничения, и о них говорили отдельно.</p>
+<p><strong>Нормальность.</strong> t-критерий в классическом виде предполагает нормальное распределение внутри групп. Возраст — положительная величина с правым хвостом; он не может быть идеально нормальным, потому что нормальное распределение определено от минус бесконечности до плюс бесконечности. При больших <code>n</code> центральная предельная теорема спасает ситуацию, но для маленьких выборок это важно.</p>
+<p><strong>Форма p-value.</strong> В ноутбуке p-value считается через нормальное распределение <code>ss.norm</code>, а не через распределение Стьюдента. При <code>n = 1470</code> разница практически незаметна, но при малых выборках нужно использовать <code>ss.t</code> с соответствующими степенями свободы.</p>
+<p><strong>Дисперсии.</strong> Формула в ноутбуке — это вариант Уэлча: дисперсии групп не предполагаются равными. Если предполагать равенство, знаменатель был бы другим. На больших выборках оба варианта дают близкий результат.</p>
+<p><strong>Что именно доказано.</strong> Критерий доказал различие средних, а не «возраст является причиной увольнения». Разница в четыре года статистически значима, но распределения сильно перекрываются: есть молодые сотрудники, которые остаются, и возрастные, которые уходят.</p>
+<h3 id="8-kde">8. Доверительные интервалы по процентилям и KDE<a class="headerlink" href="#8-kde" title="Permanent link">&para;</a></h3>
+<p>Чтобы не опираться на нормальность, преподаватель предложил строить интервалы прямо по данным: отрезать по 2,5% наблюдений слева и справа. Получается 95% интервал, который не требует предположения о форме распределения.</p>
+<p>По данным занятия:</p>
+<ul>
+<li>уволившиеся: примерно <code>19–56</code> лет;</li>
+<li>оставшиеся: примерно <code>23–56</code> лет.</li>
+</ul>
+<p>Интервалы всё ещё пересекаются, но видно, что нижняя граница у уволившихся ниже. Это согласуется с t-критерием: сдвиг есть, но он небольшой по сравнению с разбросом.</p>
+<p>Дальше построили <strong>KDE-графики</strong> — сглаженные оценки плотности вероятности. Идея KDE:</p>
+<ol>
+<li>Берут небольшое окно по оси значений.</li>
+<li>Считают, сколько точек попало в окно.</li>
+<li>Сдвигают окно на маленький шаг и снова считают.</li>
+<li>Повторяют по всей оси и получают гладкую кривую.</li>
+</ol>
+<p>Формально это эквивалентно свёртке эмпирической плотности с ядром. Чаще всего ядро гауссово, но бывает прямоугольное и другие. KDE — не сама плотность, а её гладкое приближение. Чем шире окно, тем более сглаженная кривая; чем уже, тем больше случайных зубцов.</p>
+<p>На графике видно, что распределения возраста у двух групп немного сдвинуты, но этот сдвиг меньше ширины каждого распределения. Оба распределения не похожи на идеальную нормальную «шапочку»: у них есть асимметрия и тяжёлый правый хвост. Поэтому преподаватель и настаивал: смотреть на данные, а не только на p-value.</p>
+<h3 id="9">9. Что осталось за кадром<a class="headerlink" href="#9" title="Permanent link">&para;</a></h3>
+<p>В конце обсудили, что после EDA и проверки гипотез нужно строить модель, которая оценивает вероятность увольнения и важность признаков. Но именно EDA задаёт рамки:</p>
+<ul>
+<li>какие признаки категориальные и как их кодировать;</li>
+<li>какие числовые признаки требуют масштабирования;</li>
+<li>есть ли константы и идентификаторы, которые надо выбросить;</li>
+<li>где пропуски и выбросы;</li>
+<li>какие гипотезы вообще имеет смысл проверять.</li>
+</ul>
+<p>Без этого модель может обучиться на <code>EmployeeNumber</code> или на константе и показать хорошую метрику на тесте, но не иметь никакого смысла.</p>
+<h2 id="_4">Код<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_csv</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">data</span> <span class="o">=</span> <span class="n">read_csv</span><span class="p">(</span><span class="s1">'files/WA_Fn-UseC_-HR-Employee-Attrition.csv'</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">data</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">len1</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]))</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="k">if</span> <span class="p">(</span><span class="n">len1</span> <span class="o">/</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.01</span><span class="p">):</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">col</span><span class="p">,</span> <span class="n">len1</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">len1</span> <span class="o">/</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pp</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">data</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">pp</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">age_leave</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s1">'Attrition'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'Yes'</span><span class="p">,</span> <span class="s1">'Age'</span><span class="p">]</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">age_left</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s1">'Attrition'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'No'</span><span class="p">,</span> <span class="s1">'Age'</span><span class="p">]</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'leave:'</span><span class="p">,</span> <span class="n">age_leave</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">age_leave</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'left:'</span><span class="p">,</span> <span class="n">age_left</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">age_left</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">m1</span><span class="p">,</span><span class="n">s1</span><span class="p">,</span><span class="n">n1</span><span class="o">=</span><span class="n">age_leave</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span><span class="n">age_leave</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span><span class="n">age_leave</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">m2</span><span class="p">,</span><span class="n">s2</span><span class="p">,</span><span class="n">n2</span><span class="o">=</span><span class="n">age_left</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span><span class="n">age_left</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span><span class="n">age_left</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">T</span><span class="o">=</span><span class="p">(</span><span class="n">m1</span><span class="o">-</span><span class="n">m2</span><span class="p">)</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n1</span><span class="o">+</span><span class="n">s2</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">n2</span><span class="p">)</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">n1</span><span class="o">+</span><span class="n">n2</span><span class="p">)</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="nb">print</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">T</span><span class="p">)))</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="_5">Что делает код<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><strong>Блок 1. Загрузка и просмотр.</strong> <code>read_csv</code> читает файл в <code>DataFrame</code>. <code>head()</code> показывает первые пять строк — это проверка, что разделитель, кодировка и заголовки прочитаны правильно. Путь <code>files/...</code> относительный: ноутбук должен лежать рядом с папкой <code>files</code>.</p>
+<p><strong>Блок 2. <code>info()</code>.</strong> Выводит индекс, число строк, список колонок, количество непустых значений и тип каждой колонки. По этому выводу видно, что строк 1470, колонок 35, пропусков в этом файле нет. Тип <code>object</code> у текстовых колонок — первый сигнал, что их придётся кодировать.</p>
+<p><strong>Блок 3. Поиск категориальных колонок.</strong> Цикл идёт по всем колонкам. <code>set(data[col])</code> работает для любого типа: для чисел, строк, дат. <code>len1</code> — число уникальных значений. Условие <code>len1 / data.shape[0] &lt; 0.01</code> оставляет колонки, где уникальных значений меньше 1% строк. Для 1470 строк это порог около 14,7. В выводе — 22 колонки. Важно: цикл не доказывает, что колонка категориальная, а только подсказывает, где смотреть.</p>
+<p><strong>Блок 4. Гистограммы.</strong> <code>data.hist</code> строит по одному графику на каждую числовую колонку и размещает их сеткой. <code>figsize=(20, 20)</code> задаёт размер всей фигуры, иначе подписи и графики будут нечитаемыми. Категориальные колонки автоматически пропускаются. <code>pp.show()</code> выводит картинку.</p>
+<p><strong>Блок 5. Статистики по группам.</strong> <code>data.loc[data['Attrition'] == 'Yes', 'Age']</code> выбирает строки, где <code>Attrition</code> равно <code>Yes</code>, и только колонку <code>Age</code>. Получается <code>Series</code> возрастов уволившихся. Аналогично для <code>No</code>. <code>.mean()</code> и <code>.std()</code> считают среднее и выборочное стандартное отклонение. <code>.shape[0]</code> — число наблюдений в группе.</p>
+<p><strong>Блок 6. t-статистика.</strong> <code>m1, s1, n1</code> — среднее, стандартное отклонение и размер первой группы; <code>m2, s2, n2</code> — второй. Числитель <code>m1 - m2</code> — разность средних. Знаменатель <code>sqrt(s1**2/n1 + s2**2/n2)</code> — стандартная ошибка разности без предположения о равенстве дисперсий. <code>T</code> — наблюдаемое значение критерия. Затем <code>ss.norm(0, 1).cdf(abs(T))</code> даёт вероятность оказаться левее <code>|T|</code> при стандартном нормальном распределении; <code>1 - ...</code> — правый хвост; умножение на 2 делает критерий двусторонним. Для маленьких выборок вместо <code>ss.norm</code> нужен <code>ss.t</code>.</p>
+<h2 id="_6">Формулы<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Формула</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Доля уникальных значений</td>
+<td><span class="arithmatex">\(u/n\)</span></td>
+<td>Если меньше порога (здесь <span class="arithmatex">\(0{,}01\)</span>), признак похож на категориальный</td>
+</tr>
+<tr>
+<td>t-статистика для разности средних</td>
+<td><span class="arithmatex">\(T=\dfrac{\bar x_1-\bar x_2}{\sqrt{s_1^2/n_1+s_2^2/n_2}}\)</span></td>
+<td>На сколько стандартных ошибок средние разошлись</td>
+</tr>
+<tr>
+<td>Двусторонний p-value</td>
+<td><span class="arithmatex">\(p=2\bigl(1-\Phi(\lvert T\rvert)\bigr)\)</span></td>
+<td>Вероятность увидеть такую или более сильную разность при верной <span class="arithmatex">\(H_0\)</span></td>
+</tr>
+<tr>
+<td>Приблизительный 95% интервал</td>
+<td><span class="arithmatex">\(\bar x \pm 2s\)</span></td>
+<td>Грубая проверка пересечения распределений</td>
+</tr>
+<tr>
+<td>Интервал по процентилям</td>
+<td><span class="arithmatex">\([q_{0{,}025};\,q_{0{,}975}]\)</span></td>
+<td>95% интервал без предположения о нормальности</td>
+</tr>
+<tr>
+<td>Доля увольнений</td>
+<td><span class="arithmatex">\(n_{\text{Yes}}/n\)</span></td>
+<td>Базовая ставка целевого события</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">Задание / практика<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>На занятии нужно было:</p>
+<ol>
+<li>Прочитать датасет и вывести <code>head()</code>, <code>info()</code>.</li>
+<li>Найти категориальные колонки циклом по доле уникальных значений.</li>
+<li>Построить гистограммы и устно описать распределения: возраст, стаж, доход, удовлетворённость.</li>
+<li>Сформулировать гипотезу о связи возраста и увольнения.</li>
+<li>Сравнить средние и стандартные отклонения по группам <code>Attrition</code>.</li>
+<li>Построить интервалы «среднее ± 2σ» и объяснить, почему пересечение не даёт ответа.</li>
+<li>Посчитать t-статистику и p-value, сделать вывод о средних.</li>
+<li>Построить интервалы по процентилям и KDE-графики, объяснить, почему вывод остаётся тем же.</li>
+</ol>
+<p>Результат — не «красивая модель», а понимание таблицы: какие признаки есть, какого они типа, какие из них константы или идентификаторы, как распределён возраст и насколько он различает уволившихся и оставшихся.</p>
+<h2 id="_8">Что спросят<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><strong>1. Как определить, категориальный признак или числовой?</strong>
+По количеству уникальных значений относительно числа строк. Если уникальных мало (в ноутбуке — меньше 1%), признак скорее категориальный. Тип хранения в pandas и название колонки могут обмануть.</p>
+<p><strong>2. Почему порог 1%, а не строгое правило?</strong>
+Это эвристика. Для 1470 строк порог даёт около 14 уникальных значений. Граница зависит от задачи: бинарный признак с 2 значениями — точно категориальный, а числовой код уровня образования с 5 значениями — упорядоченная категория.</p>
+<p><strong>3. Зачем вообще знать тип признака?</strong>
+От него зависят операции, кодирование для модели, способ борьбы с дисбалансом, метрики сравнения, графики, заполнение пропусков и поиск выбросов.</p>
+<p><strong>4. Что такое метод интервалов и в чём его ограничение?</strong>
+Строят интервалы «среднее ± 2σ» для двух групп. Если интервалы не пересекаются, различия есть. Если пересекаются, метод не даёт ответа — нужен более мощный критерий.</p>
+<p><strong>5. Что проверяет t-критерий?</strong>
+Нулевую гипотезу о равенстве средних двух групп. В ноутбуке используется вариант Уэлча: дисперсии не предполагаются равными.</p>
+<p><strong>6. Почему при <code>p ≈ 5,6·10⁻⁹</code> распределения всё равно пересекаются?</strong>
+p-value отражает уверенность в различии средних, а не размер эффекта. При <code>n = 1470</code> даже небольшая разница в четыре года становится статистически значимой. Но разброс внутри групп большой, поэтому конкретный человек по возрасту плохо классифицируется.</p>
+<p><strong>7. Что такое KDE?</strong>
+Сглаженная оценка плотности: окно скользит по оси, считает точки, результат сворачивается с ядром (обычно гауссовым). Это приближение плотности, а не сама плотность.</p>
+<p><strong>8. Почему <code>EmployeeNumber</code> нельзя использовать как числовой признак?</strong>
+Это идентификатор. Его числовое значение не имеет смысла, а модель может выучить случайные совпадения с целевой переменной.</p>
+<h2 id="_9">Связи<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>С предыдущей темой:</strong> описательные статистики и проверка гипотез. Здесь они впервые применяются к реальной таблице, а не к абстрактной выборке.</li>
+<li><strong>С практикой 4:</strong> там разбирают критерии для долей, связанные выборки и множественные гипотезы — следующий шаг после сравнения двух средних.</li>
+<li><strong>С лекцией 2:</strong> снижение размерности начинается с того же вопроса «что за признаки и как их изобразить», но для 64-мерных изображений.</li>
+<li><strong>В домашках:</strong> EDA и определение типов — обязательный первый блок перед любой моделью; на этом датасете можно строить классификатор увольнения и интерпретировать важность признаков.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Личный тренажёр для домашек
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "header.autohide"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax-loader.js"></script>
+      
+        <script src="../../../javascripts/a11y.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/lib/codemirror.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/sql/sql.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/python/python.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/closebrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/hint/show-hint.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/comment/comment.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/display/placeholder.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/selection/active-line.js"></script>
+      
+        <script src="../../../javascripts/sql-playground.js"></script>
+      
+        <script src="../../../javascripts/mssql-local.js"></script>
+      
+        <script src="../../../javascripts/igu-sandbox.js"></script>
+      
+        <script src="../../../javascripts/content-layer.js"></script>
+      
+        <script src="../../../javascripts/quiz.js"></script>
+      
+        <script src="../../../javascripts/mission.js"></script>
+      
+        <script src="../../../javascripts/review.js"></script>
+      
+        <script src="../../../javascripts/course-shell.js"></script>
+      
+        <script src="../../../javascripts/practice-dock.js"></script>
+      
+        <script src="../../../javascripts/sandbox-tabs.js"></script>
+      
+        <script src="../../../javascripts/audio-seek.js"></script>
+      
+        <script src="../../../javascripts/motion.js"></script>
+      
+        <script src="../../../javascripts/course-cards.js"></script>
+      
+        <script src="../../../javascripts/mermaid-precapture.js"></script>
+      
+        <script src="../../../javascripts/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../javascripts/sidebar-top.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1370 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Один заход — одна домашка">
+      
+      
+      
+        <link rel="canonical" href="https://platonzhuman.github.io/opensource__session__project/notes/da/lecture-01-osnovy-statistiki/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Основы анализа данных и статистика - Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/playground.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/quiz.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/service.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mission.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/review.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-shell.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/practice-dock.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/app.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-palette.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/liquid-glass.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/motion.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/mssql-local.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/course-pages.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/lib/codemirror.css">
+    
+      <link rel="stylesheet" href="../../../javascripts/vendor/codemirror/addon/hint/show-hint.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Learning" class="md-header__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Основы анализа данных и статистика
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Поделиться" aria-label="Поделиться" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Сегодня
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Записи
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Курсы
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../sandbox/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Практика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../review/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Повторение
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning" class="md-nav__button md-logo" aria-label="Learning" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сегодня
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Записи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../courses/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курсы
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        О чём эта запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Главные идеи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полный разбор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Полный разбор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Кто такой аналитик данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Виды анализа данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Типы данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Типы шкал
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Агрегация данных: откуда берутся данные
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Приведение к одному масштабу
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Методы визуализации
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Случайная величина, выборка, статистика
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Вероятность и её аксиомы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Функция распределения и плотность
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Числовые характеристики
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Основные распределения
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что делает код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Формулы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание / практика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что спросят
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">Основы анализа данных и статистика<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">О чём эта запись<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Первое занятие курса: сначала теория — кто такой аналитик данных, какие бывают виды анализа, типы данных и шкал, откуда данные берут и как приводят к одному масштабу. Затем практическая часть: случайная величина, выборка, вероятность и её аксиомы, функция распределения и плотность, числовые характеристики (среднее, дисперсия, <abbr title="Среднеквадратичное отклонение">СКО</abbr>, медиана, <abbr title="Interquartile Range — интерквартильный размах">IQR</abbr>) и основные распределения. Все характеристики считаются на реальной выборке из 1000 значений, а каждое распределение строится и рисуется в коде. Главный практический вывод занятия: среднее чувствительно к выбросу, а медиана — нет, поэтому характеристики надо выбирать осознанно, а не «по привычке».</p>
+<h2 id="_3">Главные идеи<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Аналитик данных извлекает смысл из беспорядочных данных; для этого нужны три вещи: программирование, методы анализа и визуализация.</li>
+<li>Виды анализа отвечают на четыре разных вопроса: что происходит, почему, что будет и что сделать. Рекомендационный — самый сложный.</li>
+<li>Данные различаются по упорядоченности (неупорядоченные, частично упорядоченные, упорядоченные) и по способу получения (первичные и вторичные).</li>
+<li>Шкалы делятся на категориальные (номинальная, порядковая) и числовые (интервальная, отношений). От шкалы зависит, какие операции и какие средние имеют смысл.</li>
+<li>Привести данные к одному масштабу можно тремя способами: прореживанием, интерполяцией и аппроксимацией — у каждого своя цена.</li>
+<li>Случайная величина — та, значение которой нельзя предсказать заранее; то, что мы реально наблюдаем, — это конечная выборка.</li>
+<li>Статистика — любая функция от случайных величин, и сама она тоже случайная величина.</li>
+<li>Медиана и <abbr title="Interquartile Range — интерквартильный размах">IQR</abbr> робастны, среднее и <abbr title="Среднеквадратичное отклонение">СКО</abbr> — нет: один выброс сдвигает среднее, но почти не двигает медиану.</li>
+</ul>
+<h2 id="_4">Полный разбор<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Кто такой аналитик данных<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>Аналитик данных — это тот, кто извлекает смысл из беспорядочных данных. Формулировка короткая, но она задаёт критерий: мало посчитать числа, нужно получить из них содержательный вывод.</p>
+<p>Ключевые навыки перечислены в трёх пунктах:</p>
+<ul>
+<li><strong>Программирование</strong> — знать инструменты, языки и библиотеки для обработки данных и получения аналитической информации.</li>
+<li><strong>Методы анализа</strong> — знать, как очищать данные, обрабатывать их и извлекать смысл.</li>
+<li><strong>Визуализация</strong> — уметь показать результат.</li>
+</ul>
+<p>То есть аналитик — это не «человек с Excel» и не «человек с моделью»: нужна вся цепочка от сырых данных до понятного графика или вывода. Дополнительно по литературе преподаватель называет книги 3, 4, 12, 13, 14 из своего списка и говорит: «что можете, то и читайте» — обязательного минимума здесь нет.</p>
+<h3 id="2">2. Виды анализа данных<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>Виды анализа различаются не методами, а вопросом, на который они отвечают:</p>
+<table>
+<thead>
+<tr>
+<th>Вид</th>
+<th>На какой вопрос отвечает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Описательный</td>
+<td>«Что происходит?»</td>
+</tr>
+<tr>
+<td>Диагностический</td>
+<td>«Почему это произошло?»</td>
+</tr>
+<tr>
+<td>Прогностический</td>
+<td>«Что может произойти?»</td>
+</tr>
+<tr>
+<td>Рекомендационный</td>
+<td>«Что сделать, чтобы это произошло?»</td>
+</tr>
+</tbody>
+</table>
+<p>Рекомендационный — самый сложный: он не просто предсказывает будущее, а предлагает действие, которое это будущее меняет. Описательный — самый простой: нужно визуализировать и описать данные.</p>
+<p>Внутри описательного анализа выделяются две операции:</p>
+<ul>
+<li><strong>Агрегирование</strong> — собрать данные из множества источников в один.</li>
+<li><strong>Первичный анализ</strong> — определить типы данных и пределы их изменений.</li>
+</ul>
+<p>Шаги описательного анализа выстроены в цепочку:</p>
+<ol>
+<li><strong>Определить метрики</strong> — ключевые параметры, которые хотим изучать.</li>
+<li><strong>Найти данные</strong>, необходимые для расчёта этих метрик.</li>
+<li><strong>Извлечь и подготовить данные</strong> — вытащить из разных источников, объединить и использовать дальше.</li>
+</ol>
+<h3 id="3">3. Типы данных<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>По упорядоченности данные делятся на три класса:</p>
+<ul>
+<li><strong>Неупорядоченные</strong> множества.</li>
+<li><strong>Частично-упорядоченные</strong> — с ними работают чаще всего: множества векторов, множества многомерных изображений.</li>
+<li><strong>Упорядоченные</strong>: одномерные или временные, многомерные или пространственно-временные, дробной размерности (фрактальные).</li>
+</ul>
+<p>Частичная упорядоченность означает, что не любые два элемента сравнимы между собой: для векторов можно сказать, что один покомпонентно больше другого, но не для любой пары. Упорядоченные данные — это, например, временной ряд, где у каждого значения есть позиция во времени.</p>
+<p>По способу получения данные делятся на:</p>
+<ol>
+<li><strong>Первичные</strong> (сырые) — полученные напрямую, ещё не обработанные.</li>
+<li><strong>Вторичные</strong> (обработанные) — результат предыдущей обработки.</li>
+</ol>
+<p>Вторичные данные уже прошли обработку — фильтрацию, агрегацию, замену пропусков, — и эти решения надо учитывать.</p>
+<h3 id="4">4. Типы шкал<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>Шкала определяет, какие операции с данными допустимы. В ноутбуке приведена такая схема:</p>
+<p><strong>Категориальные</strong> (можно разбить на категории):</p>
+<ul>
+<li>качественно дискретные:</li>
+<li><em>номинальная</em> — можно посчитать, кого здесь больше;</li>
+<li><em>порядковая</em> — есть отношение порядка (<span class="arithmatex">\(a \ge b\)</span>).</li>
+</ul>
+<p><strong>Числовые:</strong></p>
+<ul>
+<li>количественно непрерывные:</li>
+<li><em>интервальная</em> — заданы начало и конец, можно считать среднее;</li>
+<li><em>шкала отношений</em> — считаем соотношения, но только при точных входных данных.</li>
+</ul>
+<p>Поясним на примерах. <strong>Номинальная</strong> шкала — это цвет, пол, марка автомобиля: значения можно пересчитать по частотам, но нельзя сказать, что «М» больше «Ж». <strong>Порядковая</strong> — оценки «плохо / нормально / хорошо» или место в рейтинге: порядок есть, а расстояние между соседними значениями не определено.</p>
+<p><strong>Интервальная</strong> шкала — это температура по Цельсию или календарный год: разности осмысленны, а ноль выбран условно, поэтому нельзя сказать «в два раза теплее». Пример из ноутбука про возраст («если тебе 18 лет, твой возраст от 18 до 19») иллюстрирует как раз то, что значение попадает в интервал, а не является точкой.</p>
+<p><strong>Шкала отношений</strong> — масса, длина, деньги: есть настоящий ноль, поэтому осмысленны не только разности, но и отношения («в два раза тяжелее»). Оговорка ноутбука «только при точных входных данных» означает: отношение имеет смысл, если измерения действительно выполнены в шкале с истинным нулём, а не получены пересчётом из условных единиц.</p>
+<p>Практическое следствие: для номинальной шкалы среднее бессмысленно, для порядковой сомнительно, для интервальной можно считать среднее, но не отношения.</p>
+<h3 id="5">5. Агрегация данных: откуда берутся данные<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>Источники данных в ноутбуке перечислены так:</p>
+<ol>
+<li><strong>Потоки</strong> — область в памяти, на диск не сбрасывается. Обычно буфер 8 КБ; 0 — stdin, 1 — stdout, 2 — stderr. В Linux потоки бинарные, буфер создаётся командой <code>mkfifo</code>.</li>
+<li><strong>Текстовые файлы</strong> — работаем в основном с ними.</li>
+<li><strong>Бинарные файлы.</strong></li>
+<li><strong>Базы данных.</strong></li>
+<li><strong>Протоколы.</strong></li>
+<li><strong>Внешние устройства</strong> — взаимодействие через драйверы.</li>
+</ol>
+<p>Про потоки стоит удержать три факта: поток не обязан существовать на диске, у процесса есть три стандартных дескриптора (0, 1, 2), а именованный канал (<code>mkfifo</code>) связывает два процесса через файл-буфер.</p>
+<p>Подходы к агрегации: матрицы, словари, XML/JSON, базы данных, файловые системы. Выбор подхода — это выбор структуры, в которой данные будет удобно считать: матрица хороша для числовых признаков, словарь — для разреженных категорий, JSON/XML — для вложенных структур, база — когда данных много и нужны запросы.</p>
+<h3 id="6">6. Приведение к одному масштабу<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p>Когда данные приходят из разных источников, у них разные единицы и разная частота. Три способа согласовать масштаб:</p>
+<ul>
+<li><strong>Прореживание</strong> — уменьшает количество данных. Это же и его недостаток: вместе с лишними точками можно выбросить важные.</li>
+<li><strong>Интерполяция</strong> — плавное преобразование: одна часть сохраняется, другая дополняется. Минус — нужно добавлять данные, то есть появляются значения, которых не было в измерении. Бывает линейная.</li>
+<li><strong>Аппроксимация</strong> — убираем данные, но оставляем модель и потом её показываем. Бывает линейная.</li>
+</ul>
+<p>Разница между интерполяцией и аппроксимацией принципиальна. Интерполяция проходит через известные точки и заполняет промежутки между ними. Аппроксимация не обязана проходить через точки: она заменяет облако данных моделью (например, прямой), и по этой модели восстанавливают значения. Первая добавляет точки, вторая — сжимает данные до параметров модели.</p>
+<h3 id="7">7. Методы визуализации<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<p>Виды визуализации по назначению:</p>
+<ul>
+<li><strong>Общая</strong> — для числовых значений (диаграммы, схемы).</li>
+<li><strong>Специальная</strong> — для конкретной информации (карты, полярные графики).</li>
+<li><strong>Концептуальная</strong> — для сложных концепций.</li>
+<li><strong>Стратегическая</strong> — переводит данные в визуальную форму.</li>
+<li><strong>Метафорическая</strong> — информация в виде геометрических фигур.</li>
+<li><strong>Комбинированная</strong> — всё вместе.</li>
+</ul>
+<h3 id="8">8. Случайная величина, выборка, статистика<a class="headerlink" href="#8" title="Permanent link">&para;</a></h3>
+<p><strong>Случайная величина</strong> — величина, значение которой заранее предсказать нельзя. Пример из ноутбука: бросаем кубик 6 раз и получаем <code>2 3 5 2 4 6</code>. Набор значений из эксперимента — это <strong>выборка</strong>; работаем всегда с конечной выборкой.</p>
+<p>Дальше важная оговорка про монету: если бросить монету один раз, вероятность исхода — 100% (один исход из одного). Это предельный случай: при одном испытании мы наблюдаем ровно один исход, и «частота» равна единице. Смысл в том, что вероятность — свойство эксперимента, а не отдельного уже случившегося наблюдения.</p>
+<p><strong>Статистика</strong> — любая функция, вычисляемая по случайным величинам. Любая функция от случайной величины — тоже случайная величина. Это ключ ко всей дальнейшей статистике: среднее по выборке — не константа, а случайная величина, у которой есть своё распределение, своё среднее и свой разброс. Именно поэтому в следующей теме появляются центральная предельная теорема и доверительные интервалы.</p>
+<h3 id="9">9. Вероятность и её аксиомы<a class="headerlink" href="#9" title="Permanent link">&para;</a></h3>
+<p><strong>Вероятность</strong> — количество удачных исходов, делённое на количество всех исходов (классическое определение). В машинном обучении вероятность — мера события, то есть более общее понятие, не требующее равновозможности исходов.</p>
+<p>Свойства (аксиомы Колмогорова):</p>
+<ol>
+<li><span class="arithmatex">\(0 \le P \le 1\)</span>.</li>
+<li>Если события <span class="arithmatex">\(A\)</span> и <span class="arithmatex">\(B\)</span> не связаны (несовместны): <span class="arithmatex">\(P(A \text{ или } B) = P(A) + P(B)\)</span>.</li>
+<li>Сумма вероятностей по всем возможным событиям равна 1.</li>
+</ol>
+<p>Второй пункт в ноутбуке сформулирован как «если события не связаны»; строгая версия — «несовместны», то есть не могут произойти одновременно. Для независимых событий правило другое: <span class="arithmatex">\(P(A \text{ и } B) = P(A)P(B)\)</span>. Эти два правила легко перепутать, и на этом строятся типичные ошибки.</p>
+<p>Если величина категориальная — вероятность определить можно: мы просто считаем доли категорий. Для непрерывной величины вероятность отдельного точного значения равна нулю, и работать приходится с интервалами — отсюда функция распределения и плотность.</p>
+<h3 id="10">10. Функция распределения и плотность<a class="headerlink" href="#10" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Функция распределения (<abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr>)</strong> <span class="arithmatex">\(F(x_0)\)</span> — вероятность того, что величина меньше <span class="arithmatex">\(x_0\)</span>.</li>
+<li>Вероятность попасть в интервал <span class="arithmatex">\([x_0, x_0+d]\)</span> — это <span class="arithmatex">\(F(x_0+d) - F(x_0)\)</span>.</li>
+<li><strong>Плотность вероятности (<abbr title="Probability Density Function — плотность вероятности">PDF</abbr>)</strong> <span class="arithmatex">\(p(x)\)</span>.</li>
+</ul>
+<p><abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr> определена для любых распределений — и дискретных, и непрерывных, — и всегда не убывает, а её пределы на бесконечности равны 0 и 1. <abbr title="Probability Density Function — плотность вероятности">PDF</abbr> существует для непрерывных распределений; это не вероятность, а «плотность» вероятности, и вероятность попасть в интервал получается интегрированием плотности по этому интервалу. На графике из ноутбука (нормальное распределение) видно, что <abbr title="Probability Density Function — плотность вероятности">PDF</abbr> — колокол, а <abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr> — S-образная кривая от 0 до 1.</p>
+<h3 id="11">11. Числовые характеристики<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p>Определения из ноутбука:</p>
+<ul>
+<li><strong>Среднее (математическое ожидание)</strong>: <span class="arithmatex">\(E[x] = (x_0 + x_1 + \dots + x_n)/n\)</span>.</li>
+<li><strong>Дисперсия</strong>: <span class="arithmatex">\(D = E[(x - E[x])^2]\)</span>.</li>
+<li><strong><abbr title="Среднеквадратичное отклонение">СКО</abbr></strong> — корень из дисперсии.</li>
+<li><strong>Медиана</strong> — упорядочиваем значения и берём центральное; она не меняется от одного выброса, то есть <strong>робастна</strong> (устойчива).</li>
+<li><strong>Интерквартильный размах (<abbr title="Interquartile Range — интерквартильный размах">IQR</abbr>)</strong> — делим данные на квартили и берём разницу между третьим и первым квартилем. «Кварта» по-латыни — четверть.</li>
+</ul>
+<p>Посчитаем эти характеристики на выборке из 1000 значений стандартного нормального распределения:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">sample</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"среднее (мат. ожидание):"</span><span class="p">,</span> <span class="n">sample</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"дисперсия:              "</span><span class="p">,</span> <span class="n">sample</span><span class="o">.</span><span class="n">var</span><span class="p">())</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"СКО:                    "</span><span class="p">,</span> <span class="n">sample</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"медиана:                "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">sample</span><span class="p">))</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">q1</span><span class="p">,</span> <span class="n">q3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="p">[</span><span class="mi">25</span><span class="p">,</span> <span class="mi">75</span><span class="p">])</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"IQR (Q3 - Q1):          "</span><span class="p">,</span> <span class="n">q3</span> <span class="o">-</span> <span class="n">q1</span><span class="p">)</span>
+</code></pre></div>
+<p>Получилось:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>среднее (мат. ожидание): 0.01933205582232549
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>дисперсия:               0.9579049897315173
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>СКО:                     0.9787262077473543
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>медиана:                 0.025300612234888248
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>IQR (Q3 - Q1):           1.2955341809352818
+</code></pre></div>
+<p>Разбираем числа. Генератор был с параметрами <code>loc=0, scale=1</code>, то есть истинное среднее 0, истинная дисперсия 1. Выборочное среднее <span class="arithmatex">\(0.0193\)</span> и выборочная дисперсия <span class="arithmatex">\(0.958\)</span> отличаются от истинных значений — это не ошибка, а выборочный разброс: по конечной выборке мы получаем оценку, а не точное значение. <abbr title="Среднеквадратичное отклонение">СКО</abbr> <span class="arithmatex">\(0.979\)</span> — корень из <span class="arithmatex">\(0.958\)</span>, всё сходится. Медиана <span class="arithmatex">\(0.0253\)</span> близка к нулю, как и должно быть у симметричного распределения. <abbr title="Interquartile Range — интерквартильный размах">IQR</abbr> <span class="arithmatex">\(1.296\)</span> — это ширина «средней половины» данных; для стандартного нормального распределения она близка к <span class="arithmatex">\(1.35\)</span>, что мы позже увидим в теме квантилей.</p>
+<p>Теперь главный демонстрационный пример — что делает один выброс:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">with_outlier</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"среднее с выбросом: "</span><span class="p">,</span> <span class="n">with_outlier</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"медиана с выбросом:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">with_outlier</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>среднее с выбросом:  0.11921284297934613
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>медиана с выбросом: 0.026091050210833786
+</code></pre></div>
+<p>Среднее выросло с <span class="arithmatex">\(0.0193\)</span> до <span class="arithmatex">\(0.1192\)</span> — в шесть раз, хотя добавили одно значение из тысячи одного. Медиана сдвинулась с <span class="arithmatex">\(0.0253\)</span> до <span class="arithmatex">\(0.0261\)</span>, то есть практически не изменилась. Причина: среднее учитывает величину каждого значения, поэтому одно большое значение тянет его на себя; медиана учитывает только позицию в упорядоченном ряду, а позиция центра не меняется, когда в хвост добавляют ещё одно значение.</p>
+<p>Отсюда практическое правило: при выбросах и сильной скошенности (доходы, время отклика, суммы покупок) среднее вводит в заблуждение, и медиана с <abbr title="Interquartile Range — интерквартильный размах">IQR</abbr> описывают «типичное» значение честнее. При симметричном распределении без выбросов удобнее среднее и <abbr title="Среднеквадратичное отклонение">СКО</abbr>.</p>
+<h3 id="12">12. Основные распределения<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<p>В ноутбуке перечислены пять распределений и дополнительно показано гамма:</p>
+<ol>
+<li>Бернулли</li>
+<li>Биномиальное</li>
+<li>Равномерное</li>
+<li>Нормальное (два параметра)</li>
+<li>Хи-квадрат</li>
+</ol>
+<p>Каждое строится и рисуется, чтобы увидеть форму.</p>
+<p><strong>Бернулли</strong> — один опыт с двумя исходами. В коде <code>ss.bernoulli(0.5)</code> и 1000 испытаний: на гистограмме два столбика на 0 и 1 примерно одинаковой высоты. Параметр <span class="arithmatex">\(p\)</span> — вероятность «успеха» (значения 1).</p>
+<p><strong>Биномиальное</strong> — число успехов в <span class="arithmatex">\(n\)</span> опытах. В коде <code>ss.binom(5, 0.7)</code>: пять опытов, вероятность успеха 0.7. Столбики стоят на 0…5, максимум сдвинут к 3–4 успехам, потому что успех вероятнее неудачи. Биномиальное распределение — это сумма <span class="arithmatex">\(n\)</span> независимых бернуллиевских величин.</p>
+<p><strong>Равномерное</strong> — все значения на отрезке равновероятны. В коде <code>ss.uniform()</code> по умолчанию на <span class="arithmatex">\([0, 1]\)</span>; гистограмма из 50 бинов выглядит как ровная «планка». Важно, что у равномерного распределения среднее 0.5, а разброс довольно большой: значения встречаются по всей ширине отрезка.</p>
+<p><strong>Сумма квадратов двух равномерных величин</strong> — отдельный демонстрационный пример:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">x</span> <span class="o">=</span> <span class="n">uniform</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">10000</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">((</span><span class="n">x</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>Здесь генерируется матрица 10000×2, каждое число возводится в квадрат, квадраты складываются по последней оси — получается 10000 значений суммы двух квадратов. Распределение уже не равномерное: оно резко скошено вправо, с длинным хвостом. Смысл примера: простая операция над равномерными величинами даёт совсем не равномерное распределение, поэтому «форма распределения после преобразования» — отдельный вопрос, который нельзя решать по интуиции. (Это распределение родственно хи-квадрату с двумя степенями свободы — полезная связь, хотя в ноутбуке она явно не проговаривается.)</p>
+<p><strong>Нормальное</strong> — два параметра, <code>loc</code> (среднее <span class="arithmatex">\(\mu\)</span>) и <code>scale</code> (<abbr title="Среднеквадратичное отклонение">СКО</abbr> <span class="arithmatex">\(\sigma\)</span>). В коде строятся сразу три вещи: гистограмма выборки, теоретическая <abbr title="Probability Density Function — плотность вероятности">PDF</abbr> и теоретическая <abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr>. Видно, что гистограмма ложится на <abbr title="Probability Density Function — плотность вероятности">PDF</abbr>, а <abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr> — интеграл от неё. Нормальное распределение симметрично, «хвосты» быстро убывают, и именно оно будет главным действующим лицом в центральной предельной теореме.</p>
+<p><strong>Гамма-распределение</strong> — параметр формы <code>a</code> (в коде <code>a = 2.3</code>). В ноутбуке оно появляется как дополнительный пример распределения с положительной асимметрией: значения неотрицательны, максимум смещён влево, справа длинный хвост.</p>
+<p><strong>Хи-квадрат</strong> — параметр <code>df</code> (число степеней свободы), в коде <code>df=3</code>. Распределение неотрицательное и скошено вправо; при росте <code>df</code> оно становится симметричнее и приближается к нормальному. Хи-квадрат понадобится в критериях согласия и в интервалах для дисперсии.</p>
+<p>Общий вывод: у каждого распределения своя форма и свои параметры, и «среднее ± <abbr title="Среднеквадратичное отклонение">СКО</abbr>» осмысленно описывает данные только при хотя бы примерно симметричной форме. Для скошенных распределений (гамма, хи-квадрат, сумма квадратов) медиана и квантили информативнее.</p>
+<h2 id="_5">Код<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>Полный код занятия, сгруппированный по смыслу.</p>
+<p><strong>Подготовка окружения:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">%</span><span class="n">matplotlib</span> <span class="n">inline</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"figure.figsize"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Характеристики выборки и выброс:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">sample</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"среднее (мат. ожидание):"</span><span class="p">,</span> <span class="n">sample</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"дисперсия:              "</span><span class="p">,</span> <span class="n">sample</span><span class="o">.</span><span class="n">var</span><span class="p">())</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"СКО:                    "</span><span class="p">,</span> <span class="n">sample</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"медиана:                "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">sample</span><span class="p">))</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">q1</span><span class="p">,</span> <span class="n">q3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="p">[</span><span class="mi">25</span><span class="p">,</span> <span class="mi">75</span><span class="p">])</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"IQR (Q3 - Q1):          "</span><span class="p">,</span> <span class="n">q3</span> <span class="o">-</span> <span class="n">q1</span><span class="p">)</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="n">with_outlier</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"среднее с выбросом: "</span><span class="p">,</span> <span class="n">with_outlier</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"медиана с выбросом:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">with_outlier</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>Бернулли и биномиальное:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">bernoulli</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">bernoulli</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">bernoulli</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">rwidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Распределение Бернулли, p = 0.5"</span><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"значение"</span><span class="p">)</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"доля"</span><span class="p">)</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">binom</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">binom</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">)</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">x</span> <span class="o">=</span> <span class="n">binom</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">rwidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Биномиальное распределение, n = 5, p = 0.7"</span><span class="p">)</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"число успехов"</span><span class="p">)</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"доля"</span><span class="p">)</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>Равномерное и сумма квадратов:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">uniform</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">uniform</span><span class="p">()</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">uniform</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">10000</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Равномерное распределение"</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"значение"</span><span class="p">)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"плотность"</span><span class="p">)</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="n">x</span> <span class="o">=</span> <span class="n">uniform</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">10000</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">((</span><span class="n">x</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Сумма квадратов двух равномерных величин"</span><span class="p">)</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"значение"</span><span class="p">)</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"плотность"</span><span class="p">)</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>Нормальное: выборка, <abbr title="Probability Density Function — плотность вероятности">PDF</abbr>, <abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr>:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">normal</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">normal</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">10000</span><span class="p">)</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">histtype</span><span class="o">=</span><span class="s2">"step"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"выборка"</span><span class="p">)</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">normal</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"PDF"</span><span class="p">)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">normal</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"CDF"</span><span class="p">)</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Нормальное распределение, μ = 0, σ = 1"</span><span class="p">)</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>Гамма и хи-квадрат:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">a</span> <span class="o">=</span> <span class="mf">2.3</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">gamma</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">L</span> <span class="o">=</span> <span class="n">gamma</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">histtype</span><span class="o">=</span><span class="s2">"step"</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Гамма, a = </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Гамма-распределение"</span><span class="p">)</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="n">chi2</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">chi2</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="n">x</span> <span class="o">=</span> <span class="n">chi2</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">10000</span><span class="p">)</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Распределение хи-квадрат, df = 3"</span><span class="p">)</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"значение"</span><span class="p">)</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"плотность"</span><span class="p">)</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="_6">Что делает код<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>np.random.seed(42)</code> фиксирует генератор: при повторном запуске получаются те же числа, поэтому вывод совпадёт с ноутбуком. Это обязательный приём для воспроизводимых примеров.</li>
+<li><code>plt.rcParams["figure.figsize"] = (8, 4)</code> задаёт размер всех графиков.</li>
+<li><code>ss.norm(loc=0, scale=1).rvs(size=1000)</code> — генерация выборки: <code>loc</code> это среднее, <code>scale</code> это <abbr title="Среднеквадратичное отклонение">СКО</abbr>, <code>rvs</code> — random variates, то есть случайные значения. Результат — массив из 1000 чисел.</li>
+<li><code>sample.mean()</code>, <code>sample.var()</code>, <code>sample.std()</code> — выборочные среднее, дисперсия и <abbr title="Среднеквадратичное отклонение">СКО</abbr>. Обратите внимание: <code>var()</code> по умолчанию делит на <span class="arithmatex">\(n-1\)</span> (несмещённая оценка), поэтому на коротких выборках значение чуть больше «школьного» деления на <span class="arithmatex">\(n\)</span>.</li>
+<li><code>np.median(sample)</code> — медиана: сортирует значения и берёт центральное (при чётном <span class="arithmatex">\(n\)</span> — среднее двух центральных).</li>
+<li><code>np.percentile(sample, [25, 75])</code> — 25-й и 75-й процентили, то есть первый и третий квартили. <code>q3 - q1</code> и есть <abbr title="Interquartile Range — интерквартильный размах">IQR</abbr>.</li>
+<li><code>np.append(sample, 100)</code> создаёт новый массив: 1000 старых значений плюс одно значение 100. Исходный <code>sample</code> не меняется — это важно, потому что дальше мы сравниваем две версии.</li>
+<li><code>ss.bernoulli(0.5)</code> — распределение одного испытания с вероятностью успеха 0.5. <code>bins=[-0.5, 0.5, 1.5]</code> задаёт два столбика ровно вокруг значений 0 и 1 (иначе гистограмма «размазала» бы два значения по многим бинам).</li>
+<li><code>ss.binom(5, 0.7)</code> — <span class="arithmatex">\(n=5\)</span> испытаний, <span class="arithmatex">\(p=0.7\)</span>. <code>bins=np.arange(-0.5, 6.5, 1)</code> даёт шесть столбиков для значений 0…5.</li>
+<li><code>density=True</code> нормирует гистограмму так, чтобы площадь столбиков была равна 1: тогда её можно накладывать на теоретическую плотность. <code>rwidth=0.8</code> делает столбики чуть уже, чтобы был зазор.</li>
+<li><code>ss.uniform()</code> — равномерное распределение на <span class="arithmatex">\([0, 1]\)</span>; <code>size=10000</code> — сколько значений сгенерировать.</li>
+<li><code>uniform.rvs(size=(10000, 2))</code> возвращает матрицу: 10000 строк по 2 значения. <code>(x ** 2).sum(axis=-1)</code> возводит каждый элемент в квадрат и складывает по последней оси, получая 10000 сумм.</li>
+<li><code>histtype="step"</code> рисует контур гистограммы линией, а не залитыми столбиками — удобно, когда поверх накладывается теоретическая кривая.</li>
+<li><code>normal.pdf(xs)</code> — плотность, <code>normal.cdf(xs)</code> — функция распределения в точках <code>xs</code>. <code>np.linspace(-4, 4, 1000)</code> создаёт 1000 равномерных точек от −4 до 4, по ним строится гладкая кривая.</li>
+<li><code>ss.gamma(a)</code> и <code>ss.chi2(df=3)</code> — распределения с одним параметром формы/степеней свободы; <code>rvs</code> генерирует выборку нужного размера.</li>
+</ul>
+<h2 id="_7">Формулы<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Формула</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Среднее (мат. ожидание)</td>
+<td><span class="arithmatex">\(E[x] = \frac{x_0 + x_1 + \dots + x_n}{n}\)</span></td>
+<td>Центр данных; чувствительно к выбросам</td>
+</tr>
+<tr>
+<td>Дисперсия</td>
+<td><span class="arithmatex">\(D = E\left[(x - E[x])^2\right]\)</span></td>
+<td>Средний квадрат отклонения от среднего</td>
+</tr>
+<tr>
+<td><abbr title="Среднеквадратичное отклонение">СКО</abbr></td>
+<td><span class="arithmatex">\(\sigma = \sqrt{D}\)</span></td>
+<td>Разброс в тех же единицах, что и данные</td>
+</tr>
+<tr>
+<td><abbr title="Interquartile Range — интерквартильный размах">IQR</abbr></td>
+<td><span class="arithmatex">\(\mathrm{IQR} = Q_3 - Q_1\)</span></td>
+<td>Ширина средней половины данных, робастная мера разброса</td>
+</tr>
+<tr>
+<td><abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr></td>
+<td><span class="arithmatex">\(F(x_0) = P(X &lt; x_0)\)</span></td>
+<td>Вероятность, что значение меньше <span class="arithmatex">\(x_0\)</span></td>
+</tr>
+<tr>
+<td>Вероятность интервала</td>
+<td><span class="arithmatex">\(P(x_0 \le X \le x_0+d) = F(x_0+d) - F(x_0)\)</span></td>
+<td>Площадь под плотностью на отрезке</td>
+</tr>
+<tr>
+<td>Аксиома нормировки</td>
+<td><span class="arithmatex">\(\sum_i P(A_i) = 1\)</span></td>
+<td>Сумма вероятностей всех исходов равна 1</td>
+</tr>
+<tr>
+<td>Бернулли</td>
+<td><span class="arithmatex">\(P(X=1)=p,\; P(X=0)=1-p\)</span></td>
+<td>Один опыт с двумя исходами</td>
+</tr>
+<tr>
+<td>Биномиальное</td>
+<td><span class="arithmatex">\(P(X=k) = C_n^k p^k (1-p)^{n-k}\)</span></td>
+<td>Вероятность <span class="arithmatex">\(k\)</span> успехов в <span class="arithmatex">\(n\)</span> опытах</td>
+</tr>
+<tr>
+<td>Нормальная плотность</td>
+<td><span class="arithmatex">\(p(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}\)</span></td>
+<td>Форма «колокола» с параметрами <span class="arithmatex">\(\mu\)</span> и <span class="arithmatex">\(\sigma\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">Задание / практика<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>Отдельного формального задания в ноутбуке нет — практическая часть состоит из воспроизведения расчётов и графиков. Что нужно уметь сделать самому:</p>
+<ol>
+<li>Сгенерировать выборку из нормального распределения и посчитать среднее, дисперсию, <abbr title="Среднеквадратичное отклонение">СКО</abbr>, медиану и <abbr title="Interquartile Range — интерквартильный размах">IQR</abbr>.</li>
+<li>Добавить в выборку одно большое значение и показать на числах, что среднее сдвинулось, а медиана — нет.</li>
+<li>Построить гистограммы Бернулли, биномиального, равномерного, нормального, гамма и хи-квадрат, объяснить форму каждой.</li>
+<li>Построить <abbr title="Probability Density Function — плотность вероятности">PDF</abbr> и <abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr> нормального распределения и показать, что гистограмма выборки ложится на <abbr title="Probability Density Function — плотность вероятности">PDF</abbr>.</li>
+<li>Продемонстрировать, что сумма квадратов двух равномерных величин уже не равномерна.</li>
+</ol>
+<p>Результат — рабочая тетрадь с числами и графиками плюс устное объяснение, почему числа получились именно такие. Проверка себя: порядки чисел должны совпадать с ожидаемыми (среднее около 0, дисперсия около 1), а каждый параметр в вызове функции вы должны уметь объяснить.</p>
+<h2 id="_9">Что спросят<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Чем отличается описательный анализ от диагностического?</strong> Описательный отвечает «что происходит» и сводится к описанию и визуализации; диагностический ищет причину — «почему это произошло».</li>
+<li><strong>Чем номинальная шкала отличается от порядковой?</strong> На номинальной можно только считать частоты (пол, цвет); на порядковой есть отношение порядка, но нет осмысленных расстояний между значениями.</li>
+<li><strong>Почему для интервальной шкалы можно считать среднее, но нельзя отношения?</strong> Потому что ноль выбран условно: разности осмысленны, а «в два раза больше» — нет.</li>
+<li><strong>Чем прореживание отличается от аппроксимации?</strong> Прореживание просто выбрасывает часть точек; аппроксимация заменяет данные моделью и хранит параметры модели, а не точки.</li>
+<li><strong>Что такое статистика и почему она случайная величина?</strong> Это любая функция от случайных величин; раз аргументы случайны, то и значение функции случайно.</li>
+<li><strong>Почему медиана устойчива к выбросу, а среднее — нет?</strong> Медиана зависит только от позиции в упорядоченном ряду, а среднее — от величины каждого значения.</li>
+<li><strong>Что такое <abbr title="Interquartile Range — интерквартильный размах">IQR</abbr> и зачем он нужен?</strong> Разность третьего и первого квартилей; показывает ширину средней половины данных и не раздувается от выбросов.</li>
+<li><strong>Что показывает <abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr> и как через неё найти вероятность попасть в интервал?</strong> <abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr> даёт <span class="arithmatex">\(P(X&lt;x)\)</span>; вероятность попасть в <span class="arithmatex">\([a,b]\)</span> равна <span class="arithmatex">\(F(b)-F(a)\)</span>.</li>
+</ol>
+<h2 id="_10">Связи<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>С предыдущей темой:</strong> это первое занятие, базы нет; дальше вся статистика опирается на введённые здесь понятия выборки, статистики и распределения.</li>
+<li><strong>С другой темой:</strong> функция распределения и квантили подробно разбираются в занятии 2 (<abbr title="Cumulative Distribution Function — функция распределения">CDF</abbr>/<abbr title="Percent Point Function — обратная функция распределения (квантиль)">PPF</abbr>, доверительные интервалы); нормальное распределение и <abbr title="Центральная предельная теорема">ЦПТ</abbr> — там же; хи-квадрат пригодится в критериях согласия и в теме аномалий (z-score).</li>
+<li><strong>Где это встречается в домашках:</strong> выбор меры центра и разброса при EDA, обработка выбросов, проверка формы распределения перед выбором критерия, нормировка и приведение признаков к одному масштабу.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Личный тренажёр для домашек
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "header.autohide"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax-loader.js"></script>
+      
+        <script src="../../../javascripts/a11y.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/lib/codemirror.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/sql/sql.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/mode/python/python.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/edit/closebrackets.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/hint/show-hint.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/comment/comment.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/display/placeholder.js"></script>
+      
+        <script src="../../../javascripts/vendor/codemirror/addon/selection/active-line.js"></script>
+      
+        <script src="../../../javascripts/sql-playground.js"></script>
+      
+        <script src="../../../javascripts/mssql-local.js"></script>
+      
+        <script src="../../../javascripts/igu-sandbox.js"></script>
+      
+        <script src="../../../javascripts/content-layer.js"></script>
+      
+        <script src="../../../javascripts/quiz.js"></script>
+      
+        <script src="../../../javascripts/mission.js"></script>
+      
+        <script src="../../../javascripts/review.js"></script>
+      
+        <script src="../../../javascripts/course-shell.js"></script>
+      
+        <script src="../../../javascripts/practice-dock.js"></script>
+      
+        <script src="../../../javascripts/sandbox-tabs.js"></script>
+      
+        <script src="../../../javascripts/audio-seek.js"></script>
+      
+        <script src="../../../javascripts/motion.js"></script>
+      
+        <script src="../../../javascripts/course-cards.js"></script>
+      
+        <script src="../../../javascripts/mermaid-precapture.js"></script>
+      
+        <script src="../../../javascripts/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../javascripts/sidebar-top.js"></script>
+      
+    
+  </body>
+</html>
