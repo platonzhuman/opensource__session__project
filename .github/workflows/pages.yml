@@ -1,8 +1,8 @@
 name: site
 
+# Публикация сейчас идёт legacy-сборкой GitHub Pages из main (site/ + root redirect).
+# Этот workflow включается вручную после переключения Pages → Source: GitHub Actions.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
