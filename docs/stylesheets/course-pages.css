@@ -260,3 +260,21 @@
     flex: 0 0 160px;
   }
 }
+
+/* Light theme contrast: white text on the darkened green accents. */
+[data-md-color-scheme="default"] {
+  --svc-green-ink: #ffffff;
+  --svc-muted: #46545d;
+}
+[data-md-color-scheme="default"] .igu-btn--run {
+  background: var(--svc-green) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+[data-md-color-scheme="default"] .igu-btn--run:hover {
+  background: var(--svc-green) !important;
+  filter: brightness(1.08);
+}
+[data-md-color-scheme="default"] .igu-pg-label {
+  color: var(--svc-green) !important;
+}

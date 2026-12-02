@@ -71,7 +71,7 @@
     rail.appendChild(el("div", "mission-rail__kicker", kicker ? kicker.textContent : "курс"));
     rail.appendChild(el("div", "mission-rail__title", title));
 
-    var outline = el("ol", "mission-outline");
+    var outline = el("div", "mission-outline");
     steps.forEach(function (step, index) {
       var button = el("button", "mission-outline__item");
       button.type = "button";

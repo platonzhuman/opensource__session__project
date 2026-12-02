@@ -7,12 +7,11 @@ copyright: Личный тренажёр для домашек
 
 theme:
   name: material
+  custom_dir: overrides
+  font: false
   language: ru
   logo: assets/logo.svg
   favicon: assets/favicon.svg
-  font:
-    text: Nunito
-    code: JetBrains Mono
   features:
     - navigation.instant
     - navigation.instant.progress
@@ -117,8 +116,8 @@ extra_css:
   - javascripts/vendor/codemirror/addon/hint/show-hint.css
 
 extra_javascript:
-  - javascripts/mathjax.js
-  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/mathjax-loader.js
+  - javascripts/a11y.js
   - javascripts/vendor/codemirror/lib/codemirror.js
   - javascripts/vendor/codemirror/mode/sql/sql.js
   - javascripts/vendor/codemirror/mode/python/python.js
