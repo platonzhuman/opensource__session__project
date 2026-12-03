@@ -39,6 +39,13 @@ if (/\/(ai|da)\//.test(location.pathname)) {
   });
   resetScroll();
 
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-next], [data-prev]')) {
+      setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 80);
+    }
+  });
+
+
 
   document.querySelectorAll(".drill").forEach((drill, index) => {
     const kind = drill.dataset.kind || "explain";

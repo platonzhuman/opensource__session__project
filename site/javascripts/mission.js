@@ -138,7 +138,7 @@
       index = Math.max(0, Math.min(steps.length - 1, index + delta));
       render();
       var step = steps[index];
-      if (step) step.scrollIntoView({ block: "start", behavior: "smooth" });
+      if (step) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function stepChecked(step) {
