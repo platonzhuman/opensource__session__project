@@ -1240,3 +1240,13 @@ body {
 .mission-step:not([data-step="3"]):not([data-step="4"]) td:before {
   display: none !important;
 }
+
+/* Главная: две карточки по центру, без пустого правого поля */
+body:has(.course-cards) .md-content__inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 1.2rem 1.5rem 4rem;
+}
+body:has(.course-cards) .md-typeset {
+  max-width: none;
+}

@@ -2,6 +2,23 @@ site_name: Learning
 site_description: Один заход — одна домашка
 site_url: !ENV [SITE_URL, "http://127.0.0.1:8010/"]
 docs_dir: docs
+exclude_docs: |
+  /20newsgroups-klasterizaciya/
+  /batman-klasterizaciya/
+  /courses/
+  /cpt-kvantili-i-gipotezy/
+  /js-stroki-massivy-objekty/
+  /klasterizuem/
+  /koshki-sobaki-klassifikatory/
+  /learn/
+  /notes/
+  /review/
+  /sandbox/
+  /s-p-500-avtoregressiya/
+  /sql/
+  /srednevekove/
+  /standards/
+  /torch-optimizatory/
 
 copyright: Личный тренажёр для домашек
 
@@ -99,7 +116,6 @@ extra_css:
   - stylesheets/mission.css
   - stylesheets/review.css
   - stylesheets/course-shell.css
-  - stylesheets/practice-dock.css
   - stylesheets/app.css
   - stylesheets/course-palette.css
   - stylesheets/liquid-glass.css
@@ -130,11 +146,9 @@ extra_javascript:
   - javascripts/mission.js
   - javascripts/review.js
   - javascripts/course-shell.js
-  - javascripts/practice-dock.js
   - javascripts/sandbox-tabs.js
   - javascripts/audio-seek.js
   - javascripts/motion.js
-  - javascripts/course-cards.js
   - javascripts/mermaid-precapture.js
   - javascripts/drills.js
   - javascripts/vendor/mermaid/mermaid.min.js
@@ -143,103 +157,36 @@ extra_javascript:
 
 
 nav:
-  - Сегодня: index.md
-  - Записи: notes/index.md
-  - Курсы:
-      - AI под экзамен:
-          - ai/index.md
-          - "Экзамен и чтение кода": ai/01-ekzamen-i-chtenie-koda.md
-          - "Данные, переобучение и метрики": ai/02-dannye-pereobuchenie.md
-          - "SVM и ядра": ai/03-svm-i-yadra.md
-          - "Деревья и ансамбли": ai/04-derevya-i-ansambli.md
-          - "Нейрон и MLP": ai/05-neyron-i-mlp.md
-          - "Обучение сети": ai/06-obuchenie-seti.md
-          - "Первая сеть на Keras": ai/07-pervaya-set-keras.md
-          - "Текст: токены, мешок слов и TF-IDF": ai/08-tekst-i-bow.md
-          - "Эмбеддинги: Word2Vec, FastText и BPE": ai/09-embeddings.md
-          - "Свёртки и свёрточные сети": ai/10-svertki-i-cnn.md
-          - "Пирамиды изображений и U-Net": ai/11-piramidy-i-unet.md
-          - "Классификация текста и дисбаланс классов": ai/12-klassifikaciya-teksta.md
-          - "Автоэнкодеры и seq2seq": ai/13-avtoenkodery-seq2seq.md
-          - "GAN и экзаменационный практикум": ai/14-gan-i-praktikum.md
-      - Анализ данных под экзамен:
-          - da/index.md
-          - "Данные и EDA": da/01-dannye-i-eda.md
-          - "Проверка гипотез": da/02-proverka-gipotez.md
-          - "Понижение размерности": da/03-ponizhenie-razmernosti.md
-          - "Кластеризация": da/04-klasterizaciya.md
-          - "Регрессия": da/05-regressiya.md
-          - "Свёртка и сигналы": da/06-svertka-i-signaly.md
-          - "Фурье и спектр": da/07-fure-i-spektr.md
-          - "Временные ряды: стационарность и ARIMA": da/08-vremennye-ryady-arima.md
-          - "SARIMA и остатки": da/09-sarima-i-ostatki.md
-          - "Автоэнкодеры": da/10-avtoenkodery.md
-          - "Поиск аномалий": da/11-anomalii.md
-          - "GAN": da/12-gan.md
-          - "Проект: HR attrition": da/13-proekt-attrition.md
-          - "Экзаменационный практикум": da/14-praktikum.md
-      - courses/index.md
-      - Анализ данных:
-          - "S&P 500: прогноз как решение": s-p-500-avtoregressiya/index.md
-          - "ЦПТ, квантили и гипотезы": cpt-kvantili-i-gipotezy/index.md
-          - "Где спрятался Во": batman-klasterizaciya/index.md
-          - "Средневековье: рейтинг": srednevekove/index.md
-          - "Кластеризуем": klasterizuem/index.md
-      - Искусственный интеллект:
-          - "Оптимизаторы: выбор под задачу": torch-optimizatory/index.md
-          - "20 newsgroups: исследование": 20newsgroups-klasterizaciya/index.md
-          - "Кошки и собаки": koshki-sobaki-klassifikatory/index.md
-      - SQL:
-          - "Строки без пары: left join": sql/start/index.md
-          - "Домашка: базовый скрипт": sql/domashka/index.md
-          - "Исправляем под ТЗ": sql/fix-tz/index.md
-          - "Миграции и нормализация": sql/migraciya-i-normalizaciya/index.md
-          - "Анализ данных": sql/analiz-dannyh/index.md
-          - "PL/pgSQL и метаданные": sql/plpgsql/index.md
-          - "Интерполяция": sql/interpolyaciya/index.md
-          - "ДЗ 5: разбор построчно": sql/homework-five/index.md
-          - "ДЗ 5: каждая строка": sql/homework-five/every-line.md
-          - "ДЗ 6: ошибки и Метео": sql/homework-six/index.md
-          - "Справочники Таблиц 2 и 3: ДМК и ВР": sql/spravochniki-tablic-2-3/index.md
-          - "Итоговый расчёт": sql/itogovyy-raschet/index.md
-          - "Итоговый расчёт: репетитор": sql/itogovyy-raschet/tutor.md
-          - "Итоговый расчёт: ответы": sql/itogovyy-raschet/answers.md
-          - "Front: разведка базы": sql/front-razvedka/index.md
-          - "Front: ответы": sql/front-razvedka/answers.md
-          - "Front: полный код для сверки": sql/front-razvedka/reference.md
-          - "Front → OLAP: перенос": sql/olap-perenos/index.md
-          - "Front → OLAP: ответы": sql/olap-perenos/answers.md
-          - "Front → OLAP: шпаргалка": sql/olap-perenos/cheatsheet.md
-          - "Факт закупки: PL/pgSQL": sql/fact-purchase/index.md
-      - Веб-программирование:
-          - "Строки, массивы и объекты": js-stroki-massivy-objekty/index.md
-      - Подготовка к зачёту:
-          - "ИИ: карта": learn/ai/index.md
-          - "ИИ: ML-фундамент": learn/ai/foundation/index.md
-          - "ИИ: Регулярные выражения": learn/ai/regex/index.md
-          - "ИИ: Деревья решений": learn/ai/trees/index.md
-          - "ИИ: SVM": learn/ai/svm/index.md
-          - "ИИ: Ансамбли": learn/ai/ensembles/index.md
-          - "ИИ: MLP и backprop": learn/ai/mlp/index.md
-          - "ИИ: Torch и Keras": learn/ai/frameworks/index.md
-          - "ИИ: CNN": learn/ai/cnn/index.md
-          - "ИИ: Текст: BoW и TF-IDF": learn/ai/text-bow/index.md
-          - "ИИ: word2vec и BPE": learn/ai/word2vec/index.md
-          - "ИИ: RNN и LSTM": learn/ai/rnn/index.md
-          - "ИИ: NER и spaCy": learn/ai/ner/index.md
-          - "ИИ: GAN": learn/ai/gan/index.md
-          - "Анализ данных: карта": learn/da/index.md
-          - "Анализ данных: EDA и данные": learn/da/eda/index.md
-          - "Анализ данных: Вероятность": learn/da/probability/index.md
-          - "Анализ данных: ЦПТ и интервалы": learn/da/clt/index.md
-          - "Анализ данных: Гипотезы": learn/da/hypotheses/index.md
-          - "Анализ данных: Доли и множественные проверки": learn/da/proportions/index.md
-          - "Анализ данных: Кластеризация": learn/da/clustering/index.md
-          - "Анализ данных: Снижение размерности": learn/da/dimensionality/index.md
-          - "Анализ данных: Регрессия": learn/da/regression/index.md
-          - "Анализ данных: Временные ряды": learn/da/time-series/index.md
-          - "Анализ данных: Сигналы": learn/da/signals/index.md
-          - "Анализ данных: Автоэнкодеры": learn/da/autoencoders/index.md
-          - "Анализ данных: Аномалии": learn/da/anomalies/index.md
-  - Практика: sandbox/index.md
-  - Повторение: review/index.md
+  - Главная: index.md
+  - AI под экзамен:
+      - ai/index.md
+      - "Экзамен и чтение кода": ai/01-ekzamen-i-chtenie-koda.md
+      - "Данные, переобучение и метрики": ai/02-dannye-pereobuchenie.md
+      - "SVM и ядра": ai/03-svm-i-yadra.md
+      - "Деревья и ансамбли": ai/04-derevya-i-ansambli.md
+      - "Нейрон и MLP": ai/05-neyron-i-mlp.md
+      - "Обучение сети": ai/06-obuchenie-seti.md
+      - "Первая сеть на Keras": ai/07-pervaya-set-keras.md
+      - "Текст: токены, мешок слов и TF-IDF": ai/08-tekst-i-bow.md
+      - "Эмбеддинги: Word2Vec, FastText и BPE": ai/09-embeddings.md
+      - "Свёртки и свёрточные сети": ai/10-svertki-i-cnn.md
+      - "Пирамиды изображений и U-Net": ai/11-piramidy-i-unet.md
+      - "Классификация текста и дисбаланс классов": ai/12-klassifikaciya-teksta.md
+      - "Автоэнкодеры и seq2seq": ai/13-avtoenkodery-seq2seq.md
+      - "GAN и экзаменационный практикум": ai/14-gan-i-praktikum.md
+  - Анализ данных под экзамен:
+      - da/index.md
+      - "Данные и EDA": da/01-dannye-i-eda.md
+      - "Проверка гипотез": da/02-proverka-gipotez.md
+      - "Понижение размерности": da/03-ponizhenie-razmernosti.md
+      - "Кластеризация": da/04-klasterizaciya.md
+      - "Регрессия": da/05-regressiya.md
+      - "Свёртка и сигналы": da/06-svertka-i-signaly.md
+      - "Фурье и спектр": da/07-fure-i-spektr.md
+      - "Временные ряды: стационарность и ARIMA": da/08-vremennye-ryady-arima.md
+      - "SARIMA и остатки": da/09-sarima-i-ostatki.md
+      - "Автоэнкодеры": da/10-avtoenkodery.md
+      - "Поиск аномалий": da/11-anomalii.md
+      - "GAN": da/12-gan.md
+      - "Проект: HR attrition": da/13-proekt-attrition.md
+      - "Экзаменационный практикум": da/14-praktikum.md
