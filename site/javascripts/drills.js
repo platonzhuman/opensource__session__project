@@ -1,6 +1,6 @@
 (() => {
 
-if (/^\/(ai|da)\//.test(location.pathname)) {
+if (/\/(ai|da)\//.test(location.pathname)) {
   document.body.classList.add("doodle-course-page");
 }
 
