@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Архиватор из двух нейросетей, бутылочное горлышко, functional API и свёрточный автоэнкодер для картинок.">
+        <meta name="description" content="Архиватор из двух сетей, бутылочное горлышко, functional API по шагам и свёрточный автоэнкодер — построчно и посимвольно.">
       
       
       
@@ -1452,18 +1452,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Автоэнкодеры
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Автоэнкодеры">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1473,8 +1461,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1484,8 +1472,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3-functional-api" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1495,23 +1483,57 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Обучение и что смотреть
+        4. Две активации, которые спрашивают
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Свёрточный автоэнкодер
+        5. Обучение и что смотреть
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Свёрточный автоэнкодер
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-functional-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Сборка через functional API
       
     </span>
   </a>
@@ -1519,7 +1541,73 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Компиляция и обучение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Свёрточный вариант
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Аргументы и токены API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -1528,45 +1616,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Перенеси в свой разбор
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Напиши с нуля и ответь Берганту
       
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#71" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3774,18 +3852,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Автоэнкодеры
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Автоэнкодеры">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3795,8 +3861,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3806,8 +3872,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3-functional-api" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3817,23 +3883,57 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Обучение и что смотреть
+        4. Две активации, которые спрашивают
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Свёрточный автоэнкодер
+        5. Обучение и что смотреть
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Свёрточный автоэнкодер
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-functional-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Сборка через functional API
       
     </span>
   </a>
@@ -3841,7 +3941,73 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Компиляция и обучение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Свёрточный вариант
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Аргументы и токены API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -3850,45 +4016,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Перенеси в свой разбор
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Напиши с нуля и ответь Берганту
       
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#71" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3919,6 +4075,8 @@
 
 
 
+  <h1>Автоэнкодеры</h1>
+
 <div class="mission" data-hint-default="Сначала попытка. Потом проверка. Решение — после третьей попытки." data-mission="da-10" data-review="1,3,7,14,30" data-review-url="../../review/" data-skills="da" data-strict="1" data-subtopic="da-10" data-title="Автоэнкодеры">
 <div class="mission-top">
   <span class="mission-kicker">Анализ данных · Автоэнкодеры · 7 шагов</span>
@@ -3929,13 +4087,13 @@
 <p><span class="mission-label">Шаг 1 · зачем · 3 минуты</span></p>
 <h2 id="_1">Зачем это<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="lesson-lead">
-<p>Автоэнкодер — это архиватор, который сам придумывает формат сжатия. На экзамене он всплывает в двух видах: объяснить, почему посередине два нейрона и почему на выходе линейная активация, и найти поломку в сборке через functional API. Третий уровень — собрать энкодер с декодером и вытащить из него двумерные эмбеддинги.</p>
+<p>Автоэнкодер — это архиватор, который сам придумывает формат сжатия. На экзамене он всплывает в двух видах: объяснить, почему посередине два нейрона, почему на выходе линейная активация и что значит двойной вызов <code>Dense(...)(x)</code>; и найти поломку в сборке через functional API. Третий уровень — собрать энкодер с декодером и вытащить из него двумерные эмбеддинги.</p>
 </div>
 <div class="exam-box">
 <p><strong>Что спрашивают на экзамене</strong></p>
 <ul>
-<li>«Что делает этот код?» — сборка <code>Model(inp, out)</code> и <code>fit(X, X)</code>: что на входе, что на выходе, зачем bottleneck.</li>
-<li>«Где ошибка?» — сигмоида на выходе регрессии, <code>fit(X, y)</code> вместо <code>fit(X, X)</code>, забытый <code>Flatten</code>/<code>Reshape</code>.</li>
+<li>«Что делает этот код?» — сборка <code>Model(inp, out)</code> и <code>fit(X, X)</code>: что на входе, что на выходе, зачем горлышко.</li>
+<li>«Где ошибка?» — сигмоида на выходе регрессии, <code>fit(X, y)</code> вместо <code>fit(X, X)</code>, забытый <code>Reshape</code> перед <code>Conv2DTranspose</code>.</li>
 <li>«Напиши» — автоэнкодер с горлышком на 2, вытащить энкодер и построить scatter эмбеддингов.</li>
 </ul>
 </div>
@@ -3943,31 +4101,28 @@
 <section class="mission-step" data-step="2">
 <p><span class="mission-label">Шаг 2 · теория · 12 минут</span></p>
 <h2 id="_2">Ключевые идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h1 id="_3">Автоэнкодеры<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h1>
 <h2 id="1">1. Зачем вообще сжимать<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
-<p>В реальной задаче редко просят «сожми данные». Обычно просят решить конкретную задачу, а для неё нужны признаки.</p>
+<p>В реальной задаче редко просят «сожми данные». Просят решить конкретную задачу, а для неё нужны признаки.</p>
 <blockquote>
 <p>«Вам необходимо решить вполне конкретную задачу, а для этого надо извлечь наиболее оптимальные признаки».</p>
 </blockquote>
-<p>Автоэнкодер интересен тем, что делает это без разметки.</p>
-<blockquote>
-<p>«для него не требуется никакой начальной разметки».</p>
-</blockquote>
+<p>Автоэнкодер интересен тем, что делает это без разметки: «для него не требуется никакой начальной разметки».</p>
 <p>Идея — из архиваторов. 7-zip берёт сто килобайт, отдаёт десять, потом разжимает обратно. У архиватора две функции: сжатие <code>f</code> и распаковка <code>f⁻¹</code>. Автоэнкодер заменяет обе нейросетями и требует только одного: чтобы после распаковки получилось то же, что было.</p>
 <blockquote>
 <p>«нам не важно, какие функции f и f без единицы… нам самое главное, чтобы… получился тот же самый x».</p>
+<p>«Более-менее разархивироваться это все равно должно, иначе вы не в ту игру играете».</p>
 </blockquote>
-<p>Отсюда и странность обучения: целевая переменная — сам вход.</p>
+<p>Отсюда странность обучения: целевая переменная — сам вход.</p>
 <blockquote>
-<p>«Почему мы X, X передаем?… нам по самим данным должна предсказывать их же сами».</p>
+<p>«Почему мы X, X передаем? Потому что у нас на входе должны быть X и на выходе должны быть X».</p>
 </blockquote>
 <h2 id="2">2. Бутылочное горлышко<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p>Если бы сеть была одинаковой ширины везде, она выучила бы тождественное отображение и никакого сжатия не случилось. Поэтому посередине ставят узкое место.</p>
 <blockquote>
-<p>«автоэнкодер собирается очень легко, для этого вам надо просто собрать нейронную сеть, в которой посередине будет так называемый бутылочное горлышко. Это означает, что там будет очень мало нейрона посередине. А сверху и снизу их будет много».</p>
+<p>«там будет очень мало нейрона посередине. А сверху и снизу их будет много».</p>
 <p>«Сама особенность автоэнкодера состоит в том, что промежуточная размерность маленькая».</p>
 </blockquote>
-<p>Схема с занятия: вход 64 → 30 → 8 → <strong>2</strong> → 8 → 32 → 64. Два нейрона в центре — не случайность: их можно нарисовать на плоскости и посмотреть, как данные легли.</p>
+<p>Схема с занятия: вход 64, затем 30, затем 8, в центре <strong>2</strong>, дальше 8, 32 и снова 64. Два нейрона в центре — не случайность: их можно нарисовать на плоскости и посмотреть, как легли данные.</p>
 <blockquote>
 <p>«мы хотим отображать это все на двумерной плоскости. Итого, вот у нас эти два волшебных измерения».</p>
 </blockquote>
@@ -3976,17 +4131,60 @@
 <p><strong>Правило экзамена.</strong> Видишь автоэнкодер — найди узкое место. Если его нет (все слои одной ширины), это не автоэнкодер, а дорогая identity-функция.</p>
 </div>
 <h2 id="3-functional-api">3. Functional API: три шага<a class="headerlink" href="#3-functional-api" title="Permanent link">&para;</a></h2>
-<p>Sequential здесь не хватает: нужно достать промежуточный слой как отдельную модель. Поэтому — functional API.</p>
+<p><code>Sequential</code> здесь не хватает: нужно достать промежуточный слой как отдельную модель. Поэтому — functional API.</p>
 <blockquote>
-<p>«чтобы собрать автоэнкодер, вам надо владеть функшалопи».</p>
 <p>«Functionality, ребята, это способ TensorFlow запомнить вообще все вычисления, которые вы делаете в Python. Она возьмет и все вычисления, которые вы здесь напишите, она превратит в одну большую модель».</p>
 </blockquote>
 <p>Порядок ровно три шага:</p>
 <ol>
-<li><code>inp = Input(shape=(64,))</code> — объявить вход.</li>
-<li><code>z = Dense(2)(...)</code> — прогнать тензоры через слои.</li>
+<li><code>inp = Input(shape=(64,))</code> — объявить вход, тензор без данных.</li>
+<li><code>z = Dense(2)(x)</code> — прогнать тензоры через слои; каждый слой вызывается как функция от тензора.</li>
 <li><code>Model(inp, out)</code> — сказать, что вход и выход теперь одна модель.</li>
 </ol>
+<p>Ключевая деталь синтаксиса: <code>Dense(30)</code> создаёт <strong>слой</strong>, а <code>Dense(30)(inp)</code> <strong>применяет</strong> его к тензору. Две пары скобок — две разные операции.</p>
+<h2 id="4">4. Две активации, которые спрашивают<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>В горлышке стоит <code>tanh</code>: значения ограничены отрезком от минус единицы до единицы, поэтому эмбеддинги не разлетаются и scatter читается.</p>
+<p>На выходе — <code>linear</code>:</p>
+<blockquote>
+<p>«поскольку мы пытаемся предсказывать какие-то числовые значения, на выходе у нас лучше всего ставить линейную функцию активации».</p>
+</blockquote>
+<p>Смысл: автоэнкодер восстанавливает числа, а не вероятности. Любая сжимающая активация на выходе обрежет диапазон и поставит лосс в пол.</p>
+<h2 id="5">5. Обучение и что смотреть<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>Компиляция — <code>adam</code> и <code>mse</code>, обучение — <code>fit(X, X, validation_split=0.2)</code>. Лосс здесь одновременно и метрика качества, что редкость: обычно метрика и функция потерь — разные вещи.</p>
+<blockquote>
+<p>«Здесь лоссы одновременно являются метрикой качества. 18 это плохо, это не обучили еще… 13, наверное, терпимо».</p>
+</blockquote>
+<p>Ориентир простой: лосс должен упасть на порядок и перестать падать. Если он застрял на 18 — модель не выучила даже среднее; если train падает, а val растёт — переобучение, и виноваты лишние параметры.</p>
+<blockquote>
+<p>«Проблема в том, что у нас всего 1700 изображений и 5000 параметров. То есть это многовато».</p>
+</blockquote>
+<p>Второе, что смотрят, — восстановленные картинки. Если все выходы одинаковые, сеть схлопнулась в константу:</p>
+<blockquote>
+<p>«У тебя все одинаково. И у Никитосика все одинаково. А у тебя нормально, кстати».</p>
+</blockquote>
+<p>Третье — эмбеддинги. Прогоняем <code>X</code> через <code>encoder</code> и рисуем scatter, раскрашивая по истинным меткам (для обучения они не нужны, для проверки — да).</p>
+<blockquote>
+<p>«Пропускаем теперь наши точки X просто через энходинг… мы одновременно натренировали не только эту модель, а остальные две модели тоже».</p>
+<p>«похожие изображения, ребята, обладают одинаковыми векторными представлениями. Близкими, по крайней мере».</p>
+<p>«95% случаев должны быть правильные, а 5% обязательно неправильные. Это нормально, иначе работать не будет».</p>
+</blockquote>
+<p>Последняя фраза — про то, что идеально разделимых эмбеддингов не бывает: сеть жала в два измерения, часть информации потеряна по построению.</p>
+<h2 id="6">6. Свёрточный автоэнкодер<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p>Для картинок плотный слой расточителен: он не знает, что соседние пиксели связаны. Свёрточный энкодер сжимает изображение пространственно.</p>
+<blockquote>
+<p>«изображение 8 на 8 на 1 изображение 4 на 4 на 16. Потом из изображения 4 на 4 на 16 делаете изображение 2 на 2 на 32. Потом 2 на 2 на 32 делаете 1 на 1 на 64… Потом этот вектор распрямляете и засылаете на плотный слой на выходе 2».</p>
+</blockquote>
+<p>Свёртка со <code>strides=2</code> уменьшает размерность вдвое — это обучаемая пирамида прореживания. Наивный вариант — просто выбросить каждый второй пиксель:</p>
+<blockquote>
+<p>«самый простой способ, ребята, и самый неправильный, это проредить это изображение… Оно получится очень фрагментированным и совершенно диким».</p>
+</blockquote>
+<p>Правильно — сначала сгладить гауссовым ядром, потом проредить. В декодере зеркально: вставить нули между пикселями и сгладить. <code>Conv2DTranspose</code> делает то же самое, но ядро учится.</p>
+</section>
+<section class="mission-step" data-step="3">
+<p><span class="mission-label">Шаг 3 · код по строкам · 15 минут</span></p>
+<h2 id="_3">Код по строкам<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Три блока: плотная сборка, обучение и свёрточный вариант. На каждый фрагмент — форма, операция, следствие. Строки импорта разобраны один раз, в 3.1.</p>
+<h3 id="31-functional-api">3.1. Сборка через functional API<a class="headerlink" href="#31-functional-api" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Model</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dense</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -4002,125 +4200,578 @@
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">autoencoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">encoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
 </code></pre></div>
-<p>Два важных места. Первое — <code>tanh</code> в горлышке: значения ограничены <code>[-1, 1]</code>, поэтому эмбеддинги не разлетаются. Второе — <code>linear</code> на выходе.</p>
-<blockquote>
-<p>«поскольку мы пытаемся предсказывать какие-то числовые значения, на выходе у нас лучше всего ставить линейную функцию активации».</p>
-<p>«задача регрессии, ребята, по большей части, почти в 99% случаев вам надо писать на нейронную функцию. Здоровее будет».</p>
-</blockquote>
-<p>По смыслу — линейную: ASR потерял слово, но речь именно о выходной активации.</p>
-<h2 id="4">4. Обучение и что смотреть<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
-<p>Компиляция — <code>adam</code> и <code>mse</code>, обучение — <code>fit(X, X, validation_split=0.2)</code>. Лосс здесь одновременно и метрика качества, что редкость: обычно метрика и функция потерь — разные вещи.</p>
-<blockquote>
-<p>«Здесь лоссы одновременно являются метрикой качества. 18 это плохо, это не обучили еще… 13, наверное, терпимо».</p>
-</blockquote>
-<p>Ориентир простой: лосс должен упасть на порядок и перестать падать. Если он застрял на 18 — модель не выучила даже среднее; если train падает, а val растёт — переобучение, и виноваты лишние параметры.</p>
-<blockquote>
-<p>«Проблема в том, что у нас всего 1700 изображений и 5000 параметров. То есть это многовато».</p>
-</blockquote>
-<p>Второе, что смотрят, — восстановленные картинки. Если все выходы одинаковые, сеть схлопнулась в константу.</p>
-<blockquote>
-<p>«У тебя все одинаково. И у Никитосика все одинаково. А у тебя нормально, кстати».</p>
-</blockquote>
-<p>И третье — эмбеддинги. Прогоняем <code>X</code> через <code>encoder</code> и рисуем scatter, раскрашивая по истинным меткам (они для обучения не нужны, но для проверки — да).</p>
-<blockquote>
-<p>«Пропускаем теперь наши точки X просто через энходинг… мы одновременно натренировали не только эту модель, а остальные две модели тоже».</p>
-<p>«похожие изображения, ребята, обладают одинаковыми векторными представлениями».</p>
-<p>«95% случаев должны быть правильные, а 5% обязательно неправильные. Это нормально, иначе работать не будет».</p>
-</blockquote>
-<p>Последняя фраза — про то, что идеально разделимых эмбеддингов не бывает: сеть жала в два измерения, часть информации потеряна по построению.</p>
-<h2 id="5">5. Свёрточный автоэнкодер<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
-<p>Для картинок плотный слой — расточительство: он не знает, что соседние пиксели связаны. Свёрточный энкодер сжимает изображение пространственно.</p>
-<blockquote>
-<p>«изображение 8 на 8 на 1 изображение 4 на 4 на 16. Потом из изображения 4 на 4 на 16 делаете изображение 2 на 2 на 32. Потом 2 на 2 на 32 делаете 1 на 1 на 64… Потом этот вектор распрямляете и засылаете на плотный слой на выходе 2».</p>
-</blockquote>
-<p>Свёртка со stride 2 уменьшает размерность вдвое — это обучаемая пирамида прореживания. Наивный вариант — просто выбросить каждый второй пиксель.</p>
-<blockquote>
-<p>«самый простой способ, ребята, и самый неправильный, это проредить это изображение… Оно получится очень фрагментированным и совершенно диким».</p>
-</blockquote>
-<p>Правильно — сначала сгладить гауссовым ядром, потом проредить. В декодере зеркально: вставить нули между пикселями и сгладить. <code>Conv2DTranspose</code> делает то же самое, но ядро учится.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Conv2D</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">inp</span><span class="p">)</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Conv2D</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Conv2D</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Flatten</span><span class="p">()(</span><span class="n">x</span><span class="p">)</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"tanh"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">1</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">*</span> <span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">z</span><span class="p">)</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">64</span><span class="p">))(</span><span class="n">y</span><span class="p">)</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Conv2DTranspose</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Conv2DTranspose</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Conv2DTranspose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from tensorflow.keras import Input, Model</code></td>
+<td><code>from ... import</code> — взять два имени из пакета; запятая перечисляет; <code>Input</code> и <code>Model</code> — классы</td>
+<td>Импортировать только <code>Model</code> — <code>Input</code> не определён, <code>NameError</code></td>
+</tr>
+<tr>
+<td><code>from tensorflow.keras.layers import Dense</code></td>
+<td><code>layers</code> — подмодуль слоёв; <code>Dense</code> — полносвязный слой</td>
+<td>Импортировать <code>tensorflow.keras.layers.Dense</code> целиком как модуль — придётся писать <code>.Dense(...)</code></td>
+</tr>
+<tr>
+<td><code>inp = Input(shape=(64,), name="input")</code></td>
+<td><code>shape=(64,)</code> — кортеж из одного числа: вектор из 64 признаков; <code>name=</code> — имя тензора для отладки и <code>summary</code></td>
+<td><code>shape=(64)</code> — это число 64, а не кортеж: Keras выдаст предупреждение или ошибку формы</td>
+</tr>
+<tr>
+<td><code>x = Dense(30, activation="relu")(inp)</code></td>
+<td><code>Dense(30, ...)</code> создаёт слой; вторые <code>(inp)</code> применяют его к тензору; результат — новый тензор</td>
+<td>Написать <code>Dense(30)(inp)</code> без присваивания — следующий слой получит не тот тензор</td>
+</tr>
+<tr>
+<td><code>x = Dense(8, activation="relu")(x)</code></td>
+<td>Перезапись имени: старый <code>x</code> больше не нужен, новый — выход этого слоя</td>
+<td>Использовать <code>inp</code> вместо <code>x</code> — получится ветвление от входа, а не цепочка</td>
+</tr>
+<tr>
+<td><code>z = Dense(2, activation="tanh", name="embedding")(x)</code></td>
+<td><code>2</code> — ширина горлышка; <code>tanh</code> — выход в диапазоне от минус единицы до единицы; <code>name=</code> пригодится, чтобы найти слой</td>
+<td><code>activation="relu"</code> — отрицательная половина эмбеддинга запрется в ноль, scatter схлопнется</td>
+</tr>
+<tr>
+<td><code>y = Dense(8, activation="relu")(z)</code></td>
+<td>Начало декодера: из двух чисел обратно в восемь</td>
+<td>Подать сюда <code>x</code> вместо <code>z</code> — это уже не автоэнкодер, а сеть с обходным путём</td>
+</tr>
+<tr>
+<td><code>y = Dense(32, activation="relu")(y)</code></td>
+<td>Симметричное расширение; <code>32</code> — ширина на этом уровне</td>
+<td>Перепутать с 30 из энкодера — форма выхода не совпадёт со входом, <code>mse</code> будет считать не то</td>
+</tr>
+<tr>
+<td><code>out = Dense(64, activation="linear")(y)</code></td>
+<td><code>64</code> — ровно размер входа; <code>linear</code> — тождественная активация, выход любой</td>
+<td><code>sigmoid</code> — сеть не сможет выдать отрицательные значения, лосс упрётся в пол</td>
+</tr>
+<tr>
+<td><code>autoencoder = Model(inp, out)</code></td>
+<td><code>Model(inputs, outputs)</code> — собрать граф из тензоров; два позиционных аргумента</td>
+<td><code>Model(out, inp)</code> — модель будет «распаковывать» выход во вход, форма не сойдётся</td>
+</tr>
+<tr>
+<td><code>encoder = Model(inp, z)</code></td>
+<td>Вторая модель на том же входе, но с выходом горлышка; тензоры общие</td>
+<td>Обучать <code>encoder</code> отдельно — он не знает декодер и выучит бесполезное сжатие</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32">3.2. Компиляция и обучение<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">autoencoder</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">"mse"</span><span class="p">,</span> <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"mse"</span><span class="p">])</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">history</span> <span class="o">=</span> <span class="n">autoencoder</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">validation_split</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">EarlyStopping</span><span class="p">(</span><span class="n">monitor</span><span class="o">=</span><span class="s2">"val_loss"</span><span class="p">,</span> <span class="n">patience</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>                             <span class="n">restore_best_weights</span><span class="o">=</span><span class="kc">True</span><span class="p">)],</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">)</span>
 </code></pre></div>
-<p>Здесь сигмоида уместна: картинки 8×8 приведены к <code>[0, 1]</code>. И <code>Reshape</code> в декодере обязателен — без него <code>Dense</code> выдаст вектор, а <code>Conv2DTranspose</code> ждёт четыре измерения.</p>
-<blockquote>
-<p>«в декодере вы ставите решить в конце, чтобы у вас было изображение».</p>
-</blockquote>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autoencoder.compile(...)</code></td>
+<td><code>compile</code> — привязать оптимизатор, лосс и метрики к графу; до этого модель не обучена</td>
+<td>Забыть <code>compile</code> — <code>fit</code> упадёт с сообщением «model is not compiled»</td>
+</tr>
+<tr>
+<td><code>optimizer="adam"</code></td>
+<td>Строка — имя оптимизатора; <code>adam</code> — адаптивный шаг</td>
+<td><code>"sgd"</code> без настройки — медленнее и капризнее на тех же данных</td>
+</tr>
+<tr>
+<td><code>loss="mse"</code></td>
+<td>Средний квадрат разности выхода и цели</td>
+<td><code>"binary_crossentropy"</code> — для чисел не из отрезка от нуля до единицы даст странные градиенты</td>
+</tr>
+<tr>
+<td><code>metrics=["mse"]</code></td>
+<td>Список метрик для вывода; квадратные скобки обязательны</td>
+<td><code>metrics="mse"</code> Keras иногда примет, но канон — список</td>
+</tr>
+<tr>
+<td><code>X, X,</code></td>
+<td>Первый <code>X</code> — вход, второй <code>X</code> — цель; запятая после второго продолжает вызов</td>
+<td><code>X, y</code> — сеть начнёт предсказывать метки, это уже не автоэнкодер</td>
+</tr>
+<tr>
+<td><code>epochs=50</code></td>
+<td>Максимум полных проходов по данным</td>
+<td><code>1</code> — не успеет; <code>5000</code> — переобучение и время</td>
+</tr>
+<tr>
+<td><code>batch_size=32</code></td>
+<td>Сколько объектов в одном шаге градиента</td>
+<td><code>1</code> — шумно и медленно; <code>len(X)</code> — один шаг на эпоху, сходимость плохая</td>
+</tr>
+<tr>
+<td><code>validation_split=0.2</code></td>
+<td>Keras сам отрежет 20 процентов <strong>с конца</strong> <code>X</code> на валидацию</td>
+<td><code>0.9</code> — учить почти не на чем, лосс будет огромным</td>
+</tr>
+<tr>
+<td><code>callbacks=[EarlyStopping(...)]</code></td>
+<td>Список наблюдателей; квадратные скобки — список, внутри объект</td>
+<td>Передать объект без списка — Keras ждёт список и упадёт</td>
+</tr>
+<tr>
+<td><code>monitor="val_loss"</code></td>
+<td>Следим за валидационным лоссом, а не за обучающим</td>
+<td><code>"loss"</code> — обучающий падает всегда, остановки не будет</td>
+</tr>
+<tr>
+<td><code>patience=5</code></td>
+<td>Сколько эпох ждать без улучшения</td>
+<td><code>0</code> — остановка на первом колебании</td>
+</tr>
+<tr>
+<td><code>restore_best_weights=True</code></td>
+<td>Вернуть веса лучшей эпохи, а не последней</td>
+<td><code>False</code> — останутся веса последней эпохи, где лосс уже вырос</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33">3.3. Свёрточный вариант<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Conv2D</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">inp</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Conv2D</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Conv2D</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Flatten</span><span class="p">()(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"tanh"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">1</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">*</span> <span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">z</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">64</span><span class="p">))(</span><span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Conv2DTranspose</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Conv2DTranspose</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Conv2DTranspose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Input(shape=(8, 8, 1))</code></td>
+<td>Три числа: высота, ширина, каналы; <code>1</code> — оттенки серого</td>
+<td><code>(8, 8)</code> — Keras поймёт как два канала и упадёт на свёртке</td>
+</tr>
+<tr>
+<td><code>Conv2D(16, 2, strides=2, ...)</code></td>
+<td><code>16</code> — число фильтров; <code>2</code> — размер ядра; <code>strides=2</code> — шаг два, размер вдвое меньше (8 → 4)</td>
+<td><code>strides=1</code> — размер не уменьшится, «сжатия» не будет</td>
+</tr>
+<tr>
+<td><code>Conv2D(32, ...)</code> на входе <code>4×4×16</code></td>
+<td>Второе прореживание: 4 → 2, каналов 32</td>
+<td>Убрать этот слой — форма перед <code>Flatten</code> станет другой, <code>Dense</code> не сойдётся</td>
+</tr>
+<tr>
+<td><code>Conv2D(64, ...)</code> на входе <code>2×2×32</code></td>
+<td>Третье прореживание: 2 → 1, каналов 64</td>
+<td>Оставить два слоя — получишь 2×2×32, для <code>Reshape</code> это другая арифметика</td>
+</tr>
+<tr>
+<td><code>padding="same"</code></td>
+<td>Добить края так, чтобы выход был ровно входа делить на шаг</td>
+<td><code>"valid"</code> — размер уменьшится ещё и на размер ядра, арифметика поедет</td>
+</tr>
+<tr>
+<td><code>Flatten()(x)</code></td>
+<td><code>Flatten()</code> создаёт слой; <code>(x)</code> применяет; тензор <code>(n,1,1,64)</code> становится <code>(n,64)</code></td>
+<td>Забыть <code>Flatten</code> — <code>Dense</code> получит четырёхмерный тензор и упадёт</td>
+</tr>
+<tr>
+<td><code>Dense(1 * 1 * 64, ...)</code></td>
+<td>Произведение записано явно, чтобы было видно: из горлышка надо вернуть 64 числа</td>
+<td>Поставить <code>32</code> — <code>Reshape</code> не сойдётся по числу элементов</td>
+</tr>
+<tr>
+<td><code>Reshape((1, 1, 64))(y)</code></td>
+<td>Возвращает тензору четыре измерения: <code>(n,1,1,64)</code>; без этого <code>Conv2DTranspose</code> не примет вход</td>
+<td>Убрать — <code>ValueError: expected 4 dimensions, got 2</code></td>
+</tr>
+<tr>
+<td><code>Conv2DTranspose(32, 2, strides=2, ...)</code></td>
+<td>Обратная свёртка: 1 → 2, ядро учится</td>
+<td><code>UpSampling2D</code> — увеличение без обучения, картинка мыльная</td>
+</tr>
+<tr>
+<td><code>Conv2DTranspose(16, ...)</code></td>
+<td>Второй шаг: 2 → 4, каналов 16</td>
+<td>Пропустить — выход останется 2×2, форма не совпадёт со входом</td>
+</tr>
+<tr>
+<td><code>Conv2DTranspose(1, ..., activation="sigmoid")</code></td>
+<td><code>1</code> — один канал на выходе; <code>sigmoid</code> — значения в отрезке от нуля до единицы</td>
+<td><code>linear</code> при данных в этом отрезке тоже сработает, но сигмоида держит диапазон жёстко</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--rule">
+<p><strong>Правило ответа.</strong> Про <code>Dense(2, activation="tanh")(x)</code> говори так: «первая пара скобок — конструктор слоя с двумя аргументами, вторая — применение слоя к тензору; результат — новый тензор, а не слой». Это ровно тот вопрос, на котором сыпятся.</p>
+</div>
 </section>
-<section class="mission-step" data-step="3">
-<p><span class="mission-label">Шаг 3 · объясни код · 90 секунд</span></p>
-<h2 id="_4">Проверь модель<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="4">
+<p><span class="mission-label">Шаг 4 · символы и аргументы · 12 минут</span></p>
+<h2 id="_4">Символы и аргументы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="41-python">4.1. Символы Python в этом коде<a class="headerlink" href="#41-python" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Символ</th>
+<th>Значение</th>
+<th>Пример</th>
+<th>Ошибка, если перепутать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>присваивание тензора или модели</td>
+<td><code>z = Dense(2)(x)</code></td>
+<td><code>==</code> — сравнение, вернёт <code>True/False</code></td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>разделитель аргументов</td>
+<td><code>Dense(30, activation="relu")</code></td>
+<td>пропустить запятую — два аргумента склеятся в один</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>доступ к модулю или методу</td>
+<td><code>.compile</code>, <code>tf.keras</code></td>
+<td><code>model compile</code> — синтаксическая ошибка</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>вызов; двойной вызов — конструктор плюс применение</td>
+<td><code>Dense(2)(x)</code></td>
+<td><code>Dense(2)</code> без второго вызова — тензор не создан</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>список</td>
+<td><code>metrics=["mse"]</code>, <code>callbacks=[...]</code></td>
+<td><code>metrics="mse"</code> — строка вместо списка, Keras может понять неверно</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>срез не используется; двоеточие только в <code>shape=</code></td>
+<td><code>shape=(64,)</code></td>
+<td>ждать среза там, где его нет</td>
+</tr>
+<tr>
+<td><code>(64,)</code></td>
+<td>кортеж из одного числа</td>
+<td><code>Input(shape=(64,))</code></td>
+<td><code>(64)</code> — число в скобках, форма теряется</td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>часть имени</td>
+<td><code>autoencoder</code>, <code>val_loss</code></td>
+<td>считать <code>_</code> оператором — нет</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>комментарий</td>
+<td><code># горлышко</code></td>
+<td>код после <code>#</code> не выполнится</td>
+</tr>
+<tr>
+<td><code>"</code> / <code>'</code></td>
+<td>строка</td>
+<td><code>activation="relu"</code></td>
+<td><code>activation=relu</code> — <code>NameError</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>умножение в размере</td>
+<td><code>1 * 1 * 32</code></td>
+<td><code>1 1 32</code> — <code>SyntaxError</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-api">4.2. Аргументы и токены API<a class="headerlink" href="#42-api" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Токен</th>
+<th>Что это</th>
+<th>Что означает</th>
+<th>Что будет, если</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Input</code></td>
+<td>входной тензор</td>
+<td>объявляет форму одного объекта, без батча</td>
+<td><code>Input(64)</code> — число вместо кортежа, форма не та</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td>форма одного объекта</td>
+<td><code>(64,)</code> — вектор, <code>(8,8,1)</code> — картинка</td>
+<td>включить батч в <code>shape</code> — модель будет ждать лишнюю ось</td>
+</tr>
+<tr>
+<td><code>Dense</code></td>
+<td>полносвязный слой</td>
+<td><code>units</code> нейронов, каждый связан со всеми входами</td>
+<td><code>Dense(0)</code> — пустой слой, обучение бессмысленно</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>первый позиционный аргумент</td>
+<td>число нейронов</td>
+<td>перепутать с <code>input_shape</code> — форма не сойдётся</td>
+</tr>
+<tr>
+<td><code>activation</code></td>
+<td>функция активации</td>
+<td>нелинейность после суммы</td>
+<td>без неё два <code>Dense</code> схлопнутся в один линейный</td>
+</tr>
+<tr>
+<td><code>relu</code></td>
+<td><code>max(0, x)</code></td>
+<td>отрицательные в ноль</td>
+<td>на выходе регрессии — половина диапазона потеряна</td>
+</tr>
+<tr>
+<td><code>tanh</code></td>
+<td>гиперболический тангенс</td>
+<td>выход в отрезке от минус единицы до единицы</td>
+<td><code>linear</code> в горлышке — эмбеддинги разлетаются</td>
+</tr>
+<tr>
+<td><code>linear</code></td>
+<td>тождественная активация</td>
+<td>выход без ограничений</td>
+<td><code>sigmoid</code> на числах со знаком — лосс в полу</td>
+</tr>
+<tr>
+<td><code>sigmoid</code></td>
+<td>сжатие в отрезок от нуля до единицы</td>
+<td>для картинок, приведённых к этому отрезку</td>
+<td>на стандартизованных данных — физически не восстановить минусы</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>имя слоя или тензора</td>
+<td>нужно для <code>summary</code> и поиска весов</td>
+<td>одинаковые имена — путаница при отладке</td>
+</tr>
+<tr>
+<td><code>Model</code></td>
+<td>функциональная модель</td>
+<td><code>Model(inputs, outputs)</code></td>
+<td><code>Sequential</code> — не даст достать промежуточный выход</td>
+</tr>
+<tr>
+<td><code>compile</code></td>
+<td>настройка обучения</td>
+<td>оптимизатор, лосс, метрики</td>
+<td>без него <code>fit</code> не работает</td>
+</tr>
+<tr>
+<td><code>optimizer</code></td>
+<td>правило обновления весов</td>
+<td><code>"adam"</code> — адаптивный шаг</td>
+<td><code>"sgd"</code> без тюнинга — медленно</td>
+</tr>
+<tr>
+<td><code>loss</code></td>
+<td>что минимизировать</td>
+<td><code>"mse"</code> для чисел</td>
+<td><code>"accuracy"</code> для регрессии бессмысленна</td>
+</tr>
+<tr>
+<td><code>metrics</code></td>
+<td>что показывать</td>
+<td>список, на обучение не влияет</td>
+<td>путать с <code>loss</code> — модель учится не по метрике</td>
+</tr>
+<tr>
+<td><code>fit</code></td>
+<td>обучение</td>
+<td>принимает <code>x</code>, <code>y</code>, эпохи, валидацию</td>
+<td><code>fit(X)</code> без цели — <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>epochs</code></td>
+<td>число проходов</td>
+<td>максимум, не цель</td>
+<td>слишком много — переобучение</td>
+</tr>
+<tr>
+<td><code>batch_size</code></td>
+<td>размер порции</td>
+<td>сколько объектов на один шаг</td>
+<td>очень большой — мало шагов, плохая сходимость</td>
+</tr>
+<tr>
+<td><code>validation_split</code></td>
+<td>доля валидации</td>
+<td>отрезается с конца <code>X</code></td>
+<td><code>0.0</code> — валидации нет, <code>val_loss</code> не считается</td>
+</tr>
+<tr>
+<td><code>callbacks</code></td>
+<td>хуки</td>
+<td><code>EarlyStopping</code> и другие</td>
+<td>без них не остановишься вовремя</td>
+</tr>
+<tr>
+<td><code>patience</code></td>
+<td>сколько ждать</td>
+<td>эпох без улучшения</td>
+<td><code>0</code> — остановка на шуме</td>
+</tr>
+<tr>
+<td><code>restore_best_weights</code></td>
+<td>вернуть лучшие веса</td>
+<td><code>True</code></td>
+<td><code>False</code> — останутся последние, худшие</td>
+</tr>
+<tr>
+<td><code>Conv2D</code></td>
+<td>свёрточный слой</td>
+<td><code>filters</code>, <code>kernel_size</code>, <code>strides</code></td>
+<td><code>strides=1</code> — размер не падает</td>
+</tr>
+<tr>
+<td><code>strides</code></td>
+<td>шаг свёртки</td>
+<td><code>2</code> уменьшает вдвое</td>
+<td><code>3</code> при размере 8 даст дробь и ошибку</td>
+</tr>
+<tr>
+<td><code>padding</code></td>
+<td>края</td>
+<td><code>"same"</code> сохраняет размер делить на шаг</td>
+<td><code>"valid"</code> — размер уменьшается на ядро</td>
+</tr>
+<tr>
+<td><code>Flatten</code></td>
+<td>выпрямление</td>
+<td><code>(n,1,1,32)</code> в <code>(n,32)</code></td>
+<td>без него <code>Dense</code> не примет вход</td>
+</tr>
+<tr>
+<td><code>Reshape</code></td>
+<td>смена формы</td>
+<td><code>(1,1,32)</code> перед обратной свёрткой</td>
+<td>без него <code>Conv2DTranspose</code> упадёт</td>
+</tr>
+<tr>
+<td><code>Conv2DTranspose</code></td>
+<td>обратная свёртка</td>
+<td>увеличивает пространство, ядро учится</td>
+<td>путать с обычной <code>Conv2D</code> — размер уменьшится</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--warn">
+<p><strong>Частая ловушка на экзамене.</strong> Спросят: «Почему <code>Model(inp, z)</code>, а не <code>Model(inp, out)</code> для энкодера?» Ответ: <code>z</code> — тензор горлышка, поэтому модель возвращает сжатое представление; <code>out</code> — восстановленный вход. Оба графа делят одни веса, обучать отдельно энкодер не нужно.</p>
+</div>
+</section>
+<section class="mission-step" data-step="5">
+<p><span class="mission-label">Шаг 5 · объясни код · 90 секунд</span></p>
+<h2 id="_5">Проверь модель<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <div class="drill" data-kind="explain" data-seconds="90">
 <div class="drill__bar">
 <span class="drill__tag">drill · объясни за 90 секунд</span>
 <button class="drill__start" type="button">Старт</button>
 <span class="drill__timer">01:30</span>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,))</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">inp</span><span class="p">)</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"tanh"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"embedding"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">z</span><span class="p">)</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"linear"</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">autoencoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">encoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">autoencoder</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">"mse"</span><span class="p">)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">autoencoder</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">validation_split</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,))</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">inp</span><span class="p">)</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"tanh"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"embedding"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">z</span><span class="p">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"linear"</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">autoencoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">encoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">autoencoder</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">"mse"</span><span class="p">)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">autoencoder</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">validation_split</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
 </code></pre></div>
 <div class="drill__qs">
 <ol>
 <li>Что подаётся на вход и что ожидается на выходе?</li>
 <li>Зачем две модели — <code>autoencoder</code> и <code>encoder</code>?</li>
-<li>Что будет, если убрать <code>tanh</code> и оставить <code>linear</code> в горлышке?</li>
+<li>Что означает вторая пара скобок в <code>Dense(30, activation="relu")(inp)</code>?</li>
 <li>Почему <code>loss="mse"</code>, а не <code>accuracy</code>?</li>
 </ol>
 </div>
 <details class="drill__answer">
 <summary>Разбор</summary>
-<p>Вход — вектор из 64 чисел, выход — он же; сеть учится восстанавливать вход. <code>autoencoder</code> нужен для обучения, <code>encoder</code> — чтобы получать двумерные эмбеддинги, не прогоняя декодер. Без <code>tanh</code> эмбеддинги могут уйти в большой разброс, кластеры на scatter поплывут, но обучаться модель будет. <code>mse</code> — потому что это регрессия на пиксели, а не классификация.</p>
+<p>Вход — вектор из 64 чисел, выход — он же; сеть учится восстанавливать вход. <code>autoencoder</code> нужен для обучения, <code>encoder</code> — чтобы получать двумерные эмбеддинги, не прогоняя декодер. Первая пара скобок создаёт слой, вторая применяет его к тензору. <code>mse</code> — потому что это регрессия на числа, а не классификация; <code>accuracy</code> на непрерывном выходе не определена.</p>
 </details>
 </div>
 </section>
-<section class="mission-step" data-step="4">
-<p><span class="mission-label">Шаг 4 · найди и почини · 5 минут</span></p>
-<h2 id="_5">Посчитай и почини<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="6">
+<p><span class="mission-label">Шаг 6 · найди и почини · 5 минут</span></p>
+<h2 id="_6">Найди и почини<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <div class="drill drill--bug" data-kind="bug">
 <div class="drill__bar">
 <span class="drill__tag">drill · найди ошибку</span>
 <button class="drill__start" type="button">Показать разбор</button>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">X</span> <span class="o">=</span> <span class="p">(</span><span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">X</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>   <span class="c1"># значения от -2 до 2</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,))</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"tanh"</span><span class="p">)(</span><span class="n">Dense</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">inp</span><span class="p">))</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">)(</span><span class="n">Dense</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">z</span><span class="p">))</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">autoencoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">autoencoder</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">"mse"</span><span class="p">)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">history</span> <span class="o">=</span> <span class="n">autoencoder</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">validation_split</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">X</span> <span class="o">=</span> <span class="p">(</span><span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">X</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>   <span class="c1"># значения примерно от -2 до 2</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,))</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"tanh"</span><span class="p">)(</span><span class="n">Dense</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">inp</span><span class="p">))</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">)(</span><span class="n">Dense</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">z</span><span class="p">))</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">autoencoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">autoencoder</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">"mse"</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">history</span> <span class="o">=</span> <span class="n">autoencoder</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">validation_split</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
 </code></pre></div>
 <div class="drill__qs">
 <p>Модель обучается, лосс падает, но останавливается на уровне, который не нравится преподавателю. Одна ошибка — найди её и скажи, что увидишь на восстановленных картинках.</p>
 </div>
 <details class="drill__answer">
 <summary>Разбор</summary>
-<p>Последний слой: <code>activation="sigmoid"</code>. Вход стандартизован, то есть содержит отрицательные значения, а сигмоида выдаёт только <code>(0, 1)</code>. Сеть физически не может восстановить отрицательные пиксели, поэтому лосс упирается в пол и картинки выглядят «выцветшими». Нужно <code>Dense(64, activation="linear")</code> — на выходе регрессии всегда линейная активация. Сигмоида уместна, только если входы заранее сжаты в <code>[0, 1]</code>.</p>
+<p>Последний слой: <code>activation="sigmoid"</code>. Вход стандартизован, то есть содержит отрицательные значения, а сигмоида выдаёт только отрезок от нуля до единицы. Сеть физически не может восстановить отрицательные пиксели, поэтому лосс упирается в пол, а картинки выглядят «выцветшими». Нужно <code>Dense(64, activation="linear")</code> — на выходе регрессии всегда линейная активация. Сигмоида уместна, только если входы заранее сжаты в отрезок от нуля до единицы.</p>
 </details>
 </div>
+<p><strong>Что будет, если:</strong></p>
+<ol>
+<li>Убрать стандартизацию и оставить сырые пиксели в <code>[0, 1]</code> — сигмоида станет уместной, но <code>mse</code> будет в другой шкале, и порог «13 терпимо» перестанет работать.</li>
+<li>Поставить <code>activation="relu"</code> на выходе — отрицательные значения появятся, но потолок исчезнет: сеть сможет выдать 300 там, где ждали 1.</li>
+<li>Убрать <code>tanh</code> в горлышке и оставить <code>linear</code> — модель обучится, но эмбеддинги разъедутся по масштабу, и scatter станет нечитаемым.</li>
+<li>Расширить горлышко до 64 — сеть выучит тождество, лосс упадёт почти до нуля, а сжатия не будет.</li>
+<li>Поставить <code>fit(X, y)</code> — лосс будет считать разницу между картинкой и меткой класса, обучение потеряет смысл.</li>
+</ol>
 </section>
-<section class="mission-step" data-step="5">
-<p><span class="mission-label">Шаг 5 · напиши с нуля · 15 минут</span></p>
-<h2 id="_6">Перенеси в свой разбор<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="7">
+<p><span class="mission-label">Шаг 7 · напиши и ответь · 20 минут</span></p>
+<h2 id="_7">Напиши с нуля и ответь Берганту<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <div class="drill drill--write" data-kind="write" data-seconds="900">
 <div class="drill__bar">
 <span class="drill__tag">drill · напиши с нуля · 15 минут</span>
@@ -4157,38 +4808,52 @@ autoencoder.fit(X, X, epochs=100, validation_split=0.2,
                 callbacks=[EarlyStopping(monitor="val_loss", patience=5,
                                          restore_best_weights=True)])
 </code></pre>
-<p>Чек-лист: размерности степеней двойки сходятся; <code>Reshape</code> перед транспонированной свёрткой; горлышко ровно 3; выход совпадает по форме со входом; энкодер — отдельная модель на том же входе; сигмоида допустима только потому, что данные в <code>[0, 1]</code>.</p>
+<p>Чек-лист: размерности степеней двойки сходятся; <code>Reshape</code> стоит перед транспонированной свёрткой; горлышко ровно 3; выход совпадает по форме со входом; энкодер — отдельная модель на том же входе; сигмоида допустима только потому, что данные в отрезке от нуля до единицы.</p>
 </details>
 </div>
-</section>
-<section class="mission-step" data-step="6">
-<p><span class="mission-label">Шаг 6 · собери половину · 10 минут</span></p>
-<h2 id="_7">Собери половину<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
-<p>Сделай половину задачи из шага 5: выпиши план и первые строки кода, не открывая эталон. Затем запиши, где остановился и что вызывает сомнение.</p>
-<textarea data-save="da-10-half" placeholder="План, первые строки, где остановился" rows="5"></textarea>
-</section>
-<section class="mission-step" data-step="7">
-<p><span class="mission-label">Шаг 7 · что сдать · 5 минут</span></p>
-<h2 id="_8">Что сдать<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h3 id="71">7.1. Вопросы, которые он задаст<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
+<p><strong>1. Почему <code>fit(X, X)</code>, а не <code>fit(X, y)</code>?</strong>
+Потому что цель автоэнкодера — восстановить вход. Первый аргумент — то, что подаём, второй — то, что хотим получить на выходе; здесь это один и тот же массив. Разметка для обучения не нужна вовсе, она нужна только для раскраски scatter.</p>
+<p><strong>2. Что такое бутылочное горлышко и зачем оно?</strong>
+Узкий слой в середине сети, где нейронов мало. Если его нет, сеть выучит тождественное отображение: каждый вход просто пройдёт на выход. Горлышко физически не даёт запомнить всё, поэтому сеть вынуждена выучить структуру данных.</p>
+<p><strong>3. Что делает <code>Dense(2, activation="tanh")(x)</code>?</strong>
+<code>Dense(2, activation="tanh")</code> создаёт объект слоя с двумя нейронами и гиперболическим тангенсом. Вторая пара скобок применяет слой к тензору <code>x</code> и возвращает новый тензор формы <code>(None, 2)</code>. Разделять эти две операции важно: слой — не тензор.</p>
+<p><strong>4. Почему в горлышке <code>tanh</code>, а на выходе <code>linear</code>?</strong>
+<code>tanh</code> ограничивает эмбеддинги отрезком от минус единицы до единицы: двумерное облако не растягивается и читается на scatter. <code>linear</code> на выходе нужен, потому что восстанавливаем произвольные числа, в том числе отрицательные — любая сжимающая активация обрежет диапазон.</p>
+<p><strong>5. Зачем две модели, если сеть одна?</strong>
+<code>Model</code> — это описание того, какие тензоры считаются входом и выходом. <code>Model(inp, out)</code> даёт полный автоэнкодер для обучения, <code>Model(inp, z)</code> — тот же граф, обрезанный по горлышку. Веса общие: обучив первую, вторая сразу работает.</p>
+<p><strong>6. Что такое functional API и почему не <code>Sequential</code>?</strong>
+Это способ собрать модель как граф вычислений: каждый слой вызывается от тензора, TensorFlow запоминает связи. <code>Sequential</code> умеет только цепочку и отдаёт лишь последний выход, а нам нужен промежуточный <code>z</code> как отдельная модель.</p>
+<p><strong>7. Почему <code>loss="mse"</code> и что он измеряет?</strong>
+Средний квадрат разности между восстановленным и исходным вектором. Для картинок — усреднённая квадратичная ошибка по пикселям. Здесь лосс одновременно метрика качества: по нему работает <code>EarlyStopping</code>. Ориентир не абсолютный: 18 преподаватель называет «плохо, это не обучили еще», 13 — «наверное, терпимо»; смотри, во сколько раз упал лосс от старта и перестал ли падать.</p>
+<p><strong>8. Почему <code>validation_split=0.2</code> может врать?</strong>
+Keras отрезает последние 20 процентов объектов, а не случайные. Если данные отсортированы по классам, валидация окажется из одного класса, и <code>val_loss</code> будет про другую задачу. Тогда валидацию отрезают вручную и перемешивают заранее.</p>
+<p><strong>9. Как получить эмбеддинги и зачем они?</strong>
+<code>encoder.predict(X)</code> даёт матрицу <code>(n, 2)</code>. Её рисуют на плоскости и раскрашивают по истинным меткам: похожие объекты должны лечь рядом. Это проверка, что сжатие сохранило смысл, а не просто уменьшило числа.</p>
+<p><strong>10. Почему на scatter неизбежны ошибки, и это нормально?</strong>
+Сеть сжала 64 числа в 2 — часть информации потеряна по построению. Поэтому 5 процентов точек окажутся не там, где ждёшь: «95% случаев должны быть правильные, а 5% обязательно неправильные». Идеальное разделение означало бы, что горлышко не работало.</p>
+<p><strong>11. Зачем <code>Reshape</code> перед <code>Conv2DTranspose</code>?</strong>
+<code>Dense</code> выдаёт двумерный тензор <code>(n, 32)</code>, а свёртка ждёт четыре измерения <code>(n, h, w, c)</code>. <code>Reshape((1, 1, 32))</code> возвращает пространственные оси, и обратная свёртка может их увеличивать. Без этого — ошибка размерности.</p>
+<p><strong>12. Почему в свёрточном декодере <code>sigmoid</code>, если в плотном была <code>linear</code>?</strong>
+Потому что вход другой: картинки 8×8 приведены к отрезку от нуля до единицы, и сигмоида держит выход в том же диапазоне. В плотном варианте данные были стандартизованы и содержали минусы, поэтому там нужна <code>linear</code>.</p>
 <div class="check-list">
 <ul>
 <li>Автоэнкодер учится на <code>X → X</code>, разметка не нужна.</li>
-<li>Смысл — в узком горлышке: без него сеть выучит тождество.</li>
-<li>Выход регрессии — <code>linear</code>; сигмоида только для данных в <code>[0, 1]</code>.</li>
-<li>Functional API: <code>Input</code> → слои → <code>Model(inp, out)</code>; энкодер — отдельная <code>Model(inp, z)</code>.</li>
-<li>Свёрточный энкодер = обучаемая пирамида: сглаживание + прореживание, обратно — <code>Conv2DTranspose</code> + <code>Reshape</code>.</li>
+<li>Смысл в узком горлышке: без него сеть выучит тождество.</li>
+<li><code>Dense(30)</code> — слой, <code>Dense(30)(x)</code> — применение к тензору.</li>
+<li>Выход регрессии — <code>linear</code>; <code>sigmoid</code> только для данных в отрезке от нуля до единицы.</li>
+<li><code>Model(inp, out)</code> для обучения, <code>Model(inp, z)</code> для эмбеддингов; веса общие.</li>
+<li>Свёрточный энкодер — обучаемая пирамида: <code>strides=2</code>, <code>padding="same"</code>, обратно <code>Conv2DTranspose</code> плюс <code>Reshape</code>.</li>
 </ul>
 </div>
 <div class="homework">
 <p><strong>Домашка</strong></p>
 <ol>
-<li><strong>Понимание:</strong> объясни за 90 секунд, зачем горлышко на 2 нейрона и что произойдёт с лоссом, если его расширить до 64.</li>
-<li><strong>Баг:</strong> найди ошибку в декодере, где после <code>Dense</code> забыли <code>Reshape</code> перед <code>Conv2DTranspose</code>.</li>
+<li><strong>Понимание:</strong> объясни за 90 секунд, зачем горлышко на 2 нейрона и что произойдёт с лоссом, если расширить его до 64; назови каждый символ в <code>Input(shape=(64,))</code>.</li>
+<li><strong>Баг:</strong> найди ошибку в декодере, где после <code>Dense</code> забыли <code>Reshape</code> перед <code>Conv2DTranspose</code>, и назови форму, которую ждёт свёртка.</li>
 <li><strong>С нуля:</strong> собери автоэнкодер для датасета лиц (40 человек), вытащи эмбеддинги, построй scatter и напиши, какие классы слиплись.</li>
 </ol>
 </div>
-<p><strong>Защита:</strong> объясни каждую строку своего кода и назови проверку.</p>
-<textarea data-save="da-10-mistake" placeholder="Где я ошибся и как это заметить в следующий раз" rows="4"></textarea>
 </section>
 <div class="mission-controls">
   <button type="button" class="mission-btn mission-btn--ghost" data-prev>Назад</button>

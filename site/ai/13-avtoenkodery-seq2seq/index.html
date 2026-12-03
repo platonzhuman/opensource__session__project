@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Бутылочное горлышко, скрытое представление и пара encoder–decoder — от сжатия картинки до перевода.">
+        <meta name="description" content="Бутылочное горлышко, скрытое представление и пара encoder–decoder — от сжатия картинки до перевода, с разбором каждого символа.">
       
       
       
@@ -1036,18 +1036,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#seq2seq" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Автоэнкодеры и seq2seq
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Автоэнкодеры и seq2seq">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1057,8 +1045,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1068,8 +1056,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3-seq2seq" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1079,8 +1067,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1090,8 +1078,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1101,9 +1089,87 @@
   </a>
   
 </li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Плотный автоэнкодер
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Свёрточный автоэнкодер
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Имена и аргументы
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -1112,45 +1178,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Перенеси в свой разбор
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        Напиши с нуля и ответь Берганту
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3774,18 +3830,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#seq2seq" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Автоэнкодеры и seq2seq
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Автоэнкодеры и seq2seq">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3795,8 +3839,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3806,8 +3850,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3-seq2seq" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3817,8 +3861,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3828,8 +3872,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3839,9 +3883,87 @@
   </a>
   
 </li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Плотный автоэнкодер
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Свёрточный автоэнкодер
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Имена и аргументы
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -3850,45 +3972,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Перенеси в свой разбор
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        Напиши с нуля и ответь Берганту
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3919,6 +4031,8 @@
 
 
 
+  <h1>Автоэнкодеры и seq2seq</h1>
+
 <div class="mission" data-hint-default="Сначала попытка. Потом проверка. Решение — после третьей попытки." data-mission="ai-13" data-review="1,3,7,14,30" data-review-url="../../review/" data-skills="ai" data-strict="1" data-subtopic="ai-13" data-title="Автоэнкодеры и seq2seq">
 <div class="mission-top">
   <span class="mission-kicker">ИИ · Автоэнкодеры и seq2seq · 7 шагов</span>
@@ -3929,7 +4043,7 @@
 <p><span class="mission-label">Шаг 1 · зачем · 3 минуты</span></p>
 <h2 id="_1">Зачем это<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="lesson-lead">
-<p>Автоэнкодер — самая честная иллюстрация идеи представления: сеть обязана сжать вход в узкое горлышко и по нему восстановить исходник. Если восстановила — значит, в узком векторе осталось главное. Seq2seq — та же пара «энкодер–декодер», но вход и выход разные: одно предложение на входе, другое на выходе. На экзамене это объяснение архитектуры, поиск «пустого» горлышка и сборка автоэнкодера за 15 минут.</p>
+<p>Автоэнкодер — самая честная иллюстрация идеи представления: сеть обязана сжать вход в узкое горлышко и по нему восстановить исходник. Если восстановила — значит, в узком векторе осталось главное. Seq2seq — та же пара «энкодер–декодер», но вход и выход разные: одно предложение на входе, другое на выходе. На экзамене это объяснение архитектуры, поиск «пустого» горлышка и сборка автоэнкодера за 15 минут. Бергант спросит, почему <code>fit</code> получает <code>X_train</code> дважды и что вернёт <code>Model(inp, z)</code>.</p>
 </div>
 <div class="exam-box">
 <p><strong>Что спрашивают на экзамене</strong></p>
@@ -3943,7 +4057,6 @@
 <section class="mission-step" data-step="2">
 <p><span class="mission-label">Шаг 2 · теория · 12 минут</span></p>
 <h2 id="_2">Ключевые идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h1 id="seq2seq">Автоэнкодеры и seq2seq<a class="headerlink" href="#seq2seq" title="Permanent link">&para;</a></h1>
 <h2 id="1">1. Сжать и восстановить<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>Автоэнкодер — сеть, которая учится сама на себе: вход и целевое значение — один и тот же объект. «Он учится извлекать представления из этих данных, чтобы можно было потом эти данные восстановить». Никаких меток не нужно, поэтому это обучение без учителя.</p>
 <p>Посередине стоит узкий слой — бутылочное горлышко. Если вход 784 числа, а в середине 32, сеть не может просто запомнить вход: ей придётся выбрать, что из 784 чисел важно. «Собираем все веса, которые особо никак не влияют. Уменьшаем сам размер».</p>
@@ -3959,6 +4072,24 @@
 <p>Именно из этой схемы выросли машинный перевод, суммаризация и диалоговые модели. Рекуррентные сети в записи только анонсируются, но идея та же: сжать последовательность в состояние и развернуть его обратно.</p>
 <h2 id="4">4. Сборка автоэнкодера<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p>На Keras это две строки на слой. Вход 784 (MNIST, развёрнутый в вектор), горлышко 32, выход снова 784. Данные приводим к диапазону [0, 1], поэтому на выходе <code>sigmoid</code>, а loss — <code>mse</code> или <code>binary_crossentropy</code>.</p>
+<p>Обрати внимание: <code>fit(X_train, X_train)</code> — вход и цель одна и та же матрица. Это не опечатка, а определение автоэнкодера. Второй <code>Model</code> использует уже обученные слои и возвращает только горлышко.</p>
+<p>Про активации есть отдельная тонкость. На выходе нужна сигмоида, если пиксели нормированы в [0, 1], и линейная активация, если данные произвольные. На горлышке чаще ставят <code>relu</code> или вообще ничего: представление не обязано быть положительным, а линейный слой проще масштабировать. Ошибка новичка — поставить сигмоиду и на латент: тогда половина вектора упирается в 0 или 1, и информация теряется ещё до декодера.</p>
+<p>Loss выбирают по типу выхода. <code>mse</code> штрафует за квадрат отклонения и любит размытые реконструкции; <code>binary_crossentropy</code> работает, когда пиксели — вероятности в [0, 1], и даёт более резкие края. Для MNIST оба варианта допустимы, но сравнивать их между собой бессмысленно: числа разные, а задача одна.</p>
+<h2 id="5">5. Где это работает<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>Автоэнкодеры полезны там, где нужен компактный признак или восстановление повреждённого входа.</p>
+<ul>
+<li><strong>Сжатие и хранение.</strong> 784 → 32 — это коэффициент 24, пусть и с потерями.</li>
+<li><strong>Удаление шума.</strong> На вход подают испорченную картинку, на выходе требуют чистую; сеть учится достраивать недостающее.</li>
+<li><strong>Эмбеддинги.</strong> Скрытый вектор используют как признак для другой задачи, часто без учителя.</li>
+<li><strong>Аномалии.</strong> Если объект плохо восстанавливается, он не похож на обучающую выборку — это сигнал.</li>
+</ul>
+<p>С GAN автоэнкодер не надо путать. Автоэнкодер восстанавливает то, что подали, и не умеет придумывать новое. GAN генерирует объекты из шума и обучается на состязании двух сетей. Общее у них только слово «нейросеть» и идея скрытого пространства.</p>
+</section>
+<section class="mission-step" data-step="3">
+<p><span class="mission-label">Шаг 3 · код по строкам · 15 минут</span></p>
+<h2 id="_3">Код по строкам<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Здесь важен функциональный API: каждый слой вызывается на предыдущем тензоре, а <code>Model</code> собирает граф из входа и выхода. Разберём каждую строку.</p>
+<h3 id="31">3.1. Плотный автоэнкодер<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Model</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dense</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -3975,40 +4106,393 @@
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">encoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
 </code></pre></div>
-<p>Каноническая реконструкция: в записи автоэнкодер разбирают на словах, готового листинга нет.</p>
-<p>Обрати внимание: <code>fit(X_train, X_train)</code> — вход и цель одна и та же матрица. Это не опечатка, а определение автоэнкодера. Второй <code>Model</code> использует уже обученные слои и возвращает только горлышко.</p>
-<p>Про активации есть отдельная тонкость. На выходе нужна сигмоида, если пиксели нормированы в [0, 1], и линейная активация, если данные произвольные. На горлышке чаще ставят <code>relu</code> или вообще ничего: представление не обязано быть положительным, а линейный слой проще масштабировать. Ошибка новичка — поставить сигмоиду и на латент: тогда половина вектора упирается в 0 или 1, и информация теряется ещё до декодера.</p>
-<p>Loss выбирают по типу выхода. <code>mse</code> штрафует за квадрат отклонения и любит размытые реконструкции; <code>binary_crossentropy</code> работает, когда пиксели — вероятности в [0, 1], и даёт более резкие края. Для MNIST оба варианта допустимы, но сравнивать их между собой бессмысленно: числа разные, а задача одна.</p>
-<h2 id="5">5. Где это работает<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
-<p>Автоэнкодеры полезны там, где нужен компактный признак или восстановление повреждённого входа.</p>
-<ul>
-<li><strong>Сжатие и хранение.</strong> 784 → 32 — это коэффициент 24, пусть и с потерями.</li>
-<li><strong>Удаление шума.</strong> На вход подают испорченную картинку, на выходе требуют чистую; сеть учится достраивать недостающее.</li>
-<li><strong>Эмбеддинги.</strong> Скрытый вектор используют как признак для другой задачи, часто без учителя.</li>
-<li><strong>Аномалии.</strong> Если объект плохо восстанавливается, он не похож на обучающую выборку — это сигнал.</li>
-</ul>
-<p>С GAN автоэнкодер не надо путать. Автоэнкодер восстанавливает то, что подали, и не умеет придумывать новое. GAN генерирует объекты из шума и обучается на состязании двух сетей. Общее у них только слово «нейросеть» и идея скрытого пространства.</p>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from tensorflow.keras import Input, Model</code></td>
+<td><code>Input</code> — символический вход; <code>Model</code> — класс графа; запятая разделяет имена в одном импорте</td>
+<td>Использовать <code>Sequential</code> — не получится сделать вторую модель с тем же <code>z</code></td>
+</tr>
+<tr>
+<td><code>inp = Input((784,))</code></td>
+<td><code>inp</code> — входной тензор; <code>(784,)</code> — кортеж из одного числа: вектор длины 784, без батча; запятая внутри скобок обязательна, иначе это просто число</td>
+<td><code>(784)</code> — не кортеж, Keras может принять, но семантика другая; <code>(28, 28)</code> — тогда первый <code>Dense</code> получит двумерный вход и вытянет его сам, но формы разойдутся с <code>out</code></td>
+</tr>
+<tr>
+<td><code>h = Dense(256, activation="relu")(inp)</code></td>
+<td><code>Dense(256, ...)</code> создаёт слой; <code>256</code> — число нейронов; <code>activation="relu"</code> — нелинейность; вторые <code>(inp)</code> вызывают слой на входном тензоре; результат — тензор <code>(None, 256)</code></td>
+<td>Без <code>(inp)</code> вернётся объект слоя, а не тензор; <code>activation</code> убрать — два <code>Dense</code> схлопнутся в линейное преобразование</td>
+</tr>
+<tr>
+<td><code>z = Dense(32, activation="relu", name="latent")(h)</code></td>
+<td><code>32</code> — размер горлышка; <code>name="latent"</code> — имя слоя для доступа и визуализации; <code>(h)</code> — вызов на предыдущем тензоре; <code>z</code> — латентный тензор <code>(None, 32)</code></td>
+<td><code>784</code> — горлышка нет, сеть выучит тождество; <code>sigmoid</code> на латенте — половина значений упрётся в 0/1; без <code>name</code> — придётся искать слой по индексу</td>
+</tr>
+<tr>
+<td><code>h2 = Dense(256, activation="relu")(z)</code></td>
+<td>Декодер начинает разворачивать: 32 → 256; <code>(z)</code> — вход из горлышка; <code>relu</code> — та же нелинейность</td>
+<td>Убрать слой — декодер станет однослойным, качество упадёт</td>
+</tr>
+<tr>
+<td><code>out = Dense(784, activation="sigmoid")(h2)</code></td>
+<td><code>784</code> — снова размер входа; <code>sigmoid</code> сжимает в (0, 1), потому что пиксели нормированы; <code>(h2)</code> — вызов</td>
+<td><code>784</code> без активации — значения вне [0, 1], <code>mse</code> всё ещё работает, но интерпретация хуже; <code>softmax</code> — бессмысленно для пикселей</td>
+</tr>
+<tr>
+<td><code>ae = Model(inp, out)</code></td>
+<td><code>Model</code> связывает вход и выход в один граф; <code>ae</code> — полный автоэнкодер; <code>inp</code> и <code>out</code> — тензоры, не имена</td>
+<td><code>Model(out, inp)</code> — перепутаны вход и выход, сборка упадёт</td>
+</tr>
+<tr>
+<td><code>ae.compile(optimizer="adam", loss="mse")</code></td>
+<td><code>compile</code> фиксирует правила; <code>optimizer="adam"</code> — метод обновления; <code>loss="mse"</code> — средний квадрат ошибки между входом и реконструкцией</td>
+<td><code>loss="binary_crossentropy"</code> — тоже допустимо для [0, 1], но числа другие; забыть <code>compile</code> — <code>fit</code> не запустится</td>
+</tr>
+<tr>
+<td><code>ae.fit(X_train, X_train, epochs=20, batch_size=128,</code></td>
+<td>Первый <code>X_train</code> — входы, второй — цели; они совпадают по определению; <code>epochs=20</code> — проходы; <code>batch_size=128</code> — размер порции для одного шага</td>
+<td>Передать <code>y_train</code> — сеть начнёт предсказывать метки, а не восстанавливать вход; <code>batch_size</code> слишком большой — меньше шагов обновления</td>
+</tr>
+<tr>
+<td><code>validation_data=(X_val, X_val))</code></td>
+<td>Кортеж из входов и целей валидации; тоже одинаковые матрицы; по нему считается <code>val_loss</code></td>
+<td>Использовать тест — потеряешь честную оценку; <code>validation_split</code> отрежет иначе</td>
+</tr>
+<tr>
+<td><code>encoder = Model(inp, z)</code></td>
+<td>Вторая модель использует те же слои, но выход — <code>z</code>; она возвращает 32 числа, а не реконструкцию</td>
+<td><code>Model(z, inp)</code> — бессмыслица; создать новый <code>Dense(32)</code> — он будет необученным</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32">3.2. Свёрточный автоэнкодер<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Model</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras.layers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">Conv2D</span><span class="p">,</span> <span class="n">Conv2DTranspose</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>                                     <span class="n">Flatten</span><span class="p">,</span> <span class="n">Dense</span><span class="p">,</span> <span class="n">Reshape</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">((</span><span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Conv2D</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">inp</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Conv2D</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">x</span> <span class="o">=</span> <span class="n">Flatten</span><span class="p">()(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"latent"</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">7</span> <span class="o">*</span> <span class="mi">7</span> <span class="o">*</span> <span class="mi">32</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">z</span><span class="p">)</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Reshape</span><span class="p">((</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">32</span><span class="p">))(</span><span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">y</span> <span class="o">=</span> <span class="n">Conv2DTranspose</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Conv2DTranspose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">strides</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"same"</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inp = Input((28, 28, 1))</code></td>
+<td>Тензор <code>(None, 28, 28, 1)</code>: батч, высота, ширина, каналы; <code>1</code> — grayscale</td>
+<td><code>(784,)</code> — свёртка не примет плоский вход</td>
+</tr>
+<tr>
+<td><code>x = Conv2D(16, 3, strides=2, padding="same", activation="relu")(inp)</code></td>
+<td>16 фильтров, ядро 3, шаг 2: 28 → 14; <code>same</code> держит форму предсказуемой; <code>(inp)</code> — вызов</td>
+<td>Без <code>same</code> при шаге 2 размер станет 13; <code>strides=1</code> — 28 останется, <code>Flatten</code> вырастет</td>
+</tr>
+<tr>
+<td><code>x = Conv2D(32, 3, strides=2, padding="same", activation="relu")(x)</code></td>
+<td>14 → 7, каналов 32; переменная <code>x</code> перезаписывается новым тензором</td>
+<td><code>16</code> — меньше каналов, меньше признаков</td>
+</tr>
+<tr>
+<td><code>x = Flatten()(x)</code></td>
+<td><code>(7, 7, 32)</code> → 1568 чисел; параметров нет</td>
+<td><code>GlobalMaxPooling2D</code> — 32 числа, но потеряется пространство</td>
+</tr>
+<tr>
+<td><code>z = Dense(32, name="latent")(x)</code></td>
+<td>Линейный слой без активации: 1568 → 32; имя для доступа</td>
+<td><code>activation="sigmoid"</code> — упрётся в 0/1; <code>32</code> заменить на <code>1568</code> — нет сжатия</td>
+</tr>
+<tr>
+<td><code>y = Dense(7 * 7 * 32, activation="relu")(z)</code></td>
+<td><code>7 * 7 * 32</code> — арифметическое выражение, Python вычислит 1568; слой разворачивает 32 → 1568</td>
+<td>Ошибка в произведении — <code>Reshape</code> не сойдётся</td>
+</tr>
+<tr>
+<td><code>y = Reshape((7, 7, 32))(y)</code></td>
+<td>Превращает вектор 1568 в тензор <code>(7, 7, 32)</code>; порядок элементов сохраняется; <code>(7, 7, 32)</code> — целевая форма без батча</td>
+<td><code>Reshape((32, 7, 7))</code> — перепутан порядок, свёртка будет искать не там</td>
+</tr>
+<tr>
+<td><code>y = Conv2DTranspose(16, 3, strides=2, padding="same", activation="relu")(y)</code></td>
+<td>7 → 14, 16 каналов; transpose-свёртка увеличивает</td>
+<td><code>strides=1</code> — останется 7, финальный размер не сойдётся</td>
+</tr>
+<tr>
+<td><code>out = Conv2DTranspose(1, 3, strides=2, padding="same", activation="sigmoid")(y)</code></td>
+<td>14 → 28, один канал; <code>sigmoid</code> — пиксели в (0, 1)</td>
+<td><code>3</code> канала — выход станет RGB, а вход grayscale; без <code>sigmoid</code> — значения вне диапазона</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--rule">
+<p><strong>Правило ответа.</strong> Для автоэнкодера назови три формы: вход, латент, выход. Если латент не меньше входа — это не автоэнкодер, а тождество. Если выход не совпадает с входом — ошибка в декодере.</p>
+</div>
 </section>
-<section class="mission-step" data-step="3">
-<p><span class="mission-label">Шаг 3 · объясни код · 90 секунд</span></p>
-<h2 id="_3">Проверь модель<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="4">
+<p><span class="mission-label">Шаг 4 · символы и аргументы · 12 минут</span></p>
+<h2 id="_4">Символы и аргументы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="41-python">4.1. Символы Python в этом коде<a class="headerlink" href="#41-python" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Символ</th>
+<th>Значение</th>
+<th>Пример</th>
+<th>Ошибка, если перепутать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>присваивание или именованный аргумент</td>
+<td><code>z = Dense(...)</code></td>
+<td><code>==</code> — сравнение, слой не создастся</td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>сравнение</td>
+<td><code>if name == "latent"</code></td>
+<td><code>=</code> внутри <code>if</code> — <code>SyntaxError</code></td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>начало блока, срез</td>
+<td><code>def f():</code></td>
+<td>забыть <code>:</code> — <code>SyntaxError</code></td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>разделитель аргументов, осей</td>
+<td><code>Dense(256, activation="relu")</code></td>
+<td>пропуск меняет число аргументов</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>доступ к атрибуту</td>
+<td><code>ae.fit</code>, <code>model.output_shape</code></td>
+<td>пробел вместо точки — два имени</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>вызов или кортеж</td>
+<td><code>Dense(256)</code> / <code>(784,)</code></td>
+<td>без вторых <code>()</code> слой не вызовется</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>список или индекс</td>
+<td><code>[delta]</code></td>
+<td><code>Dense[256]</code> — индексация класса</td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>часть имени</td>
+<td><code>X_train</code>, <code>h2</code></td>
+<td>считать <code>_</code> спецсимволом — нет</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>комментарий</td>
+<td><code># 14×14×16</code></td>
+<td>код после <code>#</code> не выполнится</td>
+</tr>
+<tr>
+<td><code>"</code> / <code>'</code></td>
+<td>строка</td>
+<td><code>"latent"</code>, <code>"mse"</code></td>
+<td>без кавычек — <code>NameError</code></td>
+</tr>
+<tr>
+<td><code>(784,)</code></td>
+<td>кортеж из одного числа</td>
+<td><code>Input((784,))</code></td>
+<td><code>(784)</code> — просто число</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>умножение в аргументе</td>
+<td><code>7 * 7 * 32</code></td>
+<td><code>**</code> — степень, форма станет огромной</td>
+</tr>
+<tr>
+<td><code>(None, 32)</code></td>
+<td>форма с батчем</td>
+<td><code>encoder.output_shape</code></td>
+<td><code>32</code> вместо <code>(None, 32)</code> — сравнивать не с чем</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42">4.2. Имена и аргументы<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Токен</th>
+<th>Что это</th>
+<th>Что означает</th>
+<th>Что будет, если</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Input</code></td>
+<td>вход графа</td>
+<td>форма одного объекта</td>
+<td>без него <code>Model</code> не собрать</td>
+</tr>
+<tr>
+<td><code>Model(inp, out)</code></td>
+<td>граф</td>
+<td>вход и выход</td>
+<td>перепутать — ошибка</td>
+</tr>
+<tr>
+<td><code>Dense(256)</code></td>
+<td>полносвязный слой</td>
+<td>256 нейронов</td>
+<td>0 — пустой слой</td>
+</tr>
+<tr>
+<td><code>activation="relu"</code></td>
+<td>нелинейность</td>
+<td>отрицательные в ноль</td>
+<td>без неё слои линейны</td>
+</tr>
+<tr>
+<td><code>activation="sigmoid"</code></td>
+<td>выход в (0, 1)</td>
+<td>пиксели как вероятности</td>
+<td><code>relu</code> — значения больше 1</td>
+</tr>
+<tr>
+<td><code>name="latent"</code></td>
+<td>имя слоя</td>
+<td>доступ и визуализация</td>
+<td>без имени — только индекс</td>
+</tr>
+<tr>
+<td><code>32</code> в латенте</td>
+<td>размер горлышка</td>
+<td>сжатие 784 → 32</td>
+<td>784 — тождество</td>
+</tr>
+<tr>
+<td><code>compile</code></td>
+<td>правила</td>
+<td>optimizer, loss</td>
+<td>без него <code>fit</code> не работает</td>
+</tr>
+<tr>
+<td><code>loss="mse"</code></td>
+<td>средний квадрат</td>
+<td>штраф за отклонение</td>
+<td><code>mae</code> — мягче к выбросам</td>
+</tr>
+<tr>
+<td><code>fit(X, X)</code></td>
+<td>обучение</td>
+<td>вход равен цели</td>
+<td><code>fit(X, y)</code> — уже не автоэнкодер</td>
+</tr>
+<tr>
+<td><code>epochs=20</code></td>
+<td>проходы</td>
+<td>максимум, не цель</td>
+<td>1 — мало, 1000 — долго</td>
+</tr>
+<tr>
+<td><code>batch_size=128</code></td>
+<td>порция</td>
+<td>объектов на шаг</td>
+<td>1 — шумно, 10 000 — мало шагов</td>
+</tr>
+<tr>
+<td><code>validation_data</code></td>
+<td>контроль</td>
+<td>кортеж входов и целей</td>
+<td>тест — потеря независимости</td>
+</tr>
+<tr>
+<td><code>encoder = Model(inp, z)</code></td>
+<td>энкодер</td>
+<td>только сжатие</td>
+<td>новый слой — не обучен</td>
+</tr>
+<tr>
+<td><code>Reshape</code></td>
+<td>смена формы</td>
+<td>вектор → карта</td>
+<td>неверный порядок — мусор</td>
+</tr>
+<tr>
+<td><code>Conv2DTranspose</code></td>
+<td>увеличение</td>
+<td>7 → 14 → 28</td>
+<td><code>Conv2D</code> — уменьшает</td>
+</tr>
+<tr>
+<td><code>strides=2</code></td>
+<td>шаг</td>
+<td>удвоение размера</td>
+<td>1 — размер стоит</td>
+</tr>
+<tr>
+<td><code>padding="same"</code></td>
+<td>рамка</td>
+<td>предсказуемая форма</td>
+<td><code>"valid"</code> — размеры расходятся</td>
+</tr>
+<tr>
+<td><code>output_shape</code></td>
+<td>форма выхода</td>
+<td><code>(None, 32)</code></td>
+<td>забыть батч — сравнивать не с чем</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--warn">
+<p><strong>Частая ловушка.</strong> Спросят: «Почему <code>fit(X_train, X_train)</code>, а не <code>fit(X_train, y_train)</code>?» Ответ: автоэнкодер обучается реконструкции, поэтому целью является сам вход. Метки не нужны, и это обучение без учителя. Если передать <code>y_train</code>, сеть начнёт решать другую задачу.</p>
+</div>
+</section>
+<section class="mission-step" data-step="5">
+<p><span class="mission-label">Шаг 5 · объясни код · 90 секунд</span></p>
+<h2 id="_5">Проверь модель<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <div class="drill" data-kind="explain" data-seconds="90">
 <div class="drill__bar">
 <span class="drill__tag">drill · объясни за 90 секунд</span>
 <button class="drill__start" type="button">Старт</button>
 <span class="drill__timer">01:30</span>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Model</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dense</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">((</span><span class="mi">784</span><span class="p">,))</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">inp</span><span class="p">)</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">784</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">)(</span><span class="n">z</span><span class="p">)</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">ae</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">ae</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">"mse"</span><span class="p">)</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">ae</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">encoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Model</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dense</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">((</span><span class="mi">784</span><span class="p">,))</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">)(</span><span class="n">inp</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">784</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">)(</span><span class="n">z</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">ae</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">ae</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">"mse"</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">ae</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">encoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
 </code></pre></div>
 <div class="drill__qs">
 <ol>
@@ -4024,26 +4508,26 @@
 </details>
 </div>
 </section>
-<section class="mission-step" data-step="4">
-<p><span class="mission-label">Шаг 4 · найди и почини · 5 минут</span></p>
-<h2 id="_4">Посчитай и почини<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="6">
+<p><span class="mission-label">Шаг 6 · найди и почини · 5 минут</span></p>
+<h2 id="_6">Найди и почини<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <div class="drill drill--bug" data-kind="bug">
 <div class="drill__bar">
 <span class="drill__tag">drill · найди ошибку</span>
 <button class="drill__start" type="button">Показать разбор</button>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Model</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dense</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">((</span><span class="mi">784</span><span class="p">,))</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">784</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"latent"</span><span class="p">)(</span><span class="n">inp</span><span class="p">)</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">784</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">)(</span><span class="n">z</span><span class="p">)</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">ae</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">ae</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">"mse"</span><span class="p">)</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">ae</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">encoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Model</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dense</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">inp</span> <span class="o">=</span> <span class="n">Input</span><span class="p">((</span><span class="mi">784</span><span class="p">,))</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">z</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">784</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"latent"</span><span class="p">)(</span><span class="n">inp</span><span class="p">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">out</span> <span class="o">=</span> <span class="n">Dense</span><span class="p">(</span><span class="mi">784</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">)(</span><span class="n">z</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">ae</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">ae</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">"mse"</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">ae</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">encoder</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
 </code></pre></div>
 <div class="drill__qs">
 <p>Модель обучается, loss падает почти до нуля, но <code>encoder</code> бесполезен: векторы не отличают цифры. Ошибка одна — в слое <code>latent</code>. Найди её.</p>
@@ -4053,10 +4537,18 @@
 <p><code>Dense(784, name="latent")</code> — размерность горлышка равна входу, сжатия нет. Сеть выучивает почти тождественное отображение: 784 → 784 → 784, и «представление» — это сам вход. Нужно <code>Dense(32, ...)</code> (или 16, 64 — заметно меньше 784). Проверка: <code>encoder.output_shape</code> должен быть <code>(None, 32)</code>, а не <code>(None, 784)</code>; loss при этом вырастет — это нормально, зато вектор станет осмысленным.</p>
 </details>
 </div>
+<p><strong>Что будет, если:</strong></p>
+<ul>
+<li>поставить <code>Dense(392)</code> — сжатие вдвое, loss низкий, но представление всё ещё близко к входу;</li>
+<li>убрать <code>name="latent"</code> — модель соберётся, но слой придётся искать по индексу;</li>
+<li>добавить <code>activation="sigmoid"</code> на латент — половина координат упрётся в 0/1, информация потеряется;</li>
+<li>обучить дольше — тождество станет ещё точнее, а пользы не прибавится;</li>
+<li>сравнить <code>encoder.predict</code> на двух разных цифрах — векторы будут почти одинаковыми, это и есть симптом.</li>
+</ul>
 </section>
-<section class="mission-step" data-step="5">
-<p><span class="mission-label">Шаг 5 · напиши с нуля · 15 минут</span></p>
-<h2 id="_5">Перенеси в свой разбор<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="7">
+<p><span class="mission-label">Шаг 7 · напиши и ответь · 20 минут</span></p>
+<h2 id="_7">Напиши с нуля и ответь Берганту<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <div class="drill drill--write" data-kind="write" data-seconds="900">
 <div class="drill__bar">
 <span class="drill__tag">drill · напиши с нуля · 15 минут</span>
@@ -4093,25 +4585,42 @@ out = Conv2DTranspose(1, 3, strides=2, padding="same",
 ae = Model(inp, out)
 encoder = Model(inp, z)
 </code></pre>
-<p>Чек-лист: два down-слоя дают 7×7, два up-слоя возвращают 28×28; <code>Reshape</code> стоит между плотным и свёрточным блоками; латент 32, а не 1568; выходной слой с сигмоидой, потому что пиксели в [0, 1]; loss — `mse` или `binary_crossentropy`; энкодер — отдельная модель до <code>z</code>.</p>
+<p>Чек-лист: два down-слоя дают 7×7, два up-слоя возвращают 28×28; <code>Reshape</code> стоит между плотным и свёрточным блоками; латент 32, а не 1568; выходной слой с сигмоидой, потому что пиксели в [0, 1]; loss — <code>mse</code> или <code>binary_crossentropy</code>; энкодер — отдельная модель до <code>z</code>.</p>
 </details>
 </div>
-</section>
-<section class="mission-step" data-step="6">
-<p><span class="mission-label">Шаг 6 · собери половину · 10 минут</span></p>
-<h2 id="_6">Собери половину<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p>Сделай половину задачи из шага 5: выпиши план и первые строки кода, не открывая эталон. Затем запиши, где остановился и что вызывает сомнение.</p>
-<textarea data-save="ai-13-half" placeholder="План, первые строки, где остановился" rows="5"></textarea>
-</section>
-<section class="mission-step" data-step="7">
-<p><span class="mission-label">Шаг 7 · что сдать · 5 минут</span></p>
-<h2 id="_7">Что сдать<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="71">7.1. Вопросы, которые он задаст<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
+<p><strong>1. Почему <code>fit</code> получает <code>X_train</code> дважды?</strong>
+Первый аргумент — входы, второй — целевые значения. У автоэнкодера цель равна входу: сеть учится восстанавливать то, что подали. Это определение, а не опечатка. Метки не нужны, поэтому обучение называют «без учителя», хотя формально loss считается с учителем на самом себе.</p>
+<p><strong>2. Что такое бутылочное горлышко и почему оно важно?</strong>
+Это слой с размерностью намного меньше входа: 784 → 32. Через него проходит вся информация, и сеть вынуждена выбрать, что сохранить. Без узкого места она может выучить тождественное отображение: loss ноль, представление бесполезно. Горлышко и создаёт давление отбора признаков.</p>
+<p><strong>3. Почему на латенте <code>relu</code>, а на выходе <code>sigmoid</code>?</strong>
+Латент — внутреннее представление, оно не обязано быть в [0, 1]; <code>relu</code> оставляет положительные компоненты и не насыщается. Выход — пиксели, нормированные в [0, 1], поэтому нужна сигмоида. Если поставить сигмоиду на латент, половина координат упрётся в границы и информация потеряется.</p>
+<p><strong>4. Почему loss <code>mse</code>, а не <code>categorical_crossentropy</code>?</strong>
+<code>mse</code> — средний квадрат разности между входом и реконструкцией, это регрессия по 784 числам. <code>categorical_crossentropy</code> нужна для распределения по классам, а здесь классов нет. Для пикселей в [0, 1] допустима и <code>binary_crossentropy</code>, но это другая шкала.</p>
+<p><strong>5. Что вернёт <code>encoder.predict(X_test[:1])</code>?</strong>
+Вектор из 32 чисел — сжатое представление одной картинки. Это не реконструкция и не метка класса. <code>X_test[:1]</code> — срез, сохраняющий размерность батча <code>(1, 784)</code>; без среза <code>X_test[0]</code> была бы форма <code>(784,)</code>, и <code>predict</code> мог бы воспринять её как один объект, но лучше всегда подавать батч.</p>
+<p><strong>6. Что будет, если латент равен 784?</strong>
+Горлышко исчезнет: 784 → 784 → 784. Сеть выучит почти тождественное отображение, <code>loss</code> упадёт почти до нуля, а <code>encoder</code> будет возвращать сам вход. Для сжатия и поиска аномалий такой вектор бесполезен. Проверка — <code>encoder.output_shape</code>, там должно быть <code>(None, 32)</code>.</p>
+<p><strong>7. Чем автоэнкодер отличается от <abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr>?</strong>
+<abbr title="Principal Component Analysis — метод главных компонент">PCA</abbr> ищет линейную проекцию на подпространство и решает задачу аналитически. Автоэнкодер — нелинейное сжатие, выученное градиентным спуском; он может выучить более сложные многообразия. Плата — обучение, гиперпараметры и отсутствие гарантии ортогональности или независимости компонент.</p>
+<p><strong>8. Чем seq2seq отличается от автоэнкодера?</strong>
+В автоэнкодере вход и выход — один и тот же объект, цель — реконструкция. В seq2seq вход и выход разные: русское предложение на входе, английское на выходе. Loss считается по правильному переводу, а не по восстановлению входа, поэтому нужны пары и обучение с учителем.</p>
+<p><strong>9. Почему в seq2seq градиент течёт через обе сети?</strong>
+Декодер выдаёт выход, loss считается на нём, и градиент по цепному правилу проходит через декодер в состояние, а затем в энкодер. Поэтому энкодер не может выучить представление, удобное только ему: оно должно быть удобно декодеру для правильного перевода. Сети обучаются в тандеме.</p>
+<p><strong>10. Зачем <code>Reshape</code> в свёрточном автоэнкодере?</strong>
+После <code>Flatten</code> и <code>Dense</code> латент — плоский вектор. Свёрточный декодер ждёт тензор <code>(высота, ширина, каналы)</code>, поэтому <code>Dense(7*7*32)</code> разворачивает вектор, а <code>Reshape((7, 7, 32))</code> придаёт ему пространственную форму. Без этого <code>Conv2DTranspose</code> не примет вход.</p>
+<p><strong>11. Как использовать автоэнкодер для поиска аномалий?</strong>
+Обучить его на нормальных объектах, затем подавать новый объект и смотреть ошибку реконструкции. Если ошибка велика, объект не похож на обучающую выборку. Порог выбирают по распределению ошибок на валидации; это обучение без меток, но порог всё равно требует контроля.</p>
+<p><strong>12. Почему автоэнкодер не умеет генерировать новое?</strong>
+Он восстанавливает то, что подали, и его латентное пространство не обязано быть непрерывным или полным. Подав случайный вектор, вы не получите осмысленный объект: декодер обучен только на точках из данных. Генерация из шума — задача GAN, где дискриминатор заставляет генератор покрывать распределение.</p>
 <div class="check-list">
 <ul>
 <li>Автоэнкодер учится на самом себе: вход равен цели, метки не нужны.</li>
 <li>Горлышко должно быть уже входа, иначе сеть выучит тождество и потеряет смысл.</li>
 <li>Скрытое = внутреннее = латентное представление; энкодер можно использовать отдельно.</li>
+<li><code>Model(inp, out)</code> собирает полный граф, <code>Model(inp, z)</code> — только энкодер.</li>
 <li>В seq2seq вход и выход разные, а энкодер и декодер обучаются совместно.</li>
+<li><code>Reshape</code> соединяет плотный и свёрточный миры; <code>Conv2DTranspose</code> увеличивает.</li>
 <li>Автоэнкодер восстанавливает, GAN генерирует новое — это разные задачи.</li>
 </ul>
 </div>
@@ -4123,8 +4632,6 @@ encoder = Model(inp, z)
 <li><strong>С нуля:</strong> собери автоэнкодер для 784-мерного MNIST, обучи, выведи оригинал и реконструкцию рядом, затем построй 2D-проекцию латентов через t-SNE и проверь, группируются ли цифры.</li>
 </ol>
 </div>
-<p><strong>Защита:</strong> объясни каждую строку своего кода и назови проверку.</p>
-<textarea data-save="ai-13-mistake" placeholder="Где я ошибся и как это заметить в следующий раз" rows="4"></textarea>
 </section>
 <div class="mission-controls">
   <button type="button" class="mission-btn mission-btn--ghost" data-prev>Назад</button>

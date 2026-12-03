@@ -1036,3 +1036,207 @@ body.doodle-course-page .md-typeset:has(.mission) {
   font-size: 0.62rem;
   line-height: 1.3;
 }
+
+/* Таблицы разбора: фиксированные колонки, переносы, без обрезания */
+.mission-step table {
+  table-layout: fixed;
+  width: 100%;
+}
+.mission-step th,
+.mission-step td {
+  white-space: normal !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.mission-step td code {
+  white-space: normal !important;
+}
+.mission-step th:nth-child(1),
+.mission-step td:nth-child(1) { width: 24%; }
+.mission-step th:nth-child(2),
+.mission-step td:nth-child(2) { width: 42%; }
+.mission-step th:nth-child(3),
+.mission-step td:nth-child(3) { width: 34%; }
+
+/* Мобильные таблицы: каждая строка — карточка с подписями */
+@media (max-width: 700px) {
+  .mission-step table,
+  .mission-step thead,
+  .mission-step tbody,
+  .mission-step tr,
+  .mission-step th,
+  .mission-step td {
+    display: block;
+    width: 100% !important;
+  }
+  .mission-step thead {
+    display: none;
+  }
+  .mission-step tr {
+    margin: 0 0 0.8rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+  }
+  .mission-step td {
+    padding: 0.25rem 0;
+    border: 0;
+  }
+  .mission-step td:before {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .mission-step td:nth-child(1):before { content: "Строка"; }
+  .mission-step td:nth-child(2):before { content: "Что означает"; }
+  .mission-step td:nth-child(3):before { content: "Если изменить"; }
+}
+
+html,
+body {
+  overflow-x: hidden !important;
+  max-width: 100%;
+}
+
+.mission-step .md-typeset__table {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 700px) {
+  .mission-step table {
+    display: table !important;
+    width: auto !important;
+    min-width: 680px;
+  }
+  .mission-step thead { display: table-header-group !important; }
+  .mission-step tbody { display: table-row-group !important; }
+  .mission-step tr {
+    display: table-row !important;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .mission-step th,
+  .mission-step td {
+    display: table-cell !important;
+    width: auto !important;
+    padding: 0.45rem 0.5rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .mission-step td:before { display: none !important; }
+}
+
+@media (max-width: 700px) {
+  .mission-step table {
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: fixed !important;
+  }
+  .mission-step th,
+  .mission-step td {
+    padding: 0.4rem 0.35rem;
+    font-size: 0.68rem;
+  }
+  .mission-step td code {
+    font-size: 0.62rem;
+  }
+}
+
+/* Ни один блок урока не должен расширять страницу: flex/grid-элементы
+   по умолчанию имеют min-width:auto и распираются длинным кодом/таблицей. */
+.mission-layout,
+.mission-main,
+.mission,
+.mission-step {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.mission-step {
+  overflow-x: hidden;
+}
+
+.mission-step pre,
+.mission-step .highlight,
+.mission-step .md-typeset__table {
+  max-width: 100% !important;
+}
+
+@media (max-width: 700px) {
+  .mission-step pre code {
+    white-space: pre-wrap !important;
+    word-break: break-word;
+  }
+}
+
+/* Финальный мобильный вариант таблиц: строка = карточка с подписями */
+@media (max-width: 700px) {
+  .mission-step table,
+  .mission-step thead,
+  .mission-step tbody,
+  .mission-step tr,
+  .mission-step th,
+  .mission-step td {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .mission-step thead { display: none !important; }
+  .mission-step tr {
+    margin: 0 0 0.7rem !important;
+    padding: 0.55rem 0.7rem !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: var(--radius-sm) !important;
+    background: var(--card) !important;
+  }
+  .mission-step td {
+    padding: 0.2rem 0 !important;
+    border: 0 !important;
+  }
+  .mission-step td:before {
+    display: block !important;
+    margin-bottom: 0.1rem;
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .mission-step td:nth-child(1):before { content: "Строка"; }
+  .mission-step td:nth-child(2):before { content: "Что означает"; }
+  .mission-step td:nth-child(3):before { content: "Если изменить"; }
+}
+
+/* Подписи в мобильных карточках — только для таблиц шагов 3 и 4 */
+.mission-step[data-step="3"] td:before,
+.mission-step[data-step="4"] td:before {
+  display: block !important;
+  margin-bottom: 0.1rem;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.mission-step[data-step="3"] td:nth-child(1):before { content: "Строка"; }
+.mission-step[data-step="3"] td:nth-child(2):before { content: "Что означает"; }
+.mission-step[data-step="3"] td:nth-child(3):before { content: "Если изменить"; }
+
+.mission-step[data-step="4"] td:nth-child(1):before { content: "Токен"; }
+.mission-step[data-step="4"] td:nth-child(2):before { content: "Что это"; }
+.mission-step[data-step="4"] td:nth-child(3):before { content: "Что означает"; }
+.mission-step[data-step="4"] td:nth-child(4):before { content: "Если изменить"; }
+
+.mission-step:not([data-step="3"]):not([data-step="4"]) td:before {
+  display: none !important;
+}

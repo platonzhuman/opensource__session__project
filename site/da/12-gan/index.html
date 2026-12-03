@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Как две сети играют друг против друга, зачем замораживают дискриминатор, почему идеал — ошибка 50% и где ловить равновесие Нэша.">
+        <meta name="description" content="Две сети играют друг против друга, зачем замораживают дискриминатор, почему идеал — ошибка 50% и где ловить равновесие Нэша.">
       
       
       
@@ -1508,18 +1508,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#gan" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        GAN
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="GAN">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1529,8 +1517,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1540,42 +1528,131 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Почему нет «просто минимума»
+        3. Два шага, две метки
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#4-50-50" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Равновесие Нэша: 50 на 50
+        4. Почему нет «просто минимума»
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#5-wgan" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#5-50-50" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. WGAN и как это делают сейчас
+        5. Равновесие Нэша: 50 на 50
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
+  <a href="#6-wgan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. WGAN и как это делают сейчас
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Две сети
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Шаг обучения
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Аргументы и токены API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -1584,45 +1661,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Перенеси в свой разбор
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        Напиши с нуля и ответь Берганту
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3774,18 +3841,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#gan" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        GAN
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="GAN">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3795,8 +3850,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3806,42 +3861,131 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Почему нет «просто минимума»
+        3. Два шага, две метки
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#4-50-50" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Равновесие Нэша: 50 на 50
+        4. Почему нет «просто минимума»
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#5-wgan" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#5-50-50" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. WGAN и как это делают сейчас
+        5. Равновесие Нэша: 50 на 50
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
+  <a href="#6-wgan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. WGAN и как это делают сейчас
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Две сети
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Шаг обучения
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Аргументы и токены API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -3850,45 +3994,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Перенеси в свой разбор
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        Напиши с нуля и ответь Берганту
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3919,6 +4053,8 @@
 
 
 
+  <h1>GAN</h1>
+
 <div class="mission" data-hint-default="Сначала попытка. Потом проверка. Решение — после третьей попытки." data-mission="da-12" data-review="1,3,7,14,30" data-review-url="../../review/" data-skills="da" data-strict="1" data-subtopic="da-12" data-title="GAN">
 <div class="mission-top">
   <span class="mission-kicker">Анализ данных · GAN · 7 шагов</span>
@@ -3929,12 +4065,12 @@
 <p><span class="mission-label">Шаг 1 · зачем · 3 минуты</span></p>
 <h2 id="_1">Зачем это<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="lesson-lead">
-<p>GAN — тема, где две сети учатся друг против друга: генератору показывают только шум, а качество определяет вторая сеть, которая сама ошибается. На экзамене спрашивают цикл обучения: кто на этом шаге обновляется, кто заморожен и почему. И отдельно — где остановиться: у этой игры нет минимума лосса, есть равновесие.</p>
+<p>GAN — тема, где две сети учатся друг против друга: генератору показывают только шум, а качество определяет вторая сеть, которая сама ошибается. На экзамене спрашивают цикл обучения: кто на этом шаге обновляется, чьи веса стоят в <code>gradient</code>, почему метка для фейка — единица. И отдельно — где остановиться: у этой игры нет минимума лосса, есть равновесие.</p>
 </div>
 <div class="exam-box">
 <p><strong>Что спрашивают на экзамене</strong></p>
 <ul>
-<li>«Что делает этот код?» — два <code>GradientTape</code>, два оптимизатора: какой шаг чей.</li>
+<li>«Что делает этот код?» — два <code>GradientTape</code>, два оптимизатора: какой шаг чей и что означает <code>zip(grads, variables)</code>.</li>
 <li>«Где ошибка?» — дискриминатор не заморожен при обучении генератора, метки перепутаны, обучение идёт вечно.</li>
 <li>«Напиши» — мини-GAN на двумерных точках или на картинках 8×8 с чек-листом качества.</li>
 </ul>
@@ -3943,19 +4079,18 @@
 <section class="mission-step" data-step="2">
 <p><span class="mission-label">Шаг 2 · теория · 12 минут</span></p>
 <h2 id="_2">Ключевые идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h1 id="gan">GAN<a class="headerlink" href="#gan" title="Permanent link">&para;</a></h1>
 <h2 id="1">1. Игра, а не регрессия<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>У нас две сети с противоположными целями.</p>
 <ul>
 <li><strong>Генератор</strong> <code>G(z)</code> получает шум и выдаёт объект: картинку, точку, что угодно.</li>
 <li><strong>Дискриминатор</strong> <code>D(x)</code> получает объект и говорит, настоящий он или поддельный.</li>
 </ul>
-<p>Генератор хочет, чтобы <code>D</code> ошибался. Дискриминатор хочет ошибаться как можно меньше. Обучение — это цикл, в котором по очереди улучшают то одного, то другого.</p>
+<p>Генератор хочет, чтобы <code>D</code> ошибался. Дискриминатор хочет ошибаться как можно меньше. Обучение — цикл, в котором по очереди улучшают то одного, то другого.</p>
 <div class="callout callout--warn">
 <p><strong>Пометка об источнике.</strong> В записях по анализу данных разобрана только остановка GAN и равновесие Нэша; сам цикл обучения собирался на курсе по ИИ. Код ниже — канонический, в стиле преподавателя (Keras, <code>GradientTape</code>), а не дословно из этой пары.</p>
 </div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">layers</span><span class="p">,</span> <span class="n">Model</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">layers</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_generator</span><span class="p">(</span><span class="n">latent</span><span class="o">=</span><span class="mi">16</span><span class="p">):</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">return</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">Sequential</span><span class="p">([</span>
@@ -3973,9 +4108,11 @@
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="p">])</span>
 </code></pre></div>
-<p>Обрати внимание на выход дискриминатора: одно число без активации. Это логит, а не вероятность — сигмоиду добавляет функция потерь. Выход генератора — <code>sigmoid</code>, потому что картинки 8×8 приведены к <code>[0, 1]</code>.</p>
+<p>Обрати внимание на выход дискриминатора: одно число без активации. Это логит, а не вероятность — сигмоиду добавляет функция потерь. Выход генератора — <code>sigmoid</code>, потому что картинки 8×8 приведены к отрезку от нуля до единицы.</p>
 <h2 id="2">2. Заморозка: главная ошибка новичка<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p>Обе сети обучаются по очереди, и на каждом шаге обновляется только одна. Если обновлять обе сразу, дискриминатор просто выучит «это всё фейк» и генератор никогда не получит градиент.</p>
+<p>Ключ — второй аргумент <code>gradient</code>: он говорит, <strong>по каким переменным</strong> считать производную. Переменные, которых там нет, не обновятся, даже если участвовали в вычислении.</p>
+<h2 id="3">3. Два шага, две метки<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">cross_entropy</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">BinaryCrossentropy</span><span class="p">(</span><span class="n">from_logits</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">train_step</span><span class="p">(</span><span class="n">real_images</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">latent_dim</span><span class="p">):</span>
@@ -4000,8 +4137,8 @@
 <a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="n">g_grads</span> <span class="o">=</span> <span class="n">g_tape</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">g_loss</span><span class="p">,</span> <span class="n">generator</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">)</span>
 <a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="n">g_optimizer</span><span class="o">.</span><span class="n">apply_gradients</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">g_grads</span><span class="p">,</span> <span class="n">generator</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">))</span>
 </code></pre></div>
-<p>Ключевые места: генератор учится на метке «настоящее» — он хочет обмануть; <code>g_tape.gradient</code> берётся только по <code>generator.trainable_variables</code>, поэтому веса дискриминатора на этом шаге не меняются, хотя он и участвует в вычислении.</p>
-<h2 id="3">3. Почему нет «просто минимума»<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<p>Разбор по смыслу: на шаге дискриминатора настоящие получают метку 1, поддельные — 0; на шаге генератора поддельные получают метку 1, потому что он хочет обмануть. Градиент генератора считается по <code>generator.trainable_variables</code>, поэтому веса дискриминатора на этом шаге не меняются, хотя он и участвует в вычислении.</p>
+<h2 id="4">4. Почему нет «просто минимума»<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p>Обычная сеть минимизирует лосс. Здесь лосс генератора и лосс дискриминатора тянут в разные стороны: улучшение одного ухудшает другого. Поэтому кривые не сходятся вниз, а колеблются.</p>
 <blockquote>
 <p>«Если вы начнете достаточно долго обучать и считать ошибки, вы увидите, что ошибки будут вести себя вот таким образом. Они будут вот так вот осциллировать».</p>
@@ -4011,7 +4148,7 @@
 <p>«Если у нас замечательно натренирован генератор, то у нас ошибка растет. Потому что у нас дискриминатор постоянно ошибается».</p>
 </blockquote>
 <p>Это не баг и не переобучение. Это признак того, что игра ушла в интересную область.</p>
-<h2 id="4-50-50">4. Равновесие Нэша: 50 на 50<a class="headerlink" href="#4-50-50" title="Permanent link">&para;</a></h2>
+<h2 id="5-50-50">5. Равновесие Нэша: 50 на 50<a class="headerlink" href="#5-50-50" title="Permanent link">&para;</a></h2>
 <p>Идеальная точка — когда дискриминатор не может отличить настоящее от поддельного лучше подбрасывания монеты.</p>
 <blockquote>
 <p>«эта точка очень хитрая. Она означает, что и генератор ошибается в половине случаев, и дискриминатор ошибается в половине случаев».</p>
@@ -4023,14 +4160,14 @@
 <p>«вопрос состоит в том, как же остановиться в этой точке. То есть вот эти точки как раз и есть равновесие Nesh».</p>
 <p>«вне зависимости от того, какое изображение получит на вход дискриминатор, он всегда будет делать один и тот же процент ошибок».</p>
 </blockquote>
-<p>Практический вывод: accuracy дискриминатора — не метрика качества генератора. 100% accuracy значит, что генератор плох; 50% значит, что сети сравнялись. Смотреть надо на картинки и на разнообразие выборки.</p>
-<h2 id="5-wgan">5. WGAN и как это делают сейчас<a class="headerlink" href="#5-wgan" title="Permanent link">&para;</a></h2>
-<p>У обычного GAN проблема не только в остановке: лосс ничего не говорит о качестве, а градиенты часто пропадают. Поэтому в ходу Wasserstein GAN.</p>
+<p>Практический вывод: accuracy дискриминатора — не метрика качества генератора. 100 процентов значит, что генератор плох; 50 значит, что сети сравнялись. Смотреть надо на картинки и на разнообразие выборки.</p>
+<h2 id="6-wgan">6. WGAN и как это делают сейчас<a class="headerlink" href="#6-wgan" title="Permanent link">&para;</a></h2>
+<p>У обычного GAN проблема не только в остановке: лосс ничего не говорит о качестве, а градиенты часто пропадают.</p>
 <blockquote>
 <p>«в последнее время используется Вассерштайнка».</p>
 <p>«На этом курсе я про него рассказывать не буду, потому что на TensorFlow вы закликаетесь писать код. Значит, он сделается хорошо на Torch и плохо делается на TensorFlow».</p>
 </blockquote>
-<p>Идея WGAN: дискриминатор перестаёт быть классификатором и становится критиком, который выдаёт число «насколько это похоже на настоящее». Вместо сигмоиды и кросс-энтропии — ограничение на норму градиента (weight clipping или gradient penalty). Лосс тогда коррелирует с качеством, и обучение становится устойчивее. На экзамене достаточно сказать, чем WGAN отличается от обычного GAN и почему на этом курсе его не требуют.</p>
+<p>Идея WGAN: дискриминатор перестаёт быть классификатором и становится критиком, который выдаёт число «насколько это похоже на настоящее». Вместо сигмоиды и кросс-энтропии — ограничение на норму градиента. Лосс тогда коррелирует с качеством, и обучение становится устойчивее. На экзамене достаточно сказать, чем WGAN отличается от обычного GAN и почему на этом курсе его не требуют.</p>
 <p>Остановка на практике — три сигнала:</p>
 <ol>
 <li><strong>Кривые лоссов</strong> осциллируют вокруг стабильного уровня, а не уезжают в ноль у одной из сторон.</li>
@@ -4040,24 +4177,471 @@
 <blockquote>
 <p>«Самое оптимальное, как ни странно, это останавливаться вот здесь».</p>
 </blockquote>
-<p>«Здесь» — это точка, где обе ошибки ещё не разъехались, а картинки уже похожи на данные. Практически: сохранять чекпойнты каждые N шагов и выбирать глазами, а не по последней эпохе.</p>
+<p>«Здесь» — точка, где обе ошибки ещё не разъехались, а картинки уже похожи на данные. Практически: сохранять чекпойнты каждые N шагов и выбирать глазами, а не по последней эпохе.</p>
 </section>
 <section class="mission-step" data-step="3">
-<p><span class="mission-label">Шаг 3 · объясни код · 90 секунд</span></p>
-<h2 id="_3">Проверь модель<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><span class="mission-label">Шаг 3 · код по строкам · 15 минут</span></p>
+<h2 id="_3">Код по строкам<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Две сети и один шаг обучения. На каждый фрагмент — форма, операция, следствие. Строки импорта разобраны один раз, в 3.1.</p>
+<h3 id="31">3.1. Две сети<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_generator</span><span class="p">(</span><span class="n">latent</span><span class="o">=</span><span class="mi">16</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">return</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">Sequential</span><span class="p">([</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">latent</span><span class="p">,)),</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">),</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">8</span> <span class="o">*</span> <span class="mi">8</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">),</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">Reshape</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="p">])</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>def make_generator(latent=16):</code></td>
+<td><code>def</code> — объявление функции; <code>latent=16</code> — параметр со значением по умолчанию; <code>:</code> открывает тело</td>
+<td>Убрать <code>=16</code> — при вызове без аргумента будет <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>return tf.keras.Sequential([...])</code></td>
+<td><code>return</code> — вернуть объект; <code>tf.keras</code> — путь через точку; <code>[...]</code> — список слоёв; <code>()</code> — конструктор</td>
+<td>Вернуть список слоёв без <code>Sequential</code> — у объекта не будет <code>fit</code> и <code>predict</code></td>
+</tr>
+<tr>
+<td><code>layers.Input(shape=(latent,)),</code></td>
+<td>Первый слой описывает форму входа: вектор из <code>latent</code> чисел; запятая в конце — разделитель элементов списка</td>
+<td><code>shape=(latent)</code> — число вместо кортежа, Keras предупредит или упадёт</td>
+</tr>
+<tr>
+<td><code>layers.Dense(64, activation="relu"),</code></td>
+<td><code>64</code> — нейронов; <code>activation="relu"</code> — строкой имя функции</td>
+<td>Без активации слои схлопнутся в одно линейное преобразование</td>
+</tr>
+<tr>
+<td><code>layers.Dense(8 * 8, activation="sigmoid"),</code></td>
+<td><code>8 * 8</code> — 64 выхода, по числу пикселей; <code>sigmoid</code> — значения в отрезке от нуля до единицы</td>
+<td><code>8, 8</code> вместо <code>8 * 8</code> — два аргумента, второй станет <code>activation</code>, будет ошибка</td>
+</tr>
+<tr>
+<td><code>layers.Reshape((8, 8, 1)),</code></td>
+<td><code>(8, 8, 1)</code> — целевая форма: высота, ширина, каналы; двойные скобки, потому что аргумент — кортеж</td>
+<td><code>Reshape(8, 8, 1)</code> — три позиционных аргумента, <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>])</code></td>
+<td><code>]</code> закрывает список слоёв, <code>)</code> закрывает <code>Sequential</code>; порядок закрытия обратен порядку открытия</td>
+<td>Перепутать порядок — <code>SyntaxError</code></td>
+</tr>
+</tbody>
+</table>
+<p>Дискриминатор устроен зеркально:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_discriminator</span><span class="p">():</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">return</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">Sequential</span><span class="p">([</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">Flatten</span><span class="p">(),</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">),</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="p">])</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>def make_discriminator():</code></td>
+<td>Пустые скобки: у функции нет параметров, всё задано внутри</td>
+<td>Добавить параметр без значения по умолчанию — вызов <code>make_discriminator()</code> сломается</td>
+</tr>
+<tr>
+<td><code>layers.Input(shape=(8, 8, 1)),</code></td>
+<td>Форма картинки: высота 8, ширина 8, один канал</td>
+<td><code>(64,)</code> — вектор вместо картинки, <code>Flatten</code> станет бесполезен</td>
+</tr>
+<tr>
+<td><code>layers.Flatten(),</code></td>
+<td>Разворачивает <code>(8, 8, 1)</code> в вектор из 64 чисел</td>
+<td>Убрать — <code>Dense</code> получит четырёхмерный тензор и упадёт</td>
+</tr>
+<tr>
+<td><code>layers.Dense(64, activation="relu"),</code></td>
+<td>Скрытый слой на 64 нейрона с нелинейностью</td>
+<td><code>Dense(64)</code> без активации — два линейных слоя схлопнутся в один</td>
+</tr>
+<tr>
+<td><code>layers.Dense(1),</code></td>
+<td>Один выход, по умолчанию <code>activation="linear"</code> — логит</td>
+<td><code>Dense(1, activation="sigmoid")</code> — вероятность, и <code>from_logits=True</code> применит сигмоиду второй раз</td>
+</tr>
+</tbody>
+</table>
+<p>Активации на выходе нет намеренно: её добавит <code>BinaryCrossentropy(from_logits=True)</code>.</p>
+<h3 id="32">3.2. Шаг обучения<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">d_optimizer</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">optimizers</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">g_optimizer</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">optimizers</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">)</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">cross_entropy</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">BinaryCrossentropy</span><span class="p">(</span><span class="n">from_logits</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">train_step</span><span class="p">(</span><span class="n">real_images</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">latent_dim</span><span class="p">):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">noise</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">((</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">latent_dim</span><span class="p">))</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">GradientTape</span><span class="p">()</span> <span class="k">as</span> <span class="n">d_tape</span><span class="p">:</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="n">fake_images</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="n">real_logits</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">real_images</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="n">fake_logits</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">fake_images</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="n">d_loss</span> <span class="o">=</span> <span class="p">(</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">real_logits</span><span class="p">),</span> <span class="n">real_logits</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>                  <span class="o">+</span> <span class="n">cross_entropy</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">fake_logits</span><span class="p">),</span> <span class="n">fake_logits</span><span class="p">))</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="n">d_grads</span> <span class="o">=</span> <span class="n">d_tape</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">d_loss</span><span class="p">,</span> <span class="n">discriminator</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">)</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="n">d_optimizer</span><span class="o">.</span><span class="n">apply_gradients</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">d_grads</span><span class="p">,</span> <span class="n">discriminator</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">))</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="n">noise</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">((</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">latent_dim</span><span class="p">))</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">GradientTape</span><span class="p">()</span> <span class="k">as</span> <span class="n">g_tape</span><span class="p">:</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>        <span class="n">fake_images</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>        <span class="n">fake_logits</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">fake_images</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>        <span class="n">g_loss</span> <span class="o">=</span> <span class="n">cross_entropy</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">fake_logits</span><span class="p">),</span> <span class="n">fake_logits</span><span class="p">)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>    <span class="n">g_grads</span> <span class="o">=</span> <span class="n">g_tape</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">g_loss</span><span class="p">,</span> <span class="n">generator</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">)</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>    <span class="n">g_optimizer</span><span class="o">.</span><span class="n">apply_gradients</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">g_grads</span><span class="p">,</span> <span class="n">generator</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">))</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d_optimizer = tf.keras.optimizers.Adam(1e-4)</code></td>
+<td>Отдельный оптимизатор для дискриминатора; <code>1e-4</code> — шаг в экспоненциальной записи</td>
+<td>Один общий оптимизатор на две сети — обновления перепутаются</td>
+</tr>
+<tr>
+<td><code>cross_entropy = tf.keras.losses.BinaryCrossentropy(from_logits=True)</code></td>
+<td>Объект функции потерь; <code>from_logits=True</code> — «на входе логиты, сигмоиду применю сам»</td>
+<td><code>from_logits=False</code> — лосс применит сигмоиду второй раз, градиенты испортятся</td>
+</tr>
+<tr>
+<td><code>def train_step(real_images, batch_size, latent_dim):</code></td>
+<td>Три параметра: пачка настоящих картинок, размер пачки, размерность шума</td>
+<td>Передать <code>batch_size</code> как <code>real_images.shape[0]</code> — то же самое, но лишняя связь</td>
+</tr>
+<tr>
+<td><code>noise = tf.random.normal((batch_size, latent_dim))</code></td>
+<td><code>random.normal</code> — гауссов шум; кортеж задаёт форму матрицы</td>
+<td><code>(latent_dim, batch_size)</code> — форма перевёрнута, генератор получит не то</td>
+</tr>
+<tr>
+<td><code>with tf.GradientTape() as d_tape:</code></td>
+<td><code>with</code> — контекстный менеджер; <code>as d_tape</code> — имя ленты; <code>:</code> открывает блок, тело — с отступом</td>
+<td>Убрать <code>with</code> — лента не запишет операции, <code>gradient</code> вернёт <code>None</code></td>
+</tr>
+<tr>
+<td><code>fake_images = generator(noise, training=True)</code></td>
+<td>Вызов модели как функции; <code>training=True</code> — режим обучения для dropout и batch-norm</td>
+<td><code>training=False</code> — поведение слоёв будет как на инференсе, градиенты другие</td>
+</tr>
+<tr>
+<td><code>real_logits = discriminator(real_images, training=True)</code></td>
+<td>Логиты для настоящих; имя <code>logits</code> напоминает, что сигмоиды ещё нет</td>
+<td>Назвать <code>probs</code> и потом подать в sigmoid — двойная сигмоида</td>
+</tr>
+<tr>
+<td><code>d_loss = (cross_entropy(...) + cross_entropy(...))</code></td>
+<td>Круглые скобки группируют сумму двух лоссов; перенос строки внутри скобок разрешён</td>
+<td>Убрать внешние скобки — перенос строки оборвёт выражение</td>
+</tr>
+<tr>
+<td><code>tf.ones_like(real_logits)</code></td>
+<td>Массив единиц той же формы, что логиты: «всё настоящее»</td>
+<td><code>tf.ones(1)</code> — одна метка на пачку, broadcasting сделает не то</td>
+</tr>
+<tr>
+<td><code>tf.zeros_like(fake_logits)</code></td>
+<td>Массив нулей: «всё поддельное»</td>
+<td>Перепутать с <code>ones_like</code> — дискриминатор будет считать фейк настоящим</td>
+</tr>
+<tr>
+<td><code>d_tape.gradient(d_loss, discriminator.trainable_variables)</code></td>
+<td>Производная <code>d_loss</code> по <strong>списку</strong> переменных дискриминатора; возвращает список градиентов</td>
+<td>Взять <code>generator.trainable_variables</code> — обновишь генератор по чужой цели</td>
+</tr>
+<tr>
+<td><code>d_optimizer.apply_gradients(zip(d_grads, ...))</code></td>
+<td><code>zip</code> склеивает градиент с его переменной в пары; оптимизатор применяет</td>
+<td>Передать только <code>d_grads</code> — <code>TypeError</code>: нужны пары</td>
+</tr>
+<tr>
+<td><code>noise = tf.random.normal(...)</code> (второй раз)</td>
+<td>Новая порция шума для шага генератора; старый <code>noise</code> уже не годится</td>
+<td>Переиспользовать тот же шум — генератор будет учиться на одной и той же выборке</td>
+</tr>
+<tr>
+<td><code>with tf.GradientTape() as g_tape:</code></td>
+<td>Вторая, независимая лента: своя цель, свои переменные</td>
+<td>Писать оба лосса в одну ленту — <code>gradient</code> вернёт не то</td>
+</tr>
+<tr>
+<td><code>g_loss = cross_entropy(tf.ones_like(fake_logits), fake_logits)</code></td>
+<td>Метка «настоящее» для подделки: генератор хочет обмануть</td>
+<td><code>zeros_like</code> — генератор будет учиться делать явный фейк</td>
+</tr>
+<tr>
+<td><code>g_tape.gradient(g_loss, generator.trainable_variables)</code></td>
+<td>Производная только по весам генератора, дискриминатор заморожен неявно</td>
+<td>Взять переменные дискриминатора — начнёшь учить судью ошибаться</td>
+</tr>
+</tbody>
+</table>
+<p>Второй блок повторяет первый с двумя отличиями: новая порция шума и <code>g_loss</code> по метке «настоящее». Обрати внимание, что <code>apply_gradients</code> вызывается <strong>сразу после</strong> <code>gradient</code>, а не в конце функции: если дождаться конца, лента будет уже не та.</p>
+<div class="callout callout--rule">
+<p><strong>Правило ответа.</strong> Про <code>g_tape.gradient(g_loss, generator.trainable_variables)</code> говори так: «считаем производную только по весам генератора; дискриминатор участвует в прямом проходе, но его веса в списке нет, поэтому не обновятся».</p>
+</div>
+</section>
+<section class="mission-step" data-step="4">
+<p><span class="mission-label">Шаг 4 · символы и аргументы · 12 минут</span></p>
+<h2 id="_4">Символы и аргументы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="41-python">4.1. Символы Python в этом коде<a class="headerlink" href="#41-python" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Символ</th>
+<th>Значение</th>
+<th>Пример</th>
+<th>Ошибка, если перепутать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>присваивание и именованный аргумент</td>
+<td><code>latent=16</code>, <code>d_grads = ...</code></td>
+<td><code>==</code> — сравнение, переменная не создастся</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>открывает блок</td>
+<td><code>def train_step(...):</code>, <code>with ...:</code></td>
+<td>без <code>:</code> — <code>SyntaxError</code></td>
+</tr>
+<tr>
+<td>отступ</td>
+<td>тело блока</td>
+<td>четыре пробела под <code>with</code></td>
+<td>смешать табы и пробелы — <code>TabError</code></td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>разделитель</td>
+<td><code>Dense(64, activation="relu")</code></td>
+<td>пропуск — аргументы склеятся</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>атрибут или метод</td>
+<td><code>tf.keras.losses</code></td>
+<td><code>tf keras</code> — синтаксическая ошибка</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>вызов</td>
+<td><code>generator(noise, training=True)</code></td>
+<td>модель без вызова не выполнит прямой проход</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>список слоёв</td>
+<td><code>Sequential([...])</code></td>
+<td>передать слои по одному — <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>часть имени</td>
+<td><code>fake_logits</code>, <code>d_tape</code></td>
+<td>ждать смысла от <code>_</code> — нет</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>комментарий</td>
+<td><code># шаг дискриминатора</code></td>
+<td>код после <code>#</code> не выполнится</td>
+</tr>
+<tr>
+<td><code>"</code> / <code>'</code></td>
+<td>строка</td>
+<td><code>activation="relu"</code></td>
+<td><code>activation=relu</code> — <code>NameError</code></td>
+</tr>
+<tr>
+<td><code>8 * 8</code></td>
+<td>арифметика в аргументе</td>
+<td><code>Dense(8 * 8, ...)</code></td>
+<td><code>8, 8</code> — два аргумента вместо одного числа</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-api">4.2. Аргументы и токены API<a class="headerlink" href="#42-api" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Токен</th>
+<th>Что это</th>
+<th>Что означает</th>
+<th>Что будет, если</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tf.keras.Sequential</code></td>
+<td>модель-конвейер</td>
+<td>слои идут друг за другом</td>
+<td>промежуточный выход не достать — нужен functional API</td>
+</tr>
+<tr>
+<td><code>layers.Input</code></td>
+<td>описание входа</td>
+<td>форма одного объекта без батча</td>
+<td><code>(8, 8)</code> вместо <code>(8, 8, 1)</code> — канал потерян</td>
+</tr>
+<tr>
+<td><code>layers.Dense</code></td>
+<td>полносвязный слой</td>
+<td>нейроны, активация</td>
+<td>без активации — линейное сжатие</td>
+</tr>
+<tr>
+<td><code>layers.Reshape</code></td>
+<td>смена формы</td>
+<td><code>(8, 8, 1)</code> для картинки</td>
+<td>без него свёрточные слои не примут вектор</td>
+</tr>
+<tr>
+<td><code>layers.Flatten</code></td>
+<td>выпрямление</td>
+<td>картинка в вектор</td>
+<td>без него <code>Dense</code> упадёт на четырёх измерениях</td>
+</tr>
+<tr>
+<td><code>latent</code></td>
+<td>размерность шума</td>
+<td>сколько чисел на входе генератора</td>
+<td><code>1</code> — слишком мало, <code>512</code> — медленно</td>
+</tr>
+<tr>
+<td><code>from_logits=True</code></td>
+<td>режим лосса</td>
+<td>сигмоида внутри лосса, на выходе логиты</td>
+<td><code>False</code> при логитах — двойная сигмоида</td>
+</tr>
+<tr>
+<td><code>BinaryCrossentropy</code></td>
+<td>бинарная кросс-энтропия</td>
+<td>лосс для «настоящее или фейк»</td>
+<td><code>mse</code> — слабые градиенты для классификации</td>
+</tr>
+<tr>
+<td><code>tf.random.normal</code></td>
+<td>гауссов шум</td>
+<td>среднее 0, <abbr title="Среднеквадратичное отклонение">СКО</abbr> 1, заданная форма</td>
+<td><code>random.uniform</code> — тоже работает, но канон гауссов</td>
+</tr>
+<tr>
+<td><code>GradientTape</code></td>
+<td>запись операций</td>
+<td>лента для автоматического дифференцирования</td>
+<td>вне <code>with</code> лента пуста, <code>gradient</code> даёт <code>None</code></td>
+</tr>
+<tr>
+<td><code>.gradient(target, sources)</code></td>
+<td>производная</td>
+<td>по каким переменным считать</td>
+<td>указать чужие переменные — обновишь не ту сеть</td>
+</tr>
+<tr>
+<td><code>apply_gradients</code></td>
+<td>шаг оптимизатора</td>
+<td>принимает пары «градиент, переменная»</td>
+<td>один список — <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>zip</code></td>
+<td>склейка</td>
+<td>пары из двух списков одинаковой длины</td>
+<td>списки разной длины — пары обрежутся молча</td>
+</tr>
+<tr>
+<td><code>trainable_variables</code></td>
+<td>список весов</td>
+<td>все обучаемые переменные модели</td>
+<td><code>variables</code> — вместе с необучаемыми, оптимизатор запутается</td>
+</tr>
+<tr>
+<td><code>training=True</code></td>
+<td>режим</td>
+<td>включает dropout и обновление batch-norm</td>
+<td><code>False</code> — поведение как на инференсе</td>
+</tr>
+<tr>
+<td><code>tf.ones_like</code></td>
+<td>метки</td>
+<td>единицы нужной формы</td>
+<td><code>tf.ones</code> без формы — не тот размер</td>
+</tr>
+<tr>
+<td><code>tf.zeros_like</code></td>
+<td>метки</td>
+<td>нули нужной формы</td>
+<td>перепутать с единицами — метки наоборот</td>
+</tr>
+<tr>
+<td><code>discriminator.trainable</code></td>
+<td>флаг</td>
+<td>можно ли обучать веса</td>
+<td><code>True</code> перед <code>compile</code> — заморозка не сработает</td>
+</tr>
+<tr>
+<td><code>compile</code></td>
+<td>настройка</td>
+<td>лосс и оптимизатор для <code>train_on_batch</code></td>
+<td>менять <code>trainable</code> после <code>compile</code> — флаг не подхватится</td>
+</tr>
+<tr>
+<td><code>train_on_batch</code></td>
+<td>один шаг</td>
+<td>один батч, один апдейт</td>
+<td>вызывать в цикле без перемешивания — порядок влияет</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--warn">
+<p><strong>Частая ловушка на экзамене.</strong> Спросят: «Почему на шаге дискриминатора градиент не течёт в генератор, хотя <code>generator(noise)</code> внутри ленты?» Ответ: течёт, но мы его не применяем — в <code>gradient</code> перечислены только переменные дискриминатора. Генератор получит свой градиент на следующем шаге, со своей лентой.</p>
+</div>
+</section>
+<section class="mission-step" data-step="5">
+<p><span class="mission-label">Шаг 5 · объясни код · 90 секунд</span></p>
+<h2 id="_5">Проверь модель<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <div class="drill" data-kind="explain" data-seconds="90">
 <div class="drill__bar">
 <span class="drill__tag">drill · объясни за 90 секунд</span>
 <button class="drill__start" type="button">Старт</button>
 <span class="drill__timer">01:30</span>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">GradientTape</span><span class="p">()</span> <span class="k">as</span> <span class="n">g_tape</span><span class="p">:</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">fake</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">logits</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">fake</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">g_loss</span> <span class="o">=</span> <span class="n">cross_entropy</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">logits</span><span class="p">),</span> <span class="n">logits</span><span class="p">)</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">g_grads</span> <span class="o">=</span> <span class="n">g_tape</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">g_loss</span><span class="p">,</span> <span class="n">generator</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">)</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">g_optimizer</span><span class="o">.</span><span class="n">apply_gradients</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">g_grads</span><span class="p">,</span> <span class="n">generator</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">GradientTape</span><span class="p">()</span> <span class="k">as</span> <span class="n">g_tape</span><span class="p">:</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">fake</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">logits</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">fake</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">g_loss</span> <span class="o">=</span> <span class="n">cross_entropy</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">logits</span><span class="p">),</span> <span class="n">logits</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">g_grads</span> <span class="o">=</span> <span class="n">g_tape</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">g_loss</span><span class="p">,</span> <span class="n">generator</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">g_optimizer</span><span class="o">.</span><span class="n">apply_gradients</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">g_grads</span><span class="p">,</span> <span class="n">generator</span><span class="o">.</span><span class="n">trainable_variables</span><span class="p">))</span>
 </code></pre></div>
 <div class="drill__qs">
 <ol>
@@ -4069,24 +4653,24 @@
 </div>
 <details class="drill__answer">
 <summary>Разбор</summary>
-<p>Генератор хочет, чтобы дискриминатор считал подделку настоящей, поэтому целевая метка — 1. Обновляются только веса генератора. Если взять градиент по весам дискриминатора, мы начнём учить его ошибаться — игра развалится. <code>training=True</code> включает режим обучения (dropout, batch-norm), без него поведение слоёв будет не тем, что при обычном вызове.</p>
+<p>Генератор хочет, чтобы дискриминатор считал подделку настоящей, поэтому целевая метка — 1. Обновляются только веса генератора: они перечислены вторым аргументом <code>gradient</code> и в <code>zip</code>. Если взять градиент по весам дискриминатора, мы начнём учить его ошибаться — игра развалится. <code>training=True</code> включает режим обучения: dropout и batch-norm ведут себя так, как при тренировке, а не при инференсе.</p>
 </details>
 </div>
 </section>
-<section class="mission-step" data-step="4">
-<p><span class="mission-label">Шаг 4 · найди и почини · 5 минут</span></p>
-<h2 id="_4">Посчитай и почини<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="6">
+<p><span class="mission-label">Шаг 6 · найди и почини · 5 минут</span></p>
+<h2 id="_6">Найди и почини<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <div class="drill drill--bug" data-kind="bug">
 <div class="drill__bar">
 <span class="drill__tag">drill · найди ошибку</span>
 <button class="drill__start" type="button">Показать разбор</button>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">discriminator</span><span class="o">.</span><span class="n">trainable</span> <span class="o">=</span> <span class="kc">True</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">combined</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">g_input</span><span class="p">,</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">generator</span><span class="p">(</span><span class="n">g_input</span><span class="p">)))</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">combined</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">loss</span><span class="o">=</span><span class="s2">"binary_crossentropy"</span><span class="p">,</span> <span class="n">optimizer</span><span class="o">=</span><span class="n">opt</span><span class="p">)</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5000</span><span class="p">):</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">combined</span><span class="o">.</span><span class="n">train_on_batch</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">batch</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">discriminator</span><span class="o">.</span><span class="n">trainable</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">combined</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">g_input</span><span class="p">,</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">generator</span><span class="p">(</span><span class="n">g_input</span><span class="p">)))</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">combined</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">loss</span><span class="o">=</span><span class="s2">"binary_crossentropy"</span><span class="p">,</span> <span class="n">optimizer</span><span class="o">=</span><span class="n">opt</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5000</span><span class="p">):</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">combined</span><span class="o">.</span><span class="n">train_on_batch</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">batch</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
 </code></pre></div>
 <div class="drill__qs">
 <p>Генератор обучается, лосс падает, но выборки получаются одинаковые и невзрачные. Одна ошибка — найди её и назови строку, которую надо поменять.</p>
@@ -4096,10 +4680,17 @@
 <p><code>discriminator.trainable = True</code>. В комбинированной модели обучаются <strong>все</strong> веса, поэтому на каждом шаге дискриминатор тоже учится — причём учится говорить «настоящее» на любой вход, ведь целевая метка везде 1. Генератор получает градиент от подкупленного судьи и вырождается в одну и ту же картинку. Правильно: перед сборкой <code>combined</code> поставить <code>discriminator.trainable = False</code>, а перед отдельным шагом обучения дискриминатора вернуть <code>True</code>. Важно: флаг надо ставить <em>до</em> <code>compile</code>, иначе он не подхватится.</p>
 </details>
 </div>
+<p><strong>Что будет, если:</strong></p>
+<ol>
+<li>Поставить <code>trainable=False</code> после <code>compile</code> — флаг не попадёт в граф, дискриминатор продолжит обучаться вместе с генератором.</li>
+<li>Оставить <code>trainable=True</code>, но подавать метки <code>zeros</code> — генератор будет учиться выдавать то, что дискриминатор считает фейком, то есть шум.</li>
+<li>Убрать отдельный шаг дискриминатора — судья перестанет различать, генератор будет улучшаться против случайного сигнала.</li>
+<li>Обучать 5000 шагов без сохранения чекпойнтов — к концу выборка выродится, а лучший шаг окажется в середине.</li>
+</ol>
 </section>
-<section class="mission-step" data-step="5">
-<p><span class="mission-label">Шаг 5 · напиши с нуля · 15 минут</span></p>
-<h2 id="_5">Перенеси в свой разбор<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="7">
+<p><span class="mission-label">Шаг 7 · напиши и ответь · 20 минут</span></p>
+<h2 id="_7">Напиши с нуля и ответь Берганту<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <div class="drill drill--write" data-kind="write" data-seconds="900">
 <div class="drill__bar">
 <span class="drill__tag">drill · напиши с нуля · 15 минут</span>
@@ -4110,8 +4701,8 @@
 <p>Напиши мини-GAN для двумерных точек: данные — смесь трёх гауссиан с центрами <code>(-3, 0)</code>, <code>(3, 0)</code>, <code>(0, 3)</code> и <code>sigma=0.4</code>.</p>
 <p>Требования:</p>
 <ul>
-<li>генератор: <code>z</code> размерности 8 → 32 → 2;</li>
-<li>дискриминатор: 2 → 32 → 1, без активации на выходе;</li>
+<li>генератор: <code>z</code> размерности 8, затем 32, затем 2;</li>
+<li>дискриминатор: 2, затем 32, затем 1, без активации на выходе;</li>
 <li>цикл: один шаг дискриминатора, один шаг генератора;</li>
 <li>каждые 500 шагов сохраняй scatter настоящих и сгенерированных точек.</li>
 </ul>
@@ -4119,14 +4710,16 @@
 </div>
 <details class="drill__answer">
 <summary>Эталон и чек-лист</summary>
-<pre><code>def train_step(real, batch=128):
+<pre><code>cross_entropy = tf.keras.losses.BinaryCrossentropy(from_logits=True)
+
+def train_step(real, batch=128):
     noise = tf.random.normal((batch, 8))
     with tf.GradientTape() as d_tape:
         fake = G(noise, training=True)
         real_logits = D(real, training=True)
         fake_logits = D(fake, training=True)
-        d_loss = (bce(tf.ones_like(real_logits), real_logits)
-                  + bce(tf.zeros_like(fake_logits), fake_logits))
+        d_loss = (cross_entropy(tf.ones_like(real_logits), real_logits)
+                  + cross_entropy(tf.zeros_like(fake_logits), fake_logits))
     d_grads = d_tape.gradient(d_loss, D.trainable_variables)
     d_opt.apply_gradients(zip(d_grads, D.trainable_variables))
 
@@ -4134,7 +4727,7 @@
     with tf.GradientTape() as g_tape:
         fake = G(noise, training=True)
         logits = D(fake, training=True)
-        g_loss = bce(tf.ones_like(logits), logits)
+        g_loss = cross_entropy(tf.ones_like(logits), logits)
     g_grads = g_tape.gradient(g_loss, G.trainable_variables)
     g_opt.apply_gradients(zip(g_grads, G.trainable_variables))
     return d_loss, g_loss
@@ -4142,35 +4735,49 @@
 <p>Чек-лист: логиты без сигмоиды, <code>from_logits=True</code>; на шаге генератора обновляется только генератор; метки не перепутаны (реальные — 1, фейки — 0, генератор целится в 1); выборка покрывает три моды; сохранены чекпойнты, а не только последняя эпоха.</p>
 </details>
 </div>
-</section>
-<section class="mission-step" data-step="6">
-<p><span class="mission-label">Шаг 6 · собери половину · 10 минут</span></p>
-<h2 id="_6">Собери половину<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p>Сделай половину задачи из шага 5: выпиши план и первые строки кода, не открывая эталон. Затем запиши, где остановился и что вызывает сомнение.</p>
-<textarea data-save="da-12-half" placeholder="План, первые строки, где остановился" rows="5"></textarea>
-</section>
-<section class="mission-step" data-step="7">
-<p><span class="mission-label">Шаг 7 · что сдать · 5 минут</span></p>
-<h2 id="_7">Что сдать<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="71">7.1. Вопросы, которые он задаст<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
+<p><strong>1. Кто такие генератор и дискриминатор?</strong>
+Генератор <code>G(z)</code> получает вектор шума и выдаёт объект той же природы, что данные. Дискриминатор <code>D(x)</code> получает объект и выдаёт оценку «настоящее или поддельное». Цели противоположны: генератор хочет обмануть, дискриминатор — не обмануться.</p>
+<p><strong>2. Почему на шаге генератора метка — единица?</strong>
+Потому что цель генератора — чтобы дискриминатор назвал подделку настоящей. Мы подаём фейк, а в качестве правильного ответа ставим 1; градиент толкает веса так, чтобы логит рос. Метка здесь не «правда о данных», а «чего мы хотим».</p>
+<p><strong>3. Почему на выходе дискриминатора нет сигмоиды?</strong>
+Потому что <code>BinaryCrossentropy(from_logits=True)</code> применяет её внутри и считает лосс устойчивее: не нужно считать <code>log</code> от очень маленькой вероятности. Если поставить сигмоиду в модель, получится двойное сжатие и слабые градиенты.</p>
+<p><strong>4. Что делает <code>tf.GradientTape()</code>?</strong>
+Записывает все операции над тензорами внутри блока <code>with</code>. Потом <code>.gradient(target, sources)</code> проходит запись назад и возвращает производные цели по указанным переменным. Без ленты автоматическое дифференцирование не сработает.</p>
+<p><strong>5. Почему две ленты, а не одна?</strong>
+Потому что два разных лосса и два разных набора переменных. Первая лента считает <code>d_loss</code> по весам дискриминатора, вторая — <code>g_loss</code> по весам генератора. Одна лента на оба шага запутала бы, какие операции к какой цели относятся.</p>
+<p><strong>6. Как работает заморозка в Keras-варианте?</strong>
+<code>discriminator.trainable = False</code> до <code>compile</code> комбинированной модели: тогда в её граф попадут только веса генератора. Перед отдельным обучением дискриминатора флаг возвращают в <code>True</code>. Ставить флаг после <code>compile</code> бесполезно — граф уже собран.</p>
+<p><strong>7. Почему лоссы GAN осциллируют?</strong>
+Потому что это не минимизация одной функции, а игра: улучшение генератора ухудшает дискриминатор и наоборот. Кривые ходят вокруг уровня, а не сходятся вниз. Ровные нисходящие кривые здесь означали бы, что одна сторона перестала учиться.</p>
+<p><strong>8. Что такое равновесие Нэша в этой задаче?</strong>
+Состояние, в котором ни генератору, ни дискриминатору невыгодно менять стратегию в одиночку. Дискриминатор ошибается в половине случаев и не может улучшиться, потому что распределения совпали. Формально это точка, где <code>D(x) = 0.5</code> для любого <code>x</code>.</p>
+<p><strong>9. Почему accuracy дискриминатора 100 процентов — плохая новость?</strong>
+Это значит, что генератор не обманывает вообще: подделки отличимы тривиально. Хорошая новость — 50 процентов, когда судья перестал чувствовать разницу. Поэтому accuracy <code>D</code> нельзя использовать как метрику качества <code>G</code>.</p>
+<p><strong>10. Что такое mode collapse и как его заметить?</strong>
+Генератор выдаёт один и тот же объект на разные <code>z</code> — коллапс в одну моду. По лоссам это не видно, потому что лосс может быть прекрасным. Замечают по выборке: разные шумы дают одинаковые картинки.</p>
+<p><strong>11. Чем WGAN отличается от обычного GAN?</strong>
+Дискриминатор заменяется критиком, который выдаёт не вероятность, а число «насколько похоже на настоящее», и ограничивается норма градиента. Лосс начинает коррелировать с качеством, обучение устойчивее. На курсе его не требуют: на TensorFlow писать его неудобно.</p>
+<p><strong>12. Как понять, что пора останавливать обучение?</strong>
+Смотреть на три сигнала: лоссы осциллируют вокруг стабильного уровня, accuracy дискриминатора держится около 0.5–0.7, выборка разнообразна и похожа на данные. Останавливаться в точке, где обе ошибки ещё не разъехались, а картинки уже осмысленны.</p>
 <div class="check-list">
 <ul>
 <li>Генератор учится на метке «настоящее», дискриминатор — различать настоящие и фейковые.</li>
-<li>На каждом шаге обновляется одна сеть; дискриминатор замораживают до <code>compile</code> комбинированной модели.</li>
+<li>На каждом шаге обновляется одна сеть; второй аргумент <code>gradient</code> задаёт, чьи веса меняются.</li>
+<li>Логит на выходе <code>D</code>, <code>from_logits=True</code> в лоссе; сигмоиду второй раз не ставим.</li>
 <li>Лоссы GAN осциллируют — это норма, а не сходимость.</li>
-<li>Идеал — ошибка 50/50, равновесие Нэша; accuracy 100% означает плохой генератор.</li>
+<li>Идеал — ошибка 50/50, равновесие Нэша; accuracy 100 процентов означает плохой генератор.</li>
 <li>WGAN меняет дискриминатор на критика; на курсе не требуется, но надо знать зачем.</li>
 </ul>
 </div>
 <div class="homework">
 <p><strong>Домашка</strong></p>
 <ol>
-<li><strong>Понимание:</strong> объясни за 90 секунд, почему accuracy дискриминатора 100% — плохая новость, а 50% — хорошая.</li>
+<li><strong>Понимание:</strong> объясни за 90 секунд, почему accuracy дискриминатора 100 процентов — плохая новость, а 50 — хорошая; назови каждый символ в <code>zip(d_grads, discriminator.trainable_variables)</code>.</li>
 <li><strong>Баг:</strong> найди ошибку в коде, где <code>discriminator.trainable = True</code> осталось перед <code>combined.compile</code>.</li>
 <li><strong>С нуля:</strong> собери мини-GAN на двумерных данных, сделай сетку scatter по эпохам и определи шаг, на котором выборка перестала меняться.</li>
 </ol>
 </div>
-<p><strong>Защита:</strong> объясни каждую строку своего кода и назови проверку.</p>
-<textarea data-save="da-12-mistake" placeholder="Где я ошибся и как это заметить в следующий раз" rows="4"></textarea>
 </section>
 <div class="mission-controls">
   <button type="button" class="mission-btn mission-btn--ghost" data-prev>Назад</button>

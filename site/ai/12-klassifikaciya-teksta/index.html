@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="char-CNN для частей речи, softmax, AUC PR, confusion matrix и веса классов вместо upsampling.">
+        <meta name="description" content="char-CNN для частей речи, softmax, AUC PR, confusion matrix и веса классов вместо upsampling — с разбором каждого символа.">
       
       
       
@@ -1008,18 +1008,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Классификация текста и дисбаланс классов
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Классификация текста и дисбаланс классов">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1029,8 +1017,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1040,8 +1028,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1051,8 +1039,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1062,8 +1050,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1073,9 +1061,98 @@
   </a>
   
 </li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Модель
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Веса классов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Инференс
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Имена и аргументы
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -1084,45 +1161,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Перенеси в свой разбор
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Напиши с нуля и ответь Берганту
       
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#71" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3774,18 +3841,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Классификация текста и дисбаланс классов
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Классификация текста и дисбаланс классов">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3795,8 +3850,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3806,8 +3861,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3817,8 +3872,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3828,8 +3883,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3839,9 +3894,98 @@
   </a>
   
 </li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Модель
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Веса классов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Инференс
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Имена и аргументы
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -3850,45 +3994,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Перенеси в свой разбор
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Напиши с нуля и ответь Берганту
       
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#71" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3919,6 +4053,8 @@
 
 
 
+  <h1>Классификация текста и дисбаланс классов</h1>
+
 <div class="mission" data-hint-default="Сначала попытка. Потом проверка. Решение — после третьей попытки." data-mission="ai-12" data-review="1,3,7,14,30" data-review-url="../../review/" data-skills="ai" data-strict="1" data-subtopic="ai-12" data-title="Классификация текста и дисбаланс классов">
 <div class="mission-top">
   <span class="mission-kicker">ИИ · Классификация текста и дисбаланс классов · 7 шагов</span>
@@ -3929,7 +4065,7 @@
 <p><span class="mission-label">Шаг 1 · зачем · 3 минуты</span></p>
 <h2 id="_1">Зачем это<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="lesson-lead">
-<p>Здесь встречаются две темы, которые на экзамене идут вместе: как из слова сделать тензор и как не обмануться метрикой, когда классы неравны. Модель крошечная — 33 символа, embedding на 3, одна свёртка, 18 выходов. Но на ней видно всё: форма тензора, softmax, который не вероятность, AUC PR вместо accuracy и веса классов вместо upsampling. Это же и есть заготовка для любого текстового классификатора.</p>
+<p>Здесь встречаются две темы, которые на экзамене идут вместе: как из слова сделать тензор и как не обмануться метрикой, когда классы неравны. Модель крошечная — 33 символа, embedding на 3, одна свёртка, 18 выходов. Но на ней видно всё: форма тензора, softmax, который не вероятность, AUC PR вместо accuracy и веса классов вместо upsampling. Это же и есть заготовка для любого текстового классификатора. Бергант спросит, почему <code>input_dim=92</code>, а <code>Dense(18)</code>, и что означает <code>X[i, :len(ids)]</code>.</p>
 </div>
 <div class="exam-box">
 <p><strong>Что спрашивают на экзамене</strong></p>
@@ -3943,7 +4079,6 @@
 <section class="mission-step" data-step="2">
 <p><span class="mission-label">Шаг 2 · теория · 12 минут</span></p>
 <h2 id="_2">Ключевые идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h1 id="_3">Классификация текста и дисбаланс классов<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h1>
 <h2 id="1">1. Задача: часть речи для каждого слова<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>Данные — CoNLL, формат разметки языковых корпусов: предложения, слова и у каждого слова тег части речи. В датасете 18 различных тегов, значит, «на выходном слое, ребята, у нас должно быть 18 нейронов…». Это не выбор модели, а прямое следствие задачи.</p>
 <p>Слово подаётся в сеть не как токен из словаря, а как последовательность символов. Причина простая: словарь слов огромен и всё равно не покроет редкие формы, а символов всего 92. Максимальная длина слова в корпусе — 33 символа; всё, что короче, дополняется, начало и конец слова кодируются отдельными токенами.</p>
@@ -3951,18 +4086,6 @@
 <h2 id="2">2. Слово как матрица символов<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p>Первый слой — <code>Embedding</code>: он превращает номер символа в плотный вектор. «Мы заведем матрицу. На матрице слову m будет соответствовать какой-то вектор, слову a будет соответствовать какой-то вектор». Размерность в записи выбрали 3 — маленькая, чтобы модель оставалась учебной. «Эмбединг у нас превращает каждую букву во что? Какую размерность? Троечку».</p>
 <p>Дальше <code>Conv1D</code> с 20 фильтрами и ядром 3. Он скользит по последовательности из 33 позиций и находит сочетания соседних букв — фактически те же n-граммы, но с обучаемыми весами. Ядро 3 «съедает» два края: 33 → 31. Выход — 31 позиция по 20 каналов, то есть 620 чисел после <code>Flatten</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequential</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Embedding</span><span class="p">,</span> <span class="n">Conv1D</span><span class="p">,</span> <span class="n">Flatten</span><span class="p">,</span> <span class="n">Dense</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">([</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">Embedding</span><span class="p">(</span><span class="n">input_dim</span><span class="o">=</span><span class="mi">92</span><span class="p">,</span> <span class="n">output_dim</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">input_length</span><span class="o">=</span><span class="mi">33</span><span class="p">),</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">Conv1D</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">),</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">Flatten</span><span class="p">(),</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">Dense</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"softmax"</span><span class="p">),</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">])</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">model</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
-</code></pre></div>
-<p>Сборка — каноническая реконструкция: в записи называют слои и размерности, но листинг не диктуют.</p>
 <p>Последний слой — 18 нейронов с softmax. Важно понимать, что он выдаёт: «то, что выдает нейронная сеть, оно к вероятностям не имеет никакого отношения». Это числа, нормированные так, что сумма равна единице, — удобная шкала уверенности, но не строгая вероятность. На инференсе всё равно берут <code>argmax</code>, а не сравнивают «вероятности» между разными примерами.</p>
 <h2 id="3">3. Обучение и метрики<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <p>Метки — целые числа от 0 до 17. Есть два пути: сделать one-hot через <code>to_categorical</code> и использовать <code>categorical_crossentropy</code> либо оставить числа и взять <code>sparse_categorical_crossentropy</code>. Если перепутать, Keras скажет про несовместную размерность — это самая частая ошибка на этом шаге.</p>
@@ -3972,37 +4095,440 @@
 <h2 id="4">4. Дисбаланс: сначала измерь<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p>«Дисбаланс это отношение числа элементов в максимальном классе к числу элементов в минимальном классе». В примере с кошками и собаками максимальный класс — 49 тысяч, минимальный — 0, и дисбаланс бесконечный. «Все метрики типа accuracy здесь не работают, а вот f1 в принципе можно поиспользовать».</p>
 <p>Как балансировать? Первое, что приходит в голову, — upsample: копировать редкий класс, пока его не станет столько же, сколько частого. Или downsample: выкидывать частый. Преподаватель против обоих: «в нейронных сетях ни то, ни другое не нужно». Копии не добавляют информации, а выброс данных уменьшает выборку.</p>
-<p>Правильный путь — взвесить функцию потерь. «Вместо того, чтобы, ребята, делать upsampling, вы можете просто чуть-чуть изменить функцию потерь. Это будет эквивалентно». Вес класса — единица, делённая на число элементов: «если у нас в классе много элементов, то вес будет маленьким. Если мало элементов, то вес будет большим».</p>
+<p>Правильный путь — взвесить функцию потерь. «Вместо того, чтобы, ребята, делать upsampling, вы можете просто чуть-чуть изменить функцию потерь. Это будет эквивалентно». Вес класса — единица, делённая на число элементов: «если у нас в классе много элементов, то вес будет маленьким. Если мало элементов, то вес будет большим». <code>eps</code> ограничивает максимальный вес: класс с нулём примеров не должен получить бесконечное влияние. В записи преподаватель берёт около 10⁻⁴ — то есть редчайший класс усиливается примерно в десять тысяч раз, но не больше. Для ленивых есть <code>compute_class_weight("balanced", ...)</code> из sklearn; результат тот же с точностью до множителя, а множитель не меняет точку минимума.</p>
+<h2 id="5">5. Инференс и предел длины<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>После обучения нужен пайплайн предсказания: слово → номера символов (с дополнением до 33) → модель → <code>argmax</code> → <code>id2label</code>. Именно так прогоняли «Бармаглота»: незнакомые слова, которых не было в корпусе, но которые состоят из знакомых букв. «Глагол-то хотя бы угадывай».</p>
+<p>Ограничение фиксированной длины — 33 символа — здесь принципиальное. Слово длиннее обрезается, и модель теряет его конец. «Что у нас будет, если вдруг у нас какое-то новое слово попадется длиннее, чем 33 символа? То есть вы уже своей нейронкой пользоваться не сможете». Для последовательностей переменной длины нужна другая архитектура — рекуррентная, где состояние передаётся от символа к символу.</p>
+</section>
+<section class="mission-step" data-step="3">
+<p><span class="mission-label">Шаг 3 · код по строкам · 15 минут</span></p>
+<h2 id="_3">Код по строкам<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Три фрагмента: модель, веса классов и инференс. Разбираем каждую скобку и каждую цифру.</p>
+<h3 id="31">3.1. Модель<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequential</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Embedding</span><span class="p">,</span> <span class="n">Conv1D</span><span class="p">,</span> <span class="n">Flatten</span><span class="p">,</span> <span class="n">Dense</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">([</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">Embedding</span><span class="p">(</span><span class="n">input_dim</span><span class="o">=</span><span class="mi">92</span><span class="p">,</span> <span class="n">output_dim</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">input_length</span><span class="o">=</span><span class="mi">33</span><span class="p">),</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">Conv1D</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">),</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">Flatten</span><span class="p">(),</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">Dense</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"softmax"</span><span class="p">),</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">])</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from tensorflow.keras import Sequential</code></td>
+<td><code>from</code> — взять из пути; <code>tensorflow.keras</code> — высокоуровневый API; <code>import</code> — подключить имя; <code>Sequential</code> — конвейер слоёв</td>
+<td>Использовать <code>Model</code> — понадобится явный <code>Input</code>, но для линейной модели это лишнее</td>
+</tr>
+<tr>
+<td><code>from tensorflow.keras.layers import Embedding, Conv1D, Flatten, Dense</code></td>
+<td>Четыре класса через запятую; <code>Embedding</code> — таблица векторных представлений; <code>Conv1D</code> — свёртка по длине; <code>Flatten</code> — вытягивание; <code>Dense</code> — полносвязный выход</td>
+<td>Импортировать <code>Conv2D</code> — вход двумерный, форма не сойдётся</td>
+</tr>
+<tr>
+<td><code>model = Sequential([</code></td>
+<td><code>model</code> — имя; <code>=</code> — присваивание; <code>Sequential</code> — конструктор; <code>([</code> — вызов со списком слоёв</td>
+<td>Передать слои по одному — <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>Embedding(input_dim=92, output_dim=3, input_length=33),</code></td>
+<td><code>input_dim=92</code> — размер словаря: 92 уникальных символа, номера от 0 до 91; <code>output_dim=3</code> — длина вектора на символ; <code>input_length=33</code> — фиксированная длина последовательности; запятая закрывает элемент списка</td>
+<td><code>input_dim=33</code> — перепутаны словарь и длина, часть символов выйдет за границы; <code>output_dim=300</code> — тяжело для учебной модели; убрать <code>input_length</code> — форма определится по батчу, но <code>summary</code> будет менее наглядным</td>
+</tr>
+<tr>
+<td><code>Conv1D(20, 3, activation="relu"),</code></td>
+<td><code>20</code> — число фильтров; <code>3</code> — длина ядра по оси символов; <code>activation="relu"</code> — нелинейность; свёртка идёт по одной оси, поэтому <code>1D</code></td>
+<td><code>Conv1D(20, 3, padding="same")</code> — длина останется 33, и <code>Flatten</code> даст 660; <code>Conv1D(20, 5)</code> — длина станет 29</td>
+</tr>
+<tr>
+<td><code>Flatten(),</code></td>
+<td>Вытягивает тензор <code>(31, 20)</code> в вектор из 620 чисел; параметров нет; порядок «позиция → канал» сохраняется</td>
+<td><code>GlobalMaxPooling1D()</code> — оставит 20 чисел, усреднив по позициям; это тоже рабочий вариант, но потеряется порядок</td>
+</tr>
+<tr>
+<td><code>Dense(18, activation="softmax"),</code></td>
+<td><code>18</code> — число тегов; <code>softmax</code> нормирует 18 чисел так, что сумма равна 1; выход — вектор <code>(18,)</code> на объект</td>
+<td><code>Dense(92)</code> — перепутаны выход и вход; <code>Dense(18, activation="sigmoid")</code> — неверная постановка для взаимоисключающих классов</td>
+</tr>
+<tr>
+<td><code>])</code></td>
+<td>Закрывает список и вызов конструктора; модель создана</td>
+<td>Потерять <code>]</code> — <code>SyntaxError</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="32">3.2. Веса классов<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">y_train</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">eps</span> <span class="o">=</span> <span class="mf">1e-4</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">w</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">eps</span><span class="p">)</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>                       <span class="c1"># самый частый класс получает вес 1</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">class_weight</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">w</span><span class="p">)}</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>          <span class="n">class_weight</span><span class="o">=</span><span class="n">class_weight</span><span class="p">,</span>
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>          <span class="n">validation_data</span><span class="o">=</span><span class="p">(</span><span class="n">X_val</span><span class="p">,</span> <span class="n">y_val</span><span class="p">))</span>
 </code></pre></div>
-<p><code>eps</code> ограничивает максимальный вес: класс с нулём примеров не должен получить бесконечное влияние. В записи преподаватель берёт около 10⁻⁴ — то есть редчайший класс усиливается примерно в десять тысяч раз, но не больше. Для ленивых есть <code>compute_class_weight("balanced", ...)</code> из sklearn; результат тот же с точностью до множителя, а множитель не меняет точку минимума.</p>
-<h2 id="5">5. Инференс и предел длины<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
-<p>После обучения нужен пайплайн предсказания: слово → номера символов (с дополнением до 33) → модель → <code>argmax</code> → <code>id2label</code>. Именно так прогоняли «Бармаглота»: незнакомые слова, которых не было в корпусе, но которые состоят из знакомых букв. «Глагол-то хотя бы угадывай».</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">predict_tags</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">char2id</span><span class="p">,</span> <span class="n">id2label</span><span class="p">,</span> <span class="n">max_len</span><span class="o">=</span><span class="mi">33</span><span class="p">):</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">),</span> <span class="n">max_len</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"int32"</span><span class="p">)</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">word</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">words</span><span class="p">):</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">char2id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">word</span><span class="o">.</span><span class="n">lower</span><span class="p">()][:</span><span class="n">max_len</span><span class="p">]</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:</span><span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)]</span> <span class="o">=</span> <span class="n">ids</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">proba</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">return</span> <span class="p">[(</span><span class="n">w</span><span class="p">,</span> <span class="n">id2label</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">)])</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">proba</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))]</span>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>counts = np.bincount(y_train, minlength=18)</code></td>
+<td><code>np.bincount</code> считает, сколько раз встретилось каждое целое неотрицательное число; <code>y_train</code> — вектор меток; <code>minlength=18</code> — вернуть массив длины 18, даже если последние классы не встретились; результат — счётчики по классам</td>
+<td>Без <code>minlength</code> длина будет по максимальной метке, и для пропавшего класса веса не хватит; передать one-hot матрицу — <code>bincount</code> ожидает одномерный вектор</td>
+</tr>
+<tr>
+<td><code>eps = 1e-4</code></td>
+<td><code>eps</code> — имя; <code>=</code> — присваивание; <code>1e-4</code> — научная запись числа <code>0.0001</code></td>
+<td><code>1e-8</code> — максимальный вес вырастет до ста миллионов; <code>0</code> — деление на ноль для пустого класса</td>
+</tr>
+<tr>
+<td><code>w = 1.0 / np.maximum(counts, eps)</code></td>
+<td><code>1.0</code> — float, чтобы деление было вещественным; <code>/</code> — поэлементное деление массива; <code>np.maximum(counts, eps)</code> возвращает массив, где каждое значение не меньше <code>eps</code></td>
+<td><code>1 / counts</code> — целочисленное деление в старых версиях и деление на ноль; <code>counts / counts.sum()</code> — вес станет прямым, а не обратным</td>
+</tr>
+<tr>
+<td><code>w = w / w.min()</code></td>
+<td>Нормировка на минимум: самый частый класс получает вес 1; <code>w.min()</code> — минимальное значение массива; деление поэлементное</td>
+<td>Убрать — соотношения сохранятся, но масштаб весов будет другим; нормировать на максимум — самый частый получит меньше 1, суть не изменится</td>
+</tr>
+<tr>
+<td><code>class_weight = {i: float(x) for i, x in enumerate(w)}</code></td>
+<td>Фигурные скобки — словарь; <code>i</code> — номер класса, <code>x</code> — вес; <code>enumerate</code> даёт пары; <code>float(x)</code> приводит NumPy-число к обычному Python-float, чтобы Keras не ругался</td>
+<td>Оставить <code>x</code> как <code>np.float64</code> — обычно работает, но некоторые версии требуют Python-тип; перевернуть пару — получится вес → класс</td>
+</tr>
+<tr>
+<td><code>model.fit(X_train, y_train, epochs=10,</code></td>
+<td><code>fit</code> запускает обучение; <code>X_train</code> — матрица <code>(N, 33)</code> целых; <code>y_train</code> — метки <code>(N,)</code>; <code>epochs=10</code> — десять проходов</td>
+<td><code>epochs=1</code> — не успеет; <code>epochs=100</code> — переобучение</td>
+</tr>
+<tr>
+<td><code>class_weight=class_weight,</code></td>
+<td>Именованный аргумент: словарь <code>{класс: вес}</code>, который Keras применяет к функции потерь; редкий класс штрафуется сильнее</td>
+<td>Передать список вместо словаря — Keras не поймёт; забыть аргумент — дисбаланс останется</td>
+</tr>
+<tr>
+<td><code>validation_data=(X_val, y_val))</code></td>
+<td>Кортеж из входов и меток; по нему считается <code>val_loss</code> после каждой эпохи</td>
+<td>Использовать тест — потеряешь независимую оценку</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33">3.3. Инференс<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">predict_tags</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">char2id</span><span class="p">,</span> <span class="n">id2label</span><span class="p">,</span> <span class="n">max_len</span><span class="o">=</span><span class="mi">33</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">),</span> <span class="n">max_len</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"int32"</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">word</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">words</span><span class="p">):</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">char2id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">word</span><span class="o">.</span><span class="n">lower</span><span class="p">()][:</span><span class="n">max_len</span><span class="p">]</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:</span><span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)]</span> <span class="o">=</span> <span class="n">ids</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">proba</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">return</span> <span class="p">[(</span><span class="n">w</span><span class="p">,</span> <span class="n">id2label</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">)])</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">proba</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))]</span>
 </code></pre></div>
-<p>Ограничение фиксированной длины — 33 символа — здесь принципиальное. Слово длиннее обрезается, и модель теряет его конец. «Что у нас будет, если вдруг у нас какое-то новое слово попадется длиннее, чем 33 символа? То есть вы уже своей нейронкой пользоваться не сможете». Для последовательностей переменной длины нужна другая архитектура — рекуррентная, где состояние передаётся от символа к символу.</p>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>def predict_tags(words, model, char2id, id2label, max_len=33):</code></td>
+<td><code>def</code> — определение функции; <code>words</code> — список слов; <code>model</code> — обученная сеть; <code>char2id</code> — словарь «символ → номер»; <code>id2label</code> — обратный словарь «номер → тег»; <code>max_len=33</code> — значение по умолчанию; <code>:</code> открывает тело</td>
+<td>Перепутать <code>char2id</code> и <code>id2label</code> — получишь номера вместо тегов; <code>max_len</code> меньше 33 — обрежешь больше, чем обучена модель</td>
+</tr>
+<tr>
+<td><code>X = np.zeros((len(words), max_len), dtype="int32")</code></td>
+<td>Создаёт матрицу из нулей: строк — сколько слов, столбцов — <code>max_len</code>; <code>dtype="int32"</code> — целый тип, которого ждёт <code>Embedding</code>; двойные скобки — форма</td>
+<td><code>dtype="float32"</code> — Keras приведёт или выдаст ошибку; <code>max_len</code> не тот — форма не совпадёт со входом модели</td>
+</tr>
+<tr>
+<td><code>for i, word in enumerate(words):</code></td>
+<td>Цикл по словам; <code>i</code> — номер строки; <code>word</code> — само слово; <code>:</code> — начало блока</td>
+<td>Начать <code>i</code> с 1 — первая строка останется нулевой, а последняя выйдет за границы</td>
+</tr>
+<tr>
+<td><code>ids = [char2id.get(ch, 0) for ch in word.lower()][:max_len]</code></td>
+<td><code>char2id.get(ch, 0)</code> — взять номер символа, а если его нет, вернуть 0 (зарезервированный «неизвестный»); <code>for ch in word.lower()</code> идёт по символам; <code>[:max_len]</code> — срез, обрезает список до 33; <code>[...]</code> — список</td>
+<td><code>char2id[ch]</code> — <code>KeyError</code> на незнакомом символе; не делать <code>lower</code> — заглавные буквы выпадут в 0; убрать срез — строка длиннее 33 не влезет в <code>X</code></td>
+</tr>
+<tr>
+<td><code>X[i, :len(ids)] = ids</code></td>
+<td><code>X[i, ...]</code> — строка <code>i</code>; <code>:len(ids)</code> — срез от начала до длины списка; <code>=</code> — присваивание; справа список той же длины; остальные позиции остаются нулями</td>
+<td><code>X[i] = ids</code> — <code>ValueError</code>, длины не совпадут; <code>X[:, i]</code> — запись в столбец, а не в строку</td>
+</tr>
+<tr>
+<td><code>proba = model.predict(X, verbose=0)</code></td>
+<td><code>predict</code> возвращает массив <code>(N, 18)</code>; <code>verbose=0</code> отключает прогресс-бар; имя <code>proba</code> — условное, это не строгие вероятности</td>
+<td><code>predict_classes</code> — устарел и удалён; <code>verbose=1</code> — засорит вывод</td>
+</tr>
+<tr>
+<td><code>return [(w, id2label[int(k)]) for w, k in zip(words, proba.argmax(axis=1))]</code></td>
+<td><code>zip</code> идёт по словам и номерам классов параллельно; <code>argmax(axis=1)</code> — индекс максимума <strong>внутри строки</strong>, по 18 классам; <code>int(k)</code> — привести NumPy-число к Python-int, чтобы словарь принял ключ; кортеж <code>(w, тег)</code> — пара; <code>[...]</code> — список пар</td>
+<td><code>axis=0</code> — искать максимум по словам, бессмыслица; без <code>int</code> — <code>KeyError</code> в некоторых версиях; вернуть только теги — потеряешь слово</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--rule">
+<p><strong>Правило ответа.</strong> Называй форму на каждом шаге: <code>(N, 33)</code> → <code>(N, 33, 3)</code> → <code>(N, 31, 20)</code> → <code>(N, 620)</code> → <code>(N, 18)</code>. Одна ошибка в этой цепочке — и модель не соберётся.</p>
+</div>
 </section>
-<section class="mission-step" data-step="3">
-<p><span class="mission-label">Шаг 3 · объясни код · 90 секунд</span></p>
-<h2 id="_4">Проверь модель<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="4">
+<p><span class="mission-label">Шаг 4 · символы и аргументы · 12 минут</span></p>
+<h2 id="_4">Символы и аргументы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="41-python">4.1. Символы Python в этом коде<a class="headerlink" href="#41-python" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Символ</th>
+<th>Значение</th>
+<th>Пример</th>
+<th>Ошибка, если перепутать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>присваивание или именованный аргумент</td>
+<td><code>model = Sequential(...)</code></td>
+<td><code>==</code> — сравнение, модель не создастся</td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>сравнение</td>
+<td><code>if k == 18</code></td>
+<td><code>=</code> внутри <code>if</code> — <code>SyntaxError</code></td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>блок, срез, пара в словаре</td>
+<td><code>def f():</code> / <code>[:33]</code> / <code>{i: x}</code></td>
+<td>забыть <code>:</code> — <code>SyntaxError</code></td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>разделитель</td>
+<td><code>Embedding(92, 3, 33)</code></td>
+<td>пропуск меняет число аргументов</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>доступ к атрибуту</td>
+<td><code>model.fit</code>, <code>np.maximum</code></td>
+<td>пробел вместо точки — два имени</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>вызов или кортеж</td>
+<td><code>Conv1D(20, 3)</code> / <code>(N, 18)</code></td>
+<td>без <code>()</code> слой не создастся</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>список, индекс, срез</td>
+<td><code>[i, x]</code>, <code>X[i, :len(ids)]</code></td>
+<td><code>X(i, j)</code> — вызов массива</td>
+</tr>
+<tr>
+<td><code>{}</code></td>
+<td>словарь</td>
+<td><code>{i: float(x)}</code></td>
+<td>без двоеточия — множество</td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>часть имени</td>
+<td><code>X_train</code>, <code>char2id</code></td>
+<td>считать <code>_</code> спецсимволом — нет</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>комментарий</td>
+<td><code># 31×20</code></td>
+<td>код после <code>#</code> не выполнится</td>
+</tr>
+<tr>
+<td><code>"</code> / <code>'</code></td>
+<td>строка</td>
+<td><code>"softmax"</code></td>
+<td>без кавычек — <code>NameError</code></td>
+</tr>
+<tr>
+<td><code>[:, ...]</code></td>
+<td>все строки, часть столбцов</td>
+<td><code>X[:, 0]</code></td>
+<td><code>X[]</code> — синтаксическая ошибка</td>
+</tr>
+<tr>
+<td><code>[i, :len(ids)]</code></td>
+<td>строка <code>i</code>, столбцы до длины</td>
+<td><code>X[i, :3] = ids</code></td>
+<td><code>X[i:len(ids)]</code> — срез строк, не столбцов</td>
+</tr>
+<tr>
+<td><code>1e-4</code></td>
+<td>научная запись</td>
+<td><code>eps = 1e-4</code></td>
+<td><code>1e4</code> — это 10 000, а не 0.0001</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42">4.2. Имена и аргументы<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Токен</th>
+<th>Что это</th>
+<th>Что означает</th>
+<th>Что будет, если</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Embedding</code></td>
+<td>слой векторов</td>
+<td>номер символа → плотный вектор</td>
+<td><code>input_dim</code> не равен словарю — выход за границы</td>
+</tr>
+<tr>
+<td><code>input_dim=92</code></td>
+<td>размер словаря</td>
+<td>92 уникальных символа</td>
+<td>33 — перепутано с длиной</td>
+</tr>
+<tr>
+<td><code>output_dim=3</code></td>
+<td>длина вектора</td>
+<td>три числа на символ</td>
+<td>300 — тяжело, но допустимо</td>
+</tr>
+<tr>
+<td><code>input_length=33</code></td>
+<td>длина слова</td>
+<td>фиксированная последовательность</td>
+<td>без неё форма определится по батчу</td>
+</tr>
+<tr>
+<td><code>Conv1D(20, 3)</code></td>
+<td>свёртка по символам</td>
+<td>20 фильтров, ядро 3</td>
+<td><code>padding="same"</code> — длина 33 вместо 31</td>
+</tr>
+<tr>
+<td><code>Flatten</code></td>
+<td>вытягивание</td>
+<td>31×20 → 620</td>
+<td><code>GlobalMaxPooling1D</code> — 20 чисел</td>
+</tr>
+<tr>
+<td><code>Dense(18, softmax)</code></td>
+<td>выход</td>
+<td>18 тегов, сумма 1</td>
+<td><code>Dense(92)</code> — вход вместо выхода</td>
+</tr>
+<tr>
+<td><code>compile</code></td>
+<td>правила обучения</td>
+<td>optimizer, loss, metrics</td>
+<td>без него <code>fit</code> не запустится</td>
+</tr>
+<tr>
+<td><code>sparse_categorical_crossentropy</code></td>
+<td>CE с целыми метками</td>
+<td>one-hot не нужен</td>
+<td><code>categorical</code> — ошибка формы</td>
+</tr>
+<tr>
+<td><code>np.bincount</code></td>
+<td>счётчики</td>
+<td>по целым меткам</td>
+<td>one-hot — ошибка размерности</td>
+</tr>
+<tr>
+<td><code>minlength=18</code></td>
+<td>длина результата</td>
+<td>даже для пропавших классов</td>
+<td>без него массив короче</td>
+</tr>
+<tr>
+<td><code>eps</code></td>
+<td>защита от нуля</td>
+<td>10⁻⁴</td>
+<td>0 — деление на ноль</td>
+</tr>
+<tr>
+<td><code>np.maximum</code></td>
+<td>поэлементный максимум</td>
+<td>не меньше <code>eps</code></td>
+<td>без него <code>inf</code></td>
+</tr>
+<tr>
+<td><code>w.min()</code></td>
+<td>минимум веса</td>
+<td>нормировка</td>
+<td>без неё масштаб другой</td>
+</tr>
+<tr>
+<td><code>class_weight</code></td>
+<td>словарь весов</td>
+<td><code>{класс: вес}</code></td>
+<td>список — Keras не поймёт</td>
+</tr>
+<tr>
+<td><code>predict</code></td>
+<td>прямой проход</td>
+<td>массив <code>(N, 18)</code></td>
+<td><code>predict_classes</code> удалён</td>
+</tr>
+<tr>
+<td><code>argmax(axis=1)</code></td>
+<td>индекс максимума</td>
+<td>по классам внутри строки</td>
+<td><code>axis=0</code> — по словам</td>
+</tr>
+<tr>
+<td><code>int(k)</code></td>
+<td>приведение типа</td>
+<td>NumPy → Python int</td>
+<td>без него <code>KeyError</code></td>
+</tr>
+<tr>
+<td><code>zip</code></td>
+<td>параллельный обход</td>
+<td>слова и предсказания</td>
+<td>разные длины — обрежет по короткому</td>
+</tr>
+<tr>
+<td><code>to_categorical</code></td>
+<td>one-hot</td>
+<td>метки → матрица <code>(N, 18)</code></td>
+<td>забыть — ошибка формы</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--warn">
+<p><strong>Частая ловушка.</strong> Спросят: «Почему <code>int(k)</code>, если <code>k</code> уже число?» Ответ: <code>argmax</code> возвращает <code>numpy.int64</code>, а не Python <code>int</code>. Обычно словарь его принимает, но в строгих версиях и при сериализации это ломается. <code>int(k)</code> делает ключ обычным целым — надёжнее и явнее.</p>
+</div>
+</section>
+<section class="mission-step" data-step="5">
+<p><span class="mission-label">Шаг 5 · объясни код · 90 секунд</span></p>
+<h2 id="_5">Проверь модель<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <div class="drill" data-kind="explain" data-seconds="90">
 <div class="drill__bar">
 <span class="drill__tag">drill · объясни за 90 секунд</span>
@@ -4021,7 +4547,7 @@
 </code></pre></div>
 <div class="drill__qs">
 <ol>
-<li>Какая форма тензора после каждого слоя?</li>
+<li>Какая форма тензора после каждого слоя и почему?</li>
 <li>Откуда берётся 620 в <code>Flatten</code>?</li>
 <li>Почему на выходе 18, а не 92?</li>
 <li>Что вернёт <code>model.predict</code> на одном слове и как из этого получить тег?</li>
@@ -4033,9 +4559,9 @@
 </details>
 </div>
 </section>
-<section class="mission-step" data-step="4">
-<p><span class="mission-label">Шаг 4 · найди и почини · 5 минут</span></p>
-<h2 id="_5">Посчитай и почини<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="6">
+<p><span class="mission-label">Шаг 6 · найди и почини · 5 минут</span></p>
+<h2 id="_6">Найди и почини<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <div class="drill drill--bug" data-kind="bug">
 <div class="drill__bar">
 <span class="drill__tag">drill · найди ошибку</span>
@@ -4062,10 +4588,18 @@
 <p><code>weights = counts / counts.sum()</code> даёт больший вес частому классу и меньший — редкому, то есть усиливает дисбаланс вместо компенсации. Нужен обратный вес: <code>w = 1.0 / np.maximum(counts, eps)</code> с <code>eps = 1e-4</code>, при желании нормированный на минимум. Проверка: вес редкого тега должен быть больше веса частого, а не наоборот.</p>
 </details>
 </div>
+<p><strong>Что будет, если:</strong></p>
+<ul>
+<li>заменить <code>counts / counts.sum()</code> на <code>counts.sum() / counts</code> — направление станет верным, но масштаб огромным, и обучение начнёт дёргаться;</li>
+<li>убрать <code>eps</code> — для класса с нулём примеров получится деление на ноль и <code>inf</code> в весах;</li>
+<li>нормировать не на минимум, а на максимум — соотношения сохранятся, изменится только общий масштаб;</li>
+<li>передать веса списком — Keras ожидает словарь, будет ошибка;</li>
+<li>поставить <code>metrics=["accuracy"]</code> и смотреть только на неё — редкие классы останутся незамеченными.</li>
+</ul>
 </section>
-<section class="mission-step" data-step="5">
-<p><span class="mission-label">Шаг 5 · напиши с нуля · 15 минут</span></p>
-<h2 id="_6">Перенеси в свой разбор<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="7">
+<p><span class="mission-label">Шаг 7 · напиши и ответь · 20 минут</span></p>
+<h2 id="_7">Напиши с нуля и ответь Берганту<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <div class="drill drill--write" data-kind="write" data-seconds="900">
 <div class="drill__bar">
 <span class="drill__tag">drill · напиши с нуля · 15 минут</span>
@@ -4104,16 +4638,31 @@ def balanced_weights(y, n_tags=18, eps=1e-4):
 <p>Чек-лист: <code>Embedding</code> получает номера символов, а не one-hot; <code>Conv1D</code> работает по длине; пулинг убирает размерность длины; на выходе ровно <code>n_tags</code>; веса обратны частоте; <code>eps</code> защищает от деления на ноль; нормировка на минимум не меняет соотношений.</p>
 </details>
 </div>
-</section>
-<section class="mission-step" data-step="6">
-<p><span class="mission-label">Шаг 6 · собери половину · 10 минут</span></p>
-<h2 id="_7">Собери половину<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
-<p>Сделай половину задачи из шага 5: выпиши план и первые строки кода, не открывая эталон. Затем запиши, где остановился и что вызывает сомнение.</p>
-<textarea data-save="ai-12-half" placeholder="План, первые строки, где остановился" rows="5"></textarea>
-</section>
-<section class="mission-step" data-step="7">
-<p><span class="mission-label">Шаг 7 · что сдать · 5 минут</span></p>
-<h2 id="_8">Что сдать<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h3 id="71">7.1. Вопросы, которые он задаст<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
+<p><strong>1. Почему <code>input_dim=92</code>, а <code>Dense(18)</code>?</strong>
+<code>input_dim</code> — размер словаря символов: 92 уникальных символа, которые встречаются в корпусе. <code>18</code> — число классов-тегов. Вход и выход отвечают на разные вопросы: сколько разных букв и сколько разных частей речи. Перепутать эти числа — значит не понять задачу.</p>
+<p><strong>2. Откуда берётся 620 после <code>Flatten</code>?</strong>
+<code>Conv1D(20, 3)</code> по последовательности длиной 33 даёт 31 позицию: ядро 3 теряет два края. В каждой позиции 20 фильтров, то есть 20 чисел. Произведение 31·20 = 620. <code>Flatten</code> просто вытягивает эти числа в один вектор.</p>
+<p><strong>3. Зачем <code>Embedding</code>, если можно сделать one-hot?</strong>
+One-hot на 92 символа — вектор из 92 чисел с одной единицей, и он не обучается. <code>Embedding</code> даёт три обучаемых числа на символ: компактнее и позволяет похожим буквам получать похожие векторы. Таблица эмбеддингов обновляется вместе со всей сетью.</p>
+<p><strong>4. Почему <code>Conv1D</code>, а не <code>Conv2D</code>?</strong>
+Слово — одномерная последовательность символов, а не изображение. <code>Conv1D</code> скользит по одной оси и ищет сочетания соседних букв. <code>Conv2D</code> ожидал бы две пространственные оси и форму <code>(высота, ширина, каналы)</code>, которой здесь нет.</p>
+<p><strong>5. Что такое softmax и почему это не вероятность?</strong>
+Softmax возводит выходы в экспоненту и делит на сумму, поэтому 18 чисел положительны и дают в сумме 1. Это удобная шкала уверенности, но не откалиброванная вероятность: сеть может быть уверена на 0.99 и ошибаться. На инференсе важен только <code>argmax</code>, а не абсолютное значение.</p>
+<p><strong>6. Почему метрика AUC PR, а не accuracy?</strong>
+Части речи распределены неравномерно: одних тегов десятки тысяч, других единицы. Модель, всегда предсказывающая частый тег, даст высокую accuracy и нулевой recall по редким. AUC PR усредняет precision-recall по классам и устойчива к такому дисбалансу.</p>
+<p><strong>7. Что показывает confusion matrix и зачем она, если есть accuracy?</strong>
+Матрица «истинный класс × предсказанный» показывает, какие именно теги путаются: например, прилагательное с причастием. Одно число accuracy этого не говорит. По диагонали — верные ответы, вне диагонали — систематические ошибки модели.</p>
+<p><strong>8. Как считается дисбаланс и что делать при 1:3?</strong>
+Дисбаланс — отношение размера максимального класса к минимальному. Если оно больше 1:3, accuracy становится плохим ориентиром. Вместо копирования редкого класса или выброса частого взвешивают функцию потерь: вес обратно пропорционален частоте.</p>
+<p><strong>9. Почему <code>class_weight</code>, а не upsample?</strong>
+Upsample копирует объекты редкого класса, но не добавляет новой информации: модель видит те же примеры много раз и запоминает их. Вес в функции потерь даёт тот же эффект на градиент без раздувания датасета. Downsample ещё хуже — он выбрасывает данные.</p>
+<p><strong>10. Что делает <code>eps=1e-4</code> в формуле веса?</strong>
+Ограничивает максимальный вес. Если класс не встретился ни разу, деление на ноль дало бы бесконечность. С <code>eps</code> минимальный счётчик равен 0.0001, а максимальный вес — 10 000. Это защита от численного взрыва, а не содержательный параметр.</p>
+<p><strong>11. Что произойдёт со словом длиннее 33 символов?</strong>
+Срез <code>[:max_len]</code> обрежет его до 33 символов, и модель не увидит конец слова. Для редких длинных слов это потеря признаков; для обычных — норма. Принципиальное лечение — архитектура переменной длины, например рекуррентная.</p>
+<p><strong>12. Почему <code>argmax(axis=1)</code>, а не <code>axis=0</code>?</strong>
+<code>proba</code> имеет форму <code>(N, 18)</code>: строки — слова, столбцы — классы. <code>axis=1</code> ищет максимум внутри каждой строки, то есть лучший класс для каждого слова. <code>axis=0</code> искал бы лучший объект для каждого класса, что бессмысленно.</p>
 <div class="check-list">
 <ul>
 <li>CoNLL — формат слово + тег; число тегов задаёт число выходных нейронов.</li>
@@ -4121,6 +4670,8 @@ def balanced_weights(y, n_tags=18, eps=1e-4):
 <li>Softmax — удобная шкала, а не строгая вероятность; решение принимает <code>argmax</code>.</li>
 <li>При дисбалансе accuracy врёт: смотри AUC PR, <abbr title="метрика F1 — гармоническое среднее precision и recall">F1</abbr> и confusion matrix.</li>
 <li>Вместо up/downsampling — <code>class_weight</code>, обратный частоте, с ограничением <code>eps</code>.</li>
+<li><code>argmax(axis=1)</code> — по классам внутри строки; <code>int(k)</code> — ключ для <code>id2label</code>.</li>
+<li>Слово длиннее 33 обрезается; для переменной длины нужна другая архитектура.</li>
 </ul>
 </div>
 <div class="homework">
@@ -4131,8 +4682,6 @@ def balanced_weights(y, n_tags=18, eps=1e-4):
 <li><strong>С нуля:</strong> собери char-CNN, обучи до остановки <code>val_loss</code>, построй <code>classification_report</code> и <code>confusion_matrix</code>, затем прогони три незнакомых слова и выведи пары <code>слово — тег</code>.</li>
 </ol>
 </div>
-<p><strong>Защита:</strong> объясни каждую строку своего кода и назови проверку.</p>
-<textarea data-save="ai-12-mistake" placeholder="Где я ошибся и как это заметить в следующий раз" rows="4"></textarea>
 </section>
 <div class="mission-controls">
   <button type="button" class="mission-btn mission-btn--ghost" data-prev>Назад</button>

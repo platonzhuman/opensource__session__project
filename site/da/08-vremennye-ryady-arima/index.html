@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Зачем прогнозу стационарность, как её проверяют двумя половинами и Дики–Фуллером, что делают Бокс–Кокс и дифференцирование и как из p, d, q собирается ARIMA.">
+        <meta name="description" content="Проверка стационарности двумя способами, Бокс–Кокс с лямбдой, дифференцирование с обратным восстановлением и три числа ARIMA — построчно и посимвольно.">
       
       
       
@@ -1396,18 +1396,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#arima" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Временные ряды: стационарность и ARIMA
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Временные ряды: стационарность и ARIMA">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1417,45 +1405,101 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Две половины и Дики–Фуллер
+        2. Два определения стационарности
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#3-t-" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Бокс–Кокс: преобразование без гарантии
+        3. Две половины и t-статистика
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Дифференцирование: вычитаем предыдущее
+        4. Критерий Дики–Фуллера
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#5-p-d-q" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Три буквы: p, d, q
+        5. Бокс–Кокс: преобразование без гарантии
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Дифференцирование и обратное интегрирование
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-p-d-q" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Три буквы: p, d, q
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Что смотрят после прогноза
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Проверка стационарности
       
     </span>
   </a>
@@ -1463,7 +1507,73 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Преобразование и восстановление
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-arima" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. ARIMA: обучение и прогноз
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Аргументы и токены API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -1472,45 +1582,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Перенеси в свой разбор
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        Напиши с нуля и ответь Берганту
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3774,18 +3874,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#arima" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Временные ряды: стационарность и ARIMA
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Временные ряды: стационарность и ARIMA">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3795,45 +3883,101 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Две половины и Дики–Фуллер
+        2. Два определения стационарности
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#3-t-" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Бокс–Кокс: преобразование без гарантии
+        3. Две половины и t-статистика
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Дифференцирование: вычитаем предыдущее
+        4. Критерий Дики–Фуллера
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#5-p-d-q" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Три буквы: p, d, q
+        5. Бокс–Кокс: преобразование без гарантии
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Дифференцирование и обратное интегрирование
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-p-d-q" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Три буквы: p, d, q
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Что смотрят после прогноза
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Проверка стационарности
       
     </span>
   </a>
@@ -3841,7 +3985,73 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Преобразование и восстановление
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-arima" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. ARIMA: обучение и прогноз
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Аргументы и токены API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -3850,45 +4060,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Перенеси в свой разбор
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        Напиши с нуля и ответь Берганту
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3919,6 +4119,8 @@
 
 
 
+  <h1>Временные ряды: стационарность и ARIMA</h1>
+
 <div class="mission" data-hint-default="Сначала попытка. Потом проверка. Решение — после третьей попытки." data-mission="da-08" data-review="1,3,7,14,30" data-review-url="../../review/" data-skills="da" data-strict="1" data-subtopic="da-08" data-title="Временные ряды: стационарность и ARIMA">
 <div class="mission-top">
   <span class="mission-kicker">Анализ данных · Временные ряды: стационарность и ARIMA · 7 шагов</span>
@@ -3929,83 +4131,93 @@
 <p><span class="mission-label">Шаг 1 · зачем · 3 минуты</span></p>
 <h2 id="_1">Зачем это<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="lesson-lead">
-<p>До этого мы предсказывали точку по другим признакам. Здесь появляется время: значение зависит от предыдущих значений того же ряда. На экзамене это выглядит так: тебе дают ряд и <code>ARIMA(...).fit()</code>, и ты за 90 секунд говоришь, что такое <code>d</code>, почему ряд дифференцировали и что будет с прогнозом через двадцать шагов. Дальше — найти модель, обученную на нестационарном ряде, и написать проверку стационарности самому.</p>
+<p>До этого мы предсказывали точку по другим признакам. Здесь появляется время: значение зависит от предыдущих значений того же ряда, и порядок точек выбросить нельзя. На экзамене дают ряд и две строки — <code>adfuller(y)</code> и <code>ARIMA(train, order=(15, 1, 0))</code> — и просят объяснить каждую цифру. Дальше — найти модель, обученную на нестационарном ряде, и написать преобразование с обратным восстановлением самому.</p>
 </div>
 <div class="exam-box">
 <p><strong>Что спрашивают на экзамене</strong></p>
 <ul>
-<li>«Что делает этот код?» — <code>adfuller(y)</code> и <code>ARIMA(train, order=(15, 1, 0))</code>: что на входе, что на выходе, что означает каждая цифра.</li>
-<li>«Где ошибка?» — прогноз дифференцированного ряда сравнили с исходным, <code>d=0</code> на ряде с трендом, тест взяли из середины.</li>
-<li>«Напиши» — проверку стационарности, дифференцирование с обратным восстановлением, подбор <code>p, d, q</code> по тесту.</li>
+<li>«Что делает этот код?» — <code>adfuller(y)[1]</code>, <code>order=(15, 1, 0)</code>, <code>.forecast(len(test))</code>: что на входе, что на выходе, что означает каждая цифра и зачем квадратные скобки.</li>
+<li>«Где ошибка?» — прогноз разностей сравнили с исходным рядом, <code>d=0</code> на ряде с трендом, <code>half</code> посчитали как <code>len(y) / 2</code>.</li>
+<li>«Напиши» — проверку стационарности, дифференцирование с восстановлением уровня, подбор <code>p, d, q</code> по тесту.</li>
 </ul>
 </div>
 </section>
 <section class="mission-step" data-step="2">
 <p><span class="mission-label">Шаг 2 · теория · 12 минут</span></p>
 <h2 id="_2">Ключевые идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h1 id="arima">Временные ряды: стационарность и ARIMA<a class="headerlink" href="#arima" title="Permanent link">&para;</a></h1>
 <h2 id="1">1. Прогноз, который живёт долго<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>«Для того, чтобы сделать хороший прогноз, самое главное, что у вас требуется от прогноза, чтобы он работал как можно дольше».</p>
 </blockquote>
-<p>Ряд, у которого плывёт среднее, предсказуем ровно на длину памяти модели: ARIMA выучит уровень на обучающем куске, а через двадцать шагов выдаст это же среднее — и оно уже не будет иметь отношения к реальности. Поэтому прежде чем строить модель, ряд приводят к состоянию, в котором его характеристики не меняются во времени.</p>
+<p>Ряд, у которого плывёт среднее, предсказуем ровно на длину памяти модели. ARIMA выучит уровень на обучающем куске, а через двадцать шагов выдаст это же среднее — и оно уже не будет иметь отношения к реальности:</p>
+<blockquote>
+<p>«У нас этот отрезок времени порядка 20 точек. А дальше он у вас выдает среднее значение».</p>
+</blockquote>
+<p>Поэтому ряд приводят к состоянию, в котором его характеристики не меняются во времени: только тогда коэффициенты модели имеют смысл.</p>
+<h2 id="2">2. Два определения стационарности<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>«стационарность – это способность процесса не изменять свои основные характеристики».</p>
 </blockquote>
-<p>Определений два, и их важно не путать.</p>
+<p>Определений два, и на экзамене их спрашивают отдельно.</p>
 <ul>
-<li><strong>В узком смысле</strong> не меняются среднее и <abbr title="Среднеквадратичное отклонение">СКО</abbr>. Это то, что проверяют на практике.</li>
+<li><strong>В узком смысле</strong> не меняются среднее и <abbr title="Среднеквадратичное отклонение">СКО</abbr>. Это то, что реально проверяют на практике.</li>
 <li><strong>В широком смысле</strong> не меняется вообще любая характеристика, включая частоту и форму распределения.</li>
 </ul>
 <blockquote>
-<p>«Если у вас процесс стационарен в широком смысле, вам повезло».</p>
+<p>«Если у вас процесс стационарен в широком смысле, вам повезло. Это означает, что любые его характеристики, которые вы хотите измерить, они никогда не будут изменяться во времени».</p>
+<p>«В узком смысле стационарный процесс это тот, у которого среднее и <abbr title="Среднеквадратичное отклонение">СКО</abbr> не меняется во времени».</p>
 </blockquote>
 <p>Пример из записи: сигнал с постоянным средним и <abbr title="Среднеквадратичное отклонение">СКО</abbr>, у которого меняется период. Формально он стационарен в узком смысле, но характеристика плывёт — и преобразование Фурье по всей длине такого ряда бессмысленно.</p>
-<div class="callout callout--rule">
-<p><strong>Правило экзамена.</strong> Увидел <code>ARIMA</code> без дифференцирования на ряде с трендом — ищи, где ряд превращали в стационарный. Если нигде — это ошибка, а не настройка.</p>
-</div>
-<h2 id="2">2. Две половины и Дики–Фуллер<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h2 id="3-t-">3. Две половины и t-статистика<a class="headerlink" href="#3-t-" title="Permanent link">&para;</a></h2>
 <p>Самый дешёвый способ — разрезать ряд пополам и сравнить средние.</p>
 <blockquote>
 <p>«Самый простой способ математически это показать, это разделить ваш датасет на две части… посчитать среднее по левой части и среднее по правой части. И сравнить их».</p>
+<p>«надо взять среднее по одному куску, вычесть среднее по другому куску и поделить на какую-то сигму из центральной предельной теоремы».</p>
 </blockquote>
-<p>Сравнивать «на глаз» не надо: считаем t-статистику.</p>
+<p>Знаменатель — не одна сигма, а корень из суммы двух дробей, потому что у каждой половины своя дисперсия и своё число точек:</p>
+<blockquote>
+<p>«Сигма 1 в квадрате на n1 плюс сигма 2 в квадрате на n2».</p>
+</blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">adfuller</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">half</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">m1</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">y</span><span class="p">[</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">y</span><span class="p">[</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">m1</span> <span class="o">-</span> <span class="n">m2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">half</span> <span class="o">+</span> <span class="n">s2</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">half</span><span class="p">)</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">adfuller</span><span class="p">(</span><span class="n">y</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">adfuller</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">half</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">m1</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">y</span><span class="p">[</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">y</span><span class="p">[</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">m1</span> <span class="o">-</span> <span class="n">m2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">half</span> <span class="o">+</span> <span class="n">s2</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">half</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">p_two</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
 </code></pre></div>
-<p>Знаменатель — «сигма из центральной предельной теоремы»: <code>s1²/n1 + s2²/n2</code>, корень из суммы. При <code>n &gt; 40</code> t-распределение практически совпадает с нормальным, поэтому порог — около двух.</p>
-<p>Второй инструмент — критерий Дики–Фуллера. В записи он называется «критерий Киттифуллера», функция — «puller», на самом деле это <code>adfuller</code>. Он возвращает статистику, p-value и критические значения на трёх уровнях: 0.10, 0.05, 0.01.</p>
+<p>При <code>n</code> больше сорока t-распределение практически совпадает с нормальным, поэтому порог — около двух: <code>|t|</code> меньше 1.96 — средние не различаются, больше — различаются. Проверка грубая: она смотрит только среднее.</p>
+<h2 id="4">4. Критерий Дики–Фуллера<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>Второй инструмент — формальный критерий на единичный корень. В записи он называется «критерий Киттифуллера», функция — «puller», на самом деле это <code>adfuller</code>.</p>
 <blockquote>
 <p>«мне он, честно говоря, не нравится. Он такой, работает на грани пола».</p>
 </blockquote>
+<p>Функция возвращает кортеж: статистику, p-value, число использованных лагов, число наблюдений и словарь критических значений на трёх уровнях — 0.10, 0.05, 0.01. Индекс <code>[1]</code> берёт из кортежа второй элемент, то есть p-value.</p>
 <div class="callout callout--warn">
 <p><strong>Расхождение в записи.</strong> Преподаватель формулирует вывод так: p-value меньше 0.05 — ряд нестационарен. В документации <code>statsmodels</code> наоборот: нулевая гипотеза — «есть единичный корень», и малое p её отвергает. На экзамене проговаривай гипотезу вслух: «нулевая — единичный корень; p мало, значит, ряд стационарен».</p>
 </div>
-<h2 id="3">3. Бокс–Кокс: преобразование без гарантии<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h2 id="5">5. Бокс–Кокс: преобразование без гарантии<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>Бокс–Кокс пытается стабилизировать дисперсию степенным преобразованием.</p>
 <blockquote>
 <p>«метод бокса-бокса контролируется хитрым очень параметром, который называется лямбда. Если у вас лямбда равно нулю, то ряд логарифмируется».</p>
+<p>«Ваш ряд возводится в эту самую степень лямбды, из нее вычитается единица и делится на лямбда».</p>
 </blockquote>
-<p>Формула: <code>(y**λ - 1) / λ</code>, а при <code>λ = 0</code> — предел, то есть <code>log(y)</code>. Лямбда подбирается так, чтобы ряд стал стационарным. Логарифм от отрицательных значений не берётся, поэтому в коде ряд сначала поднимают:</p>
+<p>Формула: <code>(y**λ - 1) / λ</code>, а при <code>λ = 0</code> — предел, то есть <code>log(y)</code>. Лямбда подбирается так, чтобы ряд стал стационарным. Логарифм от отрицательных значений не берётся, поэтому ряд сначала сдвигают вверх: если минимум отрицателен, вычитание <code>1.1 * min</code> поднимает все точки выше нуля с запасом в десять процентов.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">boxcox</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">shifted</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="mf">1.1</span> <span class="o">*</span> <span class="n">data</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">y_bc</span><span class="p">,</span> <span class="n">lam</span> <span class="o">=</span> <span class="n">boxcox</span><span class="p">(</span><span class="n">shifted</span><span class="p">)</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">lam</span><span class="p">)</span>
 </code></pre></div>
-<p>На занятии лямбда вышла около нуля — то есть преобразование выродилось в логарифм, и ряд всё равно остался нестационарным.</p>
+<p>Функция возвращает два значения: преобразованный массив и подобранную лямбду. На занятии лямбда вышла около нуля — преобразование выродилось в логарифм, и ряд всё равно остался нестационарным.</p>
 <blockquote>
 <p>«Вот поэтому я и не люблю преобразование фокса в фокса. Никакой гарантии результата».</p>
 </blockquote>
 <p>Практический вывод: Бокс–Кокс — попытка, а не гарантия; проверять её надо тем же <code>adfuller</code>.</p>
-<h2 id="4">4. Дифференцирование: вычитаем предыдущее<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<h2 id="6">6. Дифференцирование и обратное интегрирование<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>«все, что вам надо, это вам надо из значения ряда вычесть предыдущие. Вот это будет наше волшебное преобразование, которое сделает ряд стационарным».</p>
 </blockquote>
@@ -4013,14 +4225,14 @@
 <blockquote>
 <p>«Сезонное дифференцирование позволяет вам вытащить из вашего ряда сезон… Вы вот из этого значения вычитаете значение сезон назад».</p>
 </blockquote>
-<p>На занятии сезон взяли 34. После обычного и сезонного дифференцирования ряд снова прогоняли через критерий — вот это и есть цикл «преобразовал → проверил → преобразовал ещё раз».</p>
+<p>На занятии сезон взяли 34. После обычного и сезонного дифференцирования ряд снова прогоняли через критерий — вот это и есть цикл «преобразовал, проверил, преобразовал ещё раз».</p>
 <p>Обратная операция — интегрирование: если есть производная, исходную функцию восстанавливают накопленной суммой плюс начальное значение.</p>
 <blockquote>
 <p>«Давайте просто проинтегрируем. То есть если у нас есть производная, то исходную функцию восстановить достаточно просто».</p>
 </blockquote>
-<p>В коде это <code>np.r_[y[0], d].cumsum()</code>: первое значение ряда плюс накопленная сумма разностей. Забыть этот шаг — самая дорогая ошибка в теме, потому что метрика при этом считается, но сравнивает разные величины.</p>
-<h2 id="5-p-d-q">5. Три буквы: p, d, q<a class="headerlink" href="#5-p-d-q" title="Permanent link">&para;</a></h2>
-<p><code>ARIMA(p, d, q)</code> — три числа, и на экзамене спрашивают именно их смысл.</p>
+<p>В коде это <code>np.r_[y[0], d].cumsum()</code>. Забыть этот шаг — самая дорогая ошибка в теме, потому что метрика при этом считается, но сравнивает разные величины.</p>
+<h2 id="7-p-d-q">7. Три буквы: p, d, q<a class="headerlink" href="#7-p-d-q" title="Permanent link">&para;</a></h2>
+<p><code>ARIMA(p, d, q)</code> — три числа, и спрашивают именно их смысл.</p>
 <ul>
 <li><strong>p</strong> — порядок авторегрессии: по скольким предыдущим значениям строим регрессию.</li>
 <li><strong>d</strong> — сколько раз ряд продифференцировали.</li>
@@ -4029,6 +4241,7 @@
 <blockquote>
 <p>«первый параметр у нас отвечает за авторегрессию… мы хотим построить авторегрессию по 15 предыдущим значениям».</p>
 <p>«она означает интегрейтинг. Это количество интегрированных моделей».</p>
+<p>«Средний параметр – это количество дифференцированных».</p>
 </blockquote>
 <p>Порядки читают по коррелограммам: у AR(p) PACF обрывается после лага p, у MA(q) — ACF. В записи эта связка проговорена сбивчиво, поэтому на экзамене назови правило явно: PACF — корреляция с остатком после учёта промежуточных лагов.</p>
 <p>Цена роста <code>p</code> — не точность, а ресурсы:</p>
@@ -4036,82 +4249,496 @@
 <p>«когда вы начнете увеличивать вот это число 15, у вас будет совершенно жутко увеличиваться потребующиеся ресурсы».</p>
 <p>«Модель Арима очень ресурсоемкая. Хуже нее только страна».</p>
 </blockquote>
-<p>На датасете в 75 тысяч строк модель строит матрицу размером с датасет — отсюда и совет:</p>
+<p>На датасете в 75 тысяч строк модель строит матрицу размером с датасет — отсюда совет:</p>
 <blockquote>
 <p>«обучающий датасет советую брать побольше, а коэффициентики, которые у вас в модели ARIMA, поменьше».</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.arima.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARIMA</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="mi">200</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">200</span><span class="p">:]</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ARIMA</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">))</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">resid</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">pred</span><span class="p">))</span>
-</code></pre></div>
-<p>С <code>d = 0</code> прогноз на занятии выходил на среднее уже через двадцать точек. С <code>d = 1</code> стало лучше — модель работала с приращениями, а не с уровнем.</p>
+<h2 id="8">8. Что смотрят после прогноза<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<p>Модель обучена — работа только началась. Смотрят на остатки: среднее должно быть нулевым, остатки стационарны и нормальны. Это тема следующего урока, но связка важна уже здесь: <code>model.resid</code> — такой же ряд, и к нему применимы те же два критерия.</p>
 </section>
 <section class="mission-step" data-step="3">
-<p><span class="mission-label">Шаг 3 · объясни код · 90 секунд</span></p>
-<h2 id="_3">Проверь модель<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><span class="mission-label">Шаг 3 · код по строкам · 15 минут</span></p>
+<h2 id="_3">Код по строкам<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>На экзамене показывают код и просят объяснить <strong>каждую строку и каждый символ</strong>. Ниже — тот же код, разобранный по схеме «тип и форма, операция, что будет, если». Строки импорта разобраны один раз, в 3.1.</p>
+<h3 id="31">3.1. Проверка стационарности<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">adfuller</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">half</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">m1</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">y</span><span class="p">[</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">y</span><span class="p">[</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">m1</span> <span class="o">-</span> <span class="n">m2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">half</span> <span class="o">+</span> <span class="n">s2</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">half</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">p_two</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">p_adf</span> <span class="o">=</span> <span class="n">adfuller</span><span class="p">(</span><span class="n">y</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">p_two</span><span class="p">,</span> <span class="n">p_adf</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import numpy as np</code></td>
+<td><code>import</code> — подключить модуль; <code>as</code> — задать короткое имя; <code>np</code> — это имя, а не часть библиотеки</td>
+<td>Написать <code>import numpy</code> — придётся писать <code>numpy.sqrt</code>, старый код с <code>np.</code> упадёт с <code>NameError</code></td>
+</tr>
+<tr>
+<td><code>from scipy.stats import norm</code></td>
+<td><code>from ... import ...</code> — взять из модуля одно имя; <code>scipy.stats</code> — подмодуль распределений; точка — вложенность</td>
+<td>Взять <code>scipy</code> целиком — <code>norm</code> не появится, будет <code>NameError</code></td>
+</tr>
+<tr>
+<td><code>from statsmodels.tsa.stattools import adfuller</code></td>
+<td><code>statsmodels</code> — библиотека статистики; <code>tsa</code> — анализ временных рядов; <code>stattools</code> — статистические тесты; <code>adfuller</code> — функция критерия</td>
+<td>Импортировать <code>statsmodels.tsa.arima</code> — там <code>adfuller</code> нет</td>
+</tr>
+<tr>
+<td><code>half = len(y) // 2</code></td>
+<td><code>len(y)</code> — число элементов; <code>//</code> — целочисленное деление, отбрасывает остаток; <code>=</code> — присваивание</td>
+<td><code>len(y) / 2</code> даст <code>float</code>; <code>y[:150.0]</code> — <code>TypeError</code>, срез ждёт целое</td>
+</tr>
+<tr>
+<td><code>m1, m2 = y[:half].mean(), y[half:].mean()</code></td>
+<td>Слева кортеж из двух имён; <code>y[:half]</code> — срез от начала до <code>half</code> не включая; <code>y[half:]</code> — от <code>half</code> до конца; <code>.mean()</code> — среднее</td>
+<td>Перепутать границы: <code>y[:half+1]</code> и <code>y[half+1:]</code> — половины перестанут быть равными по длине</td>
+</tr>
+<tr>
+<td><code>s1, s2 = y[:half].std(ddof=1), ...</code></td>
+<td><code>.std()</code> — стандартное отклонение; <code>ddof=1</code> — «делить на <code>n-1</code>», выборочная оценка</td>
+<td><code>ddof=0</code> — генеральное <abbr title="Среднеквадратичное отклонение">СКО</abbr>, чуть меньше; на длинном ряде разница мала, на коротком исказит t</td>
+</tr>
+<tr>
+<td><code>t = (m1 - m2) / np.sqrt(...)</code></td>
+<td><code>t</code> — имя статистики; <code>-</code> — разность средних; <code>/</code> — деление; <code>np.sqrt</code> — корень; <code>s1**2</code> — квадрат через <code>**</code></td>
+<td>Убрать корень — знаменатель станет дисперсией, t вырастет в разы и «найдёт» различие там, где его нет</td>
+</tr>
+<tr>
+<td><code>p_two = 2 * (1 - norm.cdf(abs(t)))</code></td>
+<td><code>norm.cdf</code> — функция распределения нормали; <code>abs</code> — модуль; <code>1 - cdf</code> — вероятность хвоста; <code>2 *</code> — два хвоста</td>
+<td>Убрать <code>2 *</code> — получишь одностороннее p, оно вдвое меньше, и решение изменится</td>
+</tr>
+<tr>
+<td><code>p_adf = adfuller(y)[1]</code></td>
+<td><code>adfuller(y)</code> возвращает кортеж; <code>[1]</code> — второй элемент, p-value; нумерация с нуля</td>
+<td>Взять <code>[0]</code> — получишь статистику, а не p; сравнивать её с 0.05 бессмысленно</td>
+</tr>
+<tr>
+<td><code>print(t, p_two, p_adf)</code></td>
+<td><code>print</code> — вывод; запятые разделяют аргументы, выводятся через пробел</td>
+<td>Склеить строкой <code>t + p_two</code> — <code>TypeError</code>: число и строка не складываются</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32">3.2. Преобразование и восстановление<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">boxcox</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">shifted</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="mf">1.1</span> <span class="o">*</span> <span class="n">data</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">y_bc</span><span class="p">,</span> <span class="n">lam</span> <span class="o">=</span> <span class="n">boxcox</span><span class="p">(</span><span class="n">shifted</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">d</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">y_bc</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">d_season</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">y_bc</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="mi">34</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">level</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">y_bc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shifted = data.x - 1.1 * data.x.min()</code></td>
+<td><code>data.x</code> — столбец как атрибут; <code>.min()</code> — минимум; <code>1.1 *</code> — запас десять процентов; <code>-</code> — сдвиг всей колонки</td>
+<td>Убрать сдвиг — <code>boxcox</code> не сможет подобрать лямбду: логарифм от неположительных не определён</td>
+</tr>
+<tr>
+<td><code>y_bc, lam = boxcox(shifted)</code></td>
+<td>Функция возвращает <strong>кортеж из двух</strong>: массив и лямбду; слева два имени, порядок важен</td>
+<td>Перепутать порядок — <code>lam</code> станет массивом, а преобразование числом; следующая строка упадёт</td>
+</tr>
+<tr>
+<td><code>d = pd.Series(y_bc).diff().dropna()</code></td>
+<td><code>pd.Series(...)</code> — обернуть массив в ряд с индексом; <code>.diff()</code> — разность с предыдущим; <code>.dropna()</code> — выбросить первый <code>NaN</code></td>
+<td>Без <code>.dropna()</code> первый <code>NaN</code> попадёт в <code>ARIMA</code>, и <code>fit</code> упадёт или выкинет точку молча</td>
+</tr>
+<tr>
+<td><code>d_season = pd.Series(y_bc).diff(34).dropna()</code></td>
+<td><code>.diff(34)</code> — разность со значением 34 шага назад, то есть сезонное дифференцирование; <code>34</code> — период <code>S</code></td>
+<td>Поставить <code>diff(1)</code> — получишь обычное дифференцирование, сезон останется в ряде</td>
+</tr>
+<tr>
+<td><code>level = np.r_[y_bc[0], d].cumsum()</code></td>
+<td><code>np.r_[...]</code> — склейка в один массив; <code>y_bc[0]</code> — начальное значение-якорь; <code>.cumsum()</code> — накопленная сумма</td>
+<td>Забыть якорь — накопленная сумма начнётся с нуля, и весь ряд съедет на константу</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-arima">3.3. ARIMA: обучение и прогноз<a class="headerlink" href="#33-arima" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.arima.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARIMA</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean_squared_error</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="mi">200</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">200</span><span class="p">:]</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ARIMA</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">))</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">resid</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">pred</span><span class="p">))</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from statsmodels.tsa.arima.model import ARIMA</code></td>
+<td>Путь из трёх уровней: библиотека, раздел <code>tsa</code>, пакет <code>arima</code>, модуль <code>model</code>, класс <code>ARIMA</code></td>
+<td>Взять старый <code>statsmodels.tsa.arima_model</code> — в новых версиях модуля нет, будет <code>ModuleNotFoundError</code></td>
+</tr>
+<tr>
+<td><code>train, test = y[:200], y[200:]</code></td>
+<td>Два среза одного ряда: первые 200 точек и всё после; запятая создаёт кортеж</td>
+<td>Взять <code>y[:200]</code> и <code>y[100:]</code> — train и test пересекутся, оценка станет завышенной</td>
+</tr>
+<tr>
+<td><code>model = ARIMA(train, order=(15, 1, 0)).fit()</code></td>
+<td><code>ARIMA(...)</code> — конструктор; <code>train</code> — ряд; <code>order=</code> — именованный аргумент; <code>(15, 1, 0)</code> — кортеж из трёх чисел: p, d, q; <code>.fit()</code> — обучить и вернуть результат</td>
+<td>Поставить <code>order=(15, 0, 0)</code> на ряде с трендом — модель будет догонять уровень, прогноз уедет на среднее</td>
+</tr>
+<tr>
+<td><code>pred = model.forecast(len(test))</code></td>
+<td><code>.forecast(steps)</code> — прогноз на <code>steps</code> шагов вперёд; <code>len(test)</code> — столько же точек, сколько в тесте</td>
+<td><code>forecast(20)</code> при тесте в 60 точек — сравнение с <code>test</code> упадёт по длине</td>
+</tr>
+<tr>
+<td><code>model.resid.describe()</code></td>
+<td><code>.resid</code> — остатки обученной модели как ряд; <code>.describe()</code> — count, mean, std, min, квартили, max</td>
+<td>Смотреть только <code>mean</code> — пропустишь хвосты: среднее ноль, а выбросы раздувают MSE</td>
+</tr>
+<tr>
+<td><code>mean_squared_error(test, pred)</code></td>
+<td>Функция берёт два массива одинаковой длины и считает среднее квадратов разностей; порядок аргументов на результат не влияет</td>
+<td>Подать <code>pred</code> из модели на разностях и <code>test</code> в уровнях — числа будут про разное, MSE потеряет смысл</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--rule">
+<p><strong>Правило ответа.</strong> На каждый фрагмент говори три вещи: <strong>тип/форма</strong> (<code>train</code> — ряд из 200 чисел, <code>order</code> — кортеж из трёх <code>int</code>), <strong>операция</strong> (что делает вызов), <strong>следствие</strong> (что изменится, если аргумент поменять). Этого достаточно для тройки и почти достаточно для четвёрки.</p>
+</div>
+</section>
+<section class="mission-step" data-step="4">
+<p><span class="mission-label">Шаг 4 · символы и аргументы · 12 минут</span></p>
+<h2 id="_4">Символы и аргументы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Этот словарь Бергант спрашивает отдельно. Учи не «что такое ARIMA», а <strong>что означает конкретный символ в конкретной строке</strong>.</p>
+<h3 id="41-python">4.1. Символы Python в этом коде<a class="headerlink" href="#41-python" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Символ</th>
+<th>Значение</th>
+<th>Пример</th>
+<th>Ошибка, если перепутать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>присваивание</td>
+<td><code>t = (m1 - m2) / ...</code></td>
+<td><code>==</code> — сравнение, вернёт <code>True/False</code>, имя не создастся</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>срез, а не блок</td>
+<td><code>y[:half]</code>, <code>y[half:]</code></td>
+<td><code>y[half]</code> без двоеточия — один элемент, а не часть ряда</td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>целочисленное деление</td>
+<td><code>len(y) // 2</code></td>
+<td><code>/</code> даст <code>100.0</code>, срез сломается</td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>степень</td>
+<td><code>s1**2</code></td>
+<td><code>s1^2</code> — это побитовое исключающее ИЛИ, не квадрат</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>разделитель аргументов и кортежа</td>
+<td><code>order=(15, 1, 0)</code></td>
+<td><code>(15 1 0)</code> — <code>SyntaxError</code>; <code>15, 1, 0</code> без скобок тоже кортеж</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>доступ к атрибуту или методу</td>
+<td><code>y.mean()</code>, <code>model.resid</code></td>
+<td><code>y mean()</code> — синтаксическая ошибка</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>вызов функции; пустые — вызов без аргументов</td>
+<td><code>.fit()</code>, <code>.dropna()</code></td>
+<td>без <code>()</code> метод не выполнится, останется объектом</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>индекс, срез, список</td>
+<td><code>adfuller(y)[1]</code>, <code>y[:200]</code></td>
+<td><code>adfuller(y)(1)</code> — попытка вызвать кортеж</td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>часть имени, не спецсимвол</td>
+<td><code>p_two</code>, <code>y_bc</code></td>
+<td>думать, что <code>_</code> что-то делает — нет</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>комментарий до конца строки</td>
+<td><code># тест не трогаем</code></td>
+<td>код после <code>#</code> не выполнится</td>
+</tr>
+<tr>
+<td><code>"</code> / <code>'</code></td>
+<td>строка</td>
+<td><code>method="wilson"</code></td>
+<td>имя без кавычек — <code>NameError</code></td>
+</tr>
+<tr>
+<td><code>(n,)</code></td>
+<td>кортеж из одного элемента</td>
+<td><code>input_shape=(64,)</code></td>
+<td><code>(64)</code> — просто число в скобках</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-api">4.2. Аргументы и токены API<a class="headerlink" href="#42-api" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Токен</th>
+<th>Что это</th>
+<th>Что означает</th>
+<th>Что будет, если</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y</code></td>
+<td>ряд</td>
+<td>одномерный массив значений по времени</td>
+<td>подать матрицу <code>(n, k)</code> — <code>ARIMA</code> обучится на первом столбце или упадёт</td>
+</tr>
+<tr>
+<td><code>half</code></td>
+<td>граница половин</td>
+<td><code>len(y) // 2</code>, целое число</td>
+<td>считать по <code>len(y) / 2</code> — срез с <code>float</code> даст <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>ddof=1</code></td>
+<td>дельта степеней свободы</td>
+<td>делить сумму квадратов на <code>n-1</code></td>
+<td><code>ddof=0</code> — смещённая оценка, t чуть завышен</td>
+</tr>
+<tr>
+<td><code>norm.cdf</code></td>
+<td>функция распределения</td>
+<td>вероятность значения не больше <code>x</code></td>
+<td><code>norm.pdf</code> — плотность, хвост так не считается</td>
+</tr>
+<tr>
+<td><code>adfuller</code></td>
+<td>критерий Дики–Фуллера</td>
+<td>проверяет нулевую «есть единичный корень»</td>
+<td>верить знаку p «наоборот» — вывод перевернётся</td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td>индекс кортежа</td>
+<td>второй элемент — p-value</td>
+<td><code>[0]</code> — статистика, не p</td>
+</tr>
+<tr>
+<td><code>boxcox</code></td>
+<td>преобразование Бокса–Кокса</td>
+<td>возвращает <code>(массив, лямбда)</code></td>
+<td>ждать один массив — распаковка в два имени упадёт</td>
+</tr>
+<tr>
+<td><code>lam</code></td>
+<td>подобранная лямбда</td>
+<td><code>0</code> означает логарифм</td>
+<td>считать её входным параметром — она выход</td>
+</tr>
+<tr>
+<td><code>diff()</code></td>
+<td>разность</td>
+<td><code>y[t] - y[t-1]</code></td>
+<td><code>diff(34)</code> — уже сезонная разность</td>
+</tr>
+<tr>
+<td><code>dropna()</code></td>
+<td>удаление пропусков</td>
+<td>убирает <code>NaN</code> после <code>diff</code></td>
+<td>без него <code>fit</code> упадёт на пропуске</td>
+</tr>
+<tr>
+<td><code>np.r_[...]</code></td>
+<td>склейка массивов</td>
+<td>ставит якорь перед разностями</td>
+<td><code>np.c_</code> — склеит по столбцам, форма изменится</td>
+</tr>
+<tr>
+<td><code>cumsum()</code></td>
+<td>накопленная сумма</td>
+<td>обратное интегрирование</td>
+<td><code>sum()</code> — одно число вместо ряда</td>
+</tr>
+<tr>
+<td><code>ARIMA</code></td>
+<td>класс модели</td>
+<td>авторегрессия + интегрирование + скользящее среднее</td>
+<td><code>AR</code> — без <code>d</code> и <code>q</code>, тренд останется</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>порядок модели</td>
+<td>кортеж <code>(p, d, q)</code></td>
+<td>список <code>[15, 1, 0]</code> обычно примут, но кортеж — канон</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>авторегрессия</td>
+<td>сколько прошлых значений в уравнении</td>
+<td><code>p=0</code> — модель не видит истории, останется среднее</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>интегрирование</td>
+<td>сколько раз вычли предыдущее</td>
+<td><code>d=0</code> на тренде — прогноз выйдет на среднее</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>скользящее среднее</td>
+<td>сколько прошлых ошибок в уравнении</td>
+<td><code>q</code> растёт — ресурсы растут, точность не гарантирована</td>
+</tr>
+<tr>
+<td><code>.fit()</code></td>
+<td>обучение</td>
+<td>подбор коэффициентов</td>
+<td>без <code>.fit()</code> у объекта нет <code>.forecast</code></td>
+</tr>
+<tr>
+<td><code>.forecast(n)</code></td>
+<td>прогноз</td>
+<td><code>n</code> шагов вперёд, возвращает массив</td>
+<td><code>n</code> больше теста — длины не совпадут</td>
+</tr>
+<tr>
+<td><code>.resid</code></td>
+<td>остатки</td>
+<td>ряд <code>факт - прогноз</code> по обучению</td>
+<td>путать с <code>pred</code> — там будущее, тут прошлое</td>
+</tr>
+<tr>
+<td><code>mean_squared_error</code></td>
+<td>MSE</td>
+<td>среднее квадратов отклонений</td>
+<td>сравнивать ряды в разных масштабах — число бессмысленно</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--warn">
+<p><strong>Частая ловушка на экзамене.</strong> Спросят: «Что делает <code>adfuller(y)[1]</code>?» Правильный ответ: вызывает критерий, получает кортеж из пяти элементов и берёт второй — p-value. И сразу добавь гипотезу: нулевая — единичный корень, поэтому малое p означает стационарность. Без гипотезы ответ неполный.</p>
+</div>
+</section>
+<section class="mission-step" data-step="5">
+<p><span class="mission-label">Шаг 5 · объясни код · 90 секунд</span></p>
+<h2 id="_5">Проверь модель<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <div class="drill" data-kind="explain" data-seconds="90">
 <div class="drill__bar">
 <span class="drill__tag">drill · объясни за 90 секунд</span>
 <button class="drill__start" type="button">Старт</button>
 <span class="drill__timer">01:30</span>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">half</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">m1</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">y</span><span class="p">[</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">y</span><span class="p">[</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">m1</span> <span class="o">-</span> <span class="n">m2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">half</span> <span class="o">+</span> <span class="n">s2</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">half</span><span class="p">)</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">p_two_halves</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">p_adf</span> <span class="o">=</span> <span class="n">adfuller</span><span class="p">(</span><span class="n">y</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">half</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">m1</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">y</span><span class="p">[</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">y</span><span class="p">[</span><span class="n">half</span><span class="p">:]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">m1</span> <span class="o">-</span> <span class="n">m2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s1</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">half</span> <span class="o">+</span> <span class="n">s2</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">half</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">p_two</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">p_adf</span> <span class="o">=</span> <span class="n">adfuller</span><span class="p">(</span><span class="n">y</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
 </code></pre></div>
 <div class="drill__qs">
 <ol>
+<li>Что означает <code>//</code> в первой строке и почему не <code>/</code>?</li>
 <li>Что проверяет каждая из двух величин — <code>t</code> и <code>p_adf</code>?</li>
 <li>Почему в знаменателе две дроби, а не одна сигма?</li>
-<li>Что означает <code>p_two_halves = 0.4</code>?</li>
-<li>Что ты сделаешь с рядом, если <code>p_adf</code> окажется большим?</li>
+<li>Что означает <code>p_two = 0.4</code> и что — <code>p_adf = 0.4</code>?</li>
 </ol>
 </div>
 <details class="drill__answer">
 <summary>Разбор</summary>
-<p><code>t</code> сравнивает средние двух половин: чем дальше от нуля, тем меньше шанс, что среднее не менялось. <code>p_adf</code> — p-value критерия Дики–Фуллера на единичный корень. Две дроби потому, что каждая половина имеет свою дисперсию и своё <code>n</code>. <code>p = 0.4</code> — различие средних не значимо, ряд по среднему можно считать стационарным. Большой <code>p_adf</code> — дифференцируем (или сначала Бокс–Кокс), затем проверяем снова.</p>
+<p><code>//</code> — целочисленное деление: срез требует целый индекс, а <code>len(y) / 2</code> даёт <code>float</code>. <code>t</code> сравнивает средние двух половин: чем дальше от нуля, тем меньше шанс, что среднее не менялось. <code>p_adf</code> — p-value критерия Дики–Фуллера на единичный корень. Две дроби потому, что каждая половина имеет свою дисперсию и своё <code>n</code>. <code>p</code> для t, равное 0.4, — различие средних не значимо. <code>p_adf = 0.4</code> — единичный корень не отвергнут, ряд считаем нестационарным и дифференцируем.</p>
 </details>
 </div>
 </section>
-<section class="mission-step" data-step="4">
-<p><span class="mission-label">Шаг 4 · найди и почини · 5 минут</span></p>
-<h2 id="_4">Посчитай и почини<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="6">
+<p><span class="mission-label">Шаг 6 · найди и почини · 5 минут</span></p>
+<h2 id="_6">Найди и почини<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <div class="drill drill--bug" data-kind="bug">
 <div class="drill__bar">
 <span class="drill__tag">drill · найди ошибку</span>
 <button class="drill__start" type="button">Показать разбор</button>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">d</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">d</span><span class="p">[:</span><span class="mi">200</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="mi">200</span><span class="p">:]</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ARIMA</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">))</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">mse</span> <span class="o">=</span> <span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">200</span><span class="p">:],</span> <span class="n">pred</span><span class="p">)</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"MSE:"</span><span class="p">,</span> <span class="n">mse</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">d</span><span class="p">[:</span><span class="mi">200</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="mi">200</span><span class="p">:]</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ARIMA</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">))</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">mse</span> <span class="o">=</span> <span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">200</span><span class="p">:],</span> <span class="n">pred</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"MSE:"</span><span class="p">,</span> <span class="n">mse</span><span class="p">)</span>
 </code></pre></div>
 <div class="drill__qs">
 <p>Здесь одна ошибка, из-за которой MSE не имеет смысла. Найди строку и объясни, что с чем сравнивается.</p>
 </div>
 <details class="drill__answer">
 <summary>Разбор</summary>
-<p>Последняя строка: <code>pred</code> — прогноз <strong>разностей</strong>, а <code>y[200:]</code> — <strong>исходный</strong> ряд. Разности колеблются около нуля, исходный ряд — около своего уровня, поэтому MSE будет огромным и ничего не скажет о качестве. Правильно — вернуть прогноз в исходный масштаб: <code>pred_level = y[199] + np.cumsum(pred)</code>, и только потом считать <code>mean_squared_error(y[200:], pred_level)</code>.</p>
+<p>Последняя строка: <code>pred</code> — прогноз <strong>разностей</strong> <code>d[200], d[201], ...</code>, а <code>y[200:]</code> — <strong>уровни</strong>. Разности колеблются около нуля, уровни — около своего значения, поэтому MSE будет огромным и ничего не скажет о качестве. Правильно — вернуть прогноз в исходный масштаб: <code>pred_level = y[200] + np.cumsum(pred)</code> и сравнивать с <code>y[201:]</code>: первая разность из прогноза — это <code>y[201] - y[200]</code>, поэтому якорь именно <code>y[200]</code>, последний уровень, который видела модель.</p>
 </details>
 </div>
+<p><strong>Что будет, если:</strong></p>
+<ol>
+<li>Заменить <code>np.diff(y)</code> на <code>y</code> — модель с <code>d=0</code> учится на уровнях, и прогноз выйдет на среднее.</li>
+<li>Взять <code>y[100:]</code> вместо <code>y[201:]</code> — длины не совпадут, <code>mean_squared_error</code> упадёт.</li>
+<li>Поставить <code>order=(15, 1, 0)</code> на разностный ряд — дифференцирование применится дважды.</li>
+<li>Взять якорь <code>y[199]</code> вместо <code>y[200]</code> — весь ряд съедет на одну разность.</li>
+</ol>
 </section>
-<section class="mission-step" data-step="5">
-<p><span class="mission-label">Шаг 5 · напиши с нуля · 15 минут</span></p>
-<h2 id="_5">Перенеси в свой разбор<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="7">
+<p><span class="mission-label">Шаг 7 · напиши и ответь · 20 минут</span></p>
+<h2 id="_7">Напиши с нуля и ответь Берганту<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <div class="drill drill--write" data-kind="write" data-seconds="900">
 <div class="drill__bar">
 <span class="drill__tag">drill · напиши с нуля · 15 минут</span>
@@ -4119,19 +4746,12 @@
 <span class="drill__timer">15:00</span>
 </div>
 <div class="drill__task">
-<p>Напиши две функции:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_stationary</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">season</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="sd">"""Возвращает (diff_series, restore) — преобразованный ряд</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="sd">    и функцию, которая по прогнозу возвращает исходный масштаб."""</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="n">forecast</span><span class="p">):</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="o">...</span>
-</code></pre></div>
-<p>Требования: поддержать обычное дифференцирование <code>d</code> раз и сезонное с периодом <code>season</code>. <code>restore</code> принимает прогноз разностей на будущее и возвращает значения в исходном масштабе.</p>
+<p>Напиши <code>make_stationary(series, d=1, season=None)</code>, которая возвращает пару <code>(diff_series, restore)</code>: преобразованный ряд и функцию, которая по прогнозу разностей возвращает исходный масштаб.</p>
+<p>Требования: поддержать обычное дифференцирование <code>d</code> раз и сезонное с периодом <code>season</code>. <code>restore</code> принимает прогноз на будущее и возвращает значения в исходном масштабе.</p>
 <p>Проверь так: возьми ряд из 200 точек, обучи преобразование на <code>y[:-12]</code> с <code>d=1, season=12</code> и подай на вход истинные значения преобразованного ряда на последних 12 шагах — восстановление должно совпасть с хвостом.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">_</span><span class="p">,</span> <span class="n">restore</span> <span class="o">=</span> <span class="n">make_stationary</span><span class="p">(</span><span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">12</span><span class="p">],</span> <span class="n">d</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">season</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">last</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">13</span><span class="p">]</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">25</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">12</span><span class="p">:]</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">24</span><span class="p">:</span><span class="o">-</span><span class="mi">12</span><span class="p">]])</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">restore</span><span class="p">(</span><span class="n">last</span><span class="p">),</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">12</span><span class="p">:])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">_</span><span class="p">,</span> <span class="n">restore</span> <span class="o">=</span> <span class="n">make_stationary</span><span class="p">(</span><span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">12</span><span class="p">],</span> <span class="n">d</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">season</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">last</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">13</span><span class="p">]</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">25</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">12</span><span class="p">:]</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">24</span><span class="p">:</span><span class="o">-</span><span class="mi">12</span><span class="p">]])</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">restore</span><span class="p">(</span><span class="n">last</span><span class="p">),</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">12</span><span class="p">:])</span>
 </code></pre></div>
 <p>Плюс <code>adfuller(...)[1]</code> после преобразования должен быть меньше, чем до.</p>
 </div>
@@ -4168,35 +4788,50 @@ def make_stationary(series, d=1, season=None):
 <p>Чек-лист: сезон снимается до обычного дифференцирования; для <code>diff</code> якорем служит <em>последнее</em> значение до дифференцирования, иначе прогноз поедет на константу; якоря разбираются в обратном порядке; сезон восстанавливается рекурсией <code>x[t] = x[t-season] + s[t]</code>; длина прогноза сохраняется; <code>adfuller</code> после преобразования даёт меньшее p, чем до.</p>
 </details>
 </div>
-</section>
-<section class="mission-step" data-step="6">
-<p><span class="mission-label">Шаг 6 · собери половину · 10 минут</span></p>
-<h2 id="_6">Собери половину<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p>Сделай половину задачи из шага 5: выпиши план и первые строки кода, не открывая эталон. Затем запиши, где остановился и что вызывает сомнение.</p>
-<textarea data-save="da-08-half" placeholder="План, первые строки, где остановился" rows="5"></textarea>
-</section>
-<section class="mission-step" data-step="7">
-<p><span class="mission-label">Шаг 7 · что сдать · 5 минут</span></p>
-<h2 id="_7">Что сдать<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="71">7.1. Вопросы, которые он задаст<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
+<p>Ответы короткие, но с точными терминами. Проговори вслух — на экзамене спрашивают именно формулировку.</p>
+<p><strong>1. Что означает <code>order=(15, 1, 0)</code>?</strong>
+Кортеж из трёх порядков: <code>p=15</code> — авторегрессия по пятнадцати предыдущим значениям, <code>d=1</code> — ряд один раз продифференцирован внутри модели, <code>q=0</code> — скользящего среднего нет. Порядок чисел задан жёстко, а не по позиции аргумента.</p>
+<p><strong>2. Почему <code>d=1</code>, а не <code>d=0</code>, на ряде с трендом?</strong>
+При <code>d=0</code> модель описывает уровень, а уровень растёт: обученная на прошлом, она выдаёт среднее по обучающему куску. При <code>d=1</code> модель работает с приращениями, которые колеблются около константы, а прогноз восстанавливается интегрированием.</p>
+<p><strong>3. Что вернёт <code>adfuller(y)</code>?</strong>
+Кортеж: статистику, p-value, число лагов, число наблюдений и словарь критических значений. Нам нужен второй элемент — <code>[1]</code>. Индексация с нуля, поэтому <code>[1]</code> — это p, а не статистика.</p>
+<p><strong>4. Как звучит нулевая гипотеза Дики–Фуллера и что значит <code>p=0.6</code>?</strong>
+Нулевая — «в ряде есть единичный корень», то есть ряд нестационарен. <code>p=0.6</code> — единичный корень не отвергнут: дифференцируем и проверяем снова. Малое p, наоборот, отвергает нулевую в пользу стационарности.</p>
+<p><strong>5. Почему в знаменателе t две дроби?</strong>
+Мы сравниваем две независимые оценки среднего, у каждой своя дисперсия и своё число наблюдений. Дисперсия разности равна сумме дисперсий, а стандартная ошибка каждой оценки — <code>s²/n</code>. Отсюда корень из <code>s1²/n1 + s2²/n2</code>.</p>
+<p><strong>6. Зачем <code>ddof=1</code>?</strong>
+Поправка Бесселя: сумму квадратов делим на <code>n-1</code>, потому что среднее оценено по той же выборке. Получается несмещённая оценка дисперсии. На двухстах точках разница мала, на коротких рядах ею нельзя пренебрегать.</p>
+<p><strong>7. Почему <code>len(y) // 2</code>, а не <code>len(y) / 2</code>?</strong>
+Срез <code>y[:half]</code> требует целого индекса. <code>len(y) / 2</code> в Python 3 всегда даёт <code>float</code>, и срез падает с <code>TypeError</code>. <code>//</code> отбрасывает дробную часть; при нечётной длине одна точка не попадёт ни в одну половину.</p>
+<p><strong>8. Что делает <code>1.1 * data.x.min()</code>?</strong>
+Считает минимум столбца и умножает на 1.1, чтобы сдвинуть ряд выше нуля с запасом десять процентов. Если минимум отрицателен, вычитание отрицательного числа поднимает все точки. Без сдвига <code>boxcox</code> на неположительных значениях не определён.</p>
+<p><strong>9. Что будет, если лямбда Бокса–Кокса окажется равной нулю?</strong>
+Преобразование вырождается в логарифм: <code>(y^0 - 1)/0</code> — неопределённость, предел которой равен <code>log(y)</code>. Функция подставляет логарифм сама. На занятии так и вышло, и ряд всё равно остался нестационарным.</p>
+<p><strong>10. Что делает <code>np.r_[y[0], d].cumsum()</code> по шагам?</strong>
+<code>np.r_</code> склеивает начальное значение и массив разностей: первым идёт якорь. <code>.cumsum()</code> считает накопленную сумму, поэтому элемент <code>k</code> равен <code>y[0] + d[0] + ... + d[k-1]</code> — исходному уровню. Без якоря ряд восстановится со сдвигом на <code>y[0]</code>.</p>
+<p><strong>11. Почему нельзя сравнить <code>pred</code> с <code>y[200:]</code>, если модель училась на разностях?</strong>
+<code>pred</code> — приращения около нуля; <code>y[200:]</code> — уровни около тысячи. MSE измерит расстояние между масштабами, а не ошибку прогноза. Сначала <code>y[199] + np.cumsum(pred)</code>, потом метрика.</p>
+<p><strong>12. Почему рост <code>p</code> бьёт по ресурсам, а не по точности?</strong>
+Каждый лаг добавляет коэффициент и столбец в матрицу, которую решает оптимизатор: сложность растёт как минимум линейно. Точность после некоторого <code>p</code> перестаёт расти — модель начинает подгонять шум. Отсюда совет: данных побольше, коэффициентов поменьше.</p>
 <div class="check-list">
 <ul>
-<li>Стационарность — постоянство характеристик во времени; на практике проверяем среднее и <abbr title="Среднеквадратичное отклонение">СКО</abbr>.</li>
-<li>Две половины + t-статистика — быстрая проверка; <code>adfuller</code> — формальная.</li>
-<li>Бокс–Кокс не гарантирует результата: лямбда ≈ 0 превращает его в логарифм.</li>
-<li><code>d</code> — число дифференцирований; прогноз дифференцированного ряда нельзя сравнивать с исходным.</li>
-<li><code>p</code> — авторегрессия, <code>q</code> — скользящее среднее; рост <code>p</code> бьёт по памяти, а не по точности.</li>
+<li><code>=</code> — присваивание, <code>==</code> — сравнение; <code>:</code> в срезе, <code>//</code> — целое деление, <code>**</code> — степень.</li>
+<li><code>[1]</code> после <code>adfuller</code> — p-value; нулевая гипотеза — единичный корень.</li>
+<li><code>d</code> — число дифференцирований; прогноз разностей нельзя сравнивать с исходным рядом.</li>
+<li>Восстановление: <code>y[0] + np.cumsum(diff)</code>, якорь обязателен.</li>
+<li><code>p</code> — авторегрессия, <code>q</code> — скользящее среднее; рост <code>p</code> бьёт по памяти.</li>
+<li>Бокс–Кокс — попытка, а не гарантия: лямбда ≈ 0 даёт логарифм.</li>
 </ul>
 </div>
 <div class="homework">
 <p><strong>Домашка</strong></p>
 <ol>
-<li><strong>Понимание:</strong> объясни за 90 секунд, что означают три числа в <code>ARIMA(15, 1, 0)</code> и почему на исходном ряде с трендом ставят <code>d = 1</code>.</li>
-<li><strong>Баг:</strong> найди ошибку в коде, где после <code>y.diff()</code> строят прогноз и считают MSE против исходного <code>y</code>.</li>
+<li><strong>Понимание:</strong> объясни за 90 секунд каждую строку <code>ARIMA(train, order=(15, 1, 0)).fit()</code> — что означает каждый символ, какая форма у входа и выхода.</li>
+<li><strong>Баг:</strong> найди ошибку в коде, где после <code>y.diff()</code> строят прогноз и считают MSE против исходного <code>y</code>; назови исправление одной строкой.</li>
 <li><strong>С нуля:</strong> возьми любой ряд с трендом, приведи его к стационарному, подбери <code>p</code> и <code>q</code> перебором до 7, посчитай MSE на последних 60 точках и построй график прогноза в исходном масштабе.</li>
 </ol>
 </div>
-<p><strong>Защита:</strong> объясни каждую строку своего кода и назови проверку.</p>
-<textarea data-save="da-08-mistake" placeholder="Где я ошибся и как это заметить в следующий раз" rows="4"></textarea>
 </section>
 <div class="mission-controls">
   <button type="button" class="mission-btn mission-btn--ghost" data-prev>Назад</button>

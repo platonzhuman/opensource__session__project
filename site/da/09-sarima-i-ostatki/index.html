@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Сезонная регрессия через период, семь параметров SARIMAX, три проверки остатков и почему без нормальных остатков MSE не работает.">
+        <meta name="description" content="Семь параметров SARIMAX, чтение order и seasonal_order по символам, три проверки остатков и почему без нормальных остатков MSE не работает.">
       
       
       
@@ -1424,18 +1424,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sarima" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SARIMA и остатки
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="SARIMA и остатки">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1-s" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1445,8 +1433,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1456,23 +1444,68 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Остатки — это тоже ряд
+        3. Как читать код модели
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Зачем остатки проверять ещё и спектром
+        4. Остатки — это тоже ряд
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Почему MSE законен не всегда
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Спектр остатков
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-sarimax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Сборка SARIMAX
       
     </span>
   </a>
@@ -1480,7 +1513,62 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Диагностика остатков
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Аргументы и токены API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -1489,45 +1577,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Перенеси в свой разбор
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        Напиши с нуля и ответь Берганту
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3763,18 +3841,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sarima" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SARIMA и остатки
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="SARIMA и остатки">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1-s" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3784,8 +3850,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3795,23 +3861,68 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Остатки — это тоже ряд
+        3. Как читать код модели
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Зачем остатки проверять ещё и спектром
+        4. Остатки — это тоже ряд
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Почему MSE законен не всегда
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Спектр остатков
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-sarimax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Сборка SARIMAX
       
     </span>
   </a>
@@ -3819,7 +3930,62 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Диагностика остатков
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Аргументы и токены API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -3828,45 +3994,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Перенеси в свой разбор
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        Напиши с нуля и ответь Берганту
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3897,6 +4053,8 @@
 
 
 
+  <h1>SARIMA и остатки</h1>
+
 <div class="mission" data-hint-default="Сначала попытка. Потом проверка. Решение — после третьей попытки." data-mission="da-09" data-review="1,3,7,14,30" data-review-url="../../review/" data-skills="da" data-strict="1" data-subtopic="da-09" data-title="SARIMA и остатки">
 <div class="mission-top">
   <span class="mission-kicker">Анализ данных · SARIMA и остатки · 7 шагов</span>
@@ -3912,7 +4070,7 @@
 <div class="exam-box">
 <p><strong>Что спрашивают на экзамене</strong></p>
 <ul>
-<li>«Что делает этот код?» — <code>SARIMAX(..., order=(5,1,3), seasonal_order=(1,1,1,34))</code>: что означает каждая цифра и почему тест идёт после train.</li>
+<li>«Что делает этот код?» — <code>SARIMAX(..., order=(5,1,3), seasonal_order=(1,1,1,34))</code>: что означает каждая цифра, какая скобка что закрывает и почему тест идёт после train.</li>
 <li>«Где ошибка?» — <code>train_test_split</code> с перемешиванием на временном ряде, сезонный порядок без сезона, остатки проверили только глазами.</li>
 <li>«Напиши» — диагностику остатков: среднее, t-критерий, стационарность, QQ-plot.</li>
 </ul>
@@ -3921,62 +4079,71 @@
 <section class="mission-step" data-step="2">
 <p><span class="mission-label">Шаг 2 · теория · 12 минут</span></p>
 <h2 id="_2">Ключевые идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h1 id="sarima">SARIMA и остатки<a class="headerlink" href="#sarima" title="Permanent link">&para;</a></h1>
 <h2 id="1-s">1. Зачем буква S<a class="headerlink" href="#1-s" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>«Писарима. Она почти такая же, как Арима, только с буквочкой S».</p>
 </blockquote>
-<p>Идея сезонной части — не «добавить ещё один лаг», а использовать знание о периоде. Если ряд повторяется каждые <code>S</code> точек, то лучший предиктор для точки <code>t</code> — не <code>t-1</code>, а <code>t-S</code>.</p>
+<p>Идея сезонной части — не «добавить ещё один лаг», а использовать знание о периоде. Если ряд повторяется каждые <code>S</code> точек, лучший предиктор для точки <code>t</code> — не <code>t-1</code>, а <code>t-S</code>.</p>
 <blockquote>
 <p>«Раз мы знаем период, Давайте на этот период отступим и вот эти вот точечки, по ним построим регрессию».</p>
+<p>«мы должны делать регрессию не по предыдущим точкам, как мы делали раньше, а по точкам, отстоящих на кратные периоды».</p>
 <p>«Если эта функция периодична, то когда мы будем строить регрессию, у нас шум уменьшится, а точность предсказания этой точки повысится».</p>
 </blockquote>
-<p>Метафора простая: шаг назад ровно на сезон — и шум, который накопился за этот сезон, перестаёт мешать. Модель видит «то же самое место в прошлом цикле» вместо «соседнюю точку на склоне».</p>
-<p>На разминке это проверяли на синтетике: <code>sin(x/5) + 5*cos(x/2) + x + шум</code>, от 0 до 100 тысяч точек, четыре минуты на модель. Если сезон угадан, модель вычитает его почти целиком; если нет — борется с ним авторегрессией и проигрывает.</p>
+<p>Метафора простая: шаг назад ровно на сезон — и шум, накопившийся за этот сезон, перестаёт мешать. Модель видит «то же место в прошлом цикле» вместо «соседнюю точку на склоне».</p>
+<p>На разминке это проверяли на синтетике: <code>sin(x/5) + 5*cos(x/2) + x</code> плюс шум, от 0 до 100 тысяч точек, четыре минуты на модель. Если сезон угадан, модель вычитает его почти целиком; если нет — борется с ним авторегрессией и проигрывает.</p>
 <h2 id="2">2. Семь параметров<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p>У SARIMA их семь, и на экзамене надо уметь назвать каждый.</p>
 <blockquote>
 <p>«У этой модельки 7 параметров… p и q это параметры для авторегрессии… P большое, q большое. Это то же самое, но для регрессии через период… два параметра для интегрирования… седьмой параметр это у нас сам период».</p>
 </blockquote>
-<p>Раскладываем по полкам:</p>
 <table>
 <thead>
 <tr>
 <th>Параметр</th>
 <th>Что означает</th>
+<th>Где стоит в коде</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>p</code></td>
 <td>авторегрессия по предыдущим точкам</td>
+<td><code>order[0]</code></td>
 </tr>
 <tr>
 <td><code>d</code></td>
 <td>сколько раз вычли предыдущее значение</td>
+<td><code>order[1]</code></td>
 </tr>
 <tr>
 <td><code>q</code></td>
 <td>скользящее среднее по предыдущим ошибкам</td>
+<td><code>order[2]</code></td>
 </tr>
 <tr>
 <td><code>P</code></td>
 <td>авторегрессия по точкам на расстоянии сезона</td>
+<td><code>seasonal_order[0]</code></td>
 </tr>
 <tr>
 <td><code>D</code></td>
 <td>сезонное дифференцирование</td>
+<td><code>seasonal_order[1]</code></td>
 </tr>
 <tr>
 <td><code>Q</code></td>
 <td>скользящее среднее по сезонным ошибкам</td>
+<td><code>seasonal_order[2]</code></td>
 </tr>
 <tr>
 <td><code>S</code></td>
 <td>сам период</td>
+<td><code>seasonal_order[3]</code></td>
 </tr>
 </tbody>
 </table>
+<p>Запись читается слева направо, и порядок букв неслучаен: сначала обычная тройка, потом сезонная четвёрка, где последний элемент — не порядок, а длина периода.</p>
+<h2 id="3">3. Как читать код модели<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.statespace.sarimax</span><span class="w"> </span><span class="kn">import</span> <span class="n">SARIMAX</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">100</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">:]</span>
@@ -3991,6 +4158,7 @@
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">))</span>
 </code></pre></div>
+<p>Здесь три вещи, которые спрашивают отдельно. Первая — <code>order</code> и <code>seasonal_order</code> лежат в одной модели, но означают разное: тройка описывает короткую память, четвёрка — память через период. Вторая — <code>34</code> это не «порядок», а период, его берут из предметной области: сутки, неделя, год, цикл активности. Третья — <code>disp=False</code> глушит вывод оптимизатора в консоль, на результат не влияет.</p>
 <p>Проверка «это точно SARIMA, а не ARIMA» — сезонный порядок из нулей:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">SARIMAX</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">seasonal_order</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
@@ -4000,8 +4168,8 @@
 <p>«Она требует еще больше вычислительных ресурсов, чем Arima».</p>
 <p>«Вот сейчас вот этот алгоритм, ребята, жрал 5 гигов оперативки».</p>
 </blockquote>
-<p>На занятии сезон 34 считался около тридцати секунд, и это на небольшом ряде. Поэтому <code>S</code> не подбирают перебором от 1 до 100: его берут из знания предметной области — сутки, неделя, год, цикл солнечной активности.</p>
-<h2 id="3">3. Остатки — это тоже ряд<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<p>На занятии сезон 34 считался около тридцати секунд, и это на небольшом ряде: «она, в принципе, аж на 50 точек неплохо спрогнозировала». Поэтому <code>S</code> не подбирают перебором от 1 до 100 — это стоит недели счёта.</p>
+<h2 id="4">4. Остатки — это тоже ряд<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p>Модель построена, но это половина работы. Прогноз хорош тогда, когда ошибка ведёт себя прилично.</p>
 <blockquote>
 <p>«чтобы у вас прогноз был хороший, эта ошибка должна быть стационарна и иметь нулевое среднее».</p>
@@ -4009,6 +4177,7 @@
 <p>Три проверки, все — из предыдущих уроков.</p>
 <p><strong>Среднее равно нулю.</strong> Считаем среднее остатков и t-статистику <code>m / (s / sqrt(n))</code>.</p>
 <blockquote>
+<p>«Считаем t-критерий, m-0 деленное на s, деленное на mpsqrt».</p>
 <p>«Итак, среднее здесь 0,97. Я говорил, что голевым оно не будет».</p>
 </blockquote>
 <p>Смещение в 0.97 при большом <code>n</code> даёт огромный t и p, близкий к нулю. Такую ошибку называют смещённой: модель систематически промахивается в одну сторону. На занятии t вышло около 26 — при таком значении нулевая гипотеза о нулевом среднем уверенно отвергается.</p>
@@ -4020,86 +4189,483 @@
 <blockquote>
 <p>«Берут нормальное распределение, неважно какое, нулевым средним, и начинают считать квантели… И с тем же самым процентом будем идти по нашему распределению, которое у нас есть с ошибками. Если у нас распределение нормальное, ребята, мы должны получить диагональ».</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">resid</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">resid</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">resid</span><span class="p">)</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">t_stat</span> <span class="o">=</span> <span class="n">resid</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">resid</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">p_val</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">t_stat</span><span class="p">)))</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">resid</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">17</span><span class="p">)</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">sm</span><span class="o">.</span><span class="n">qqplot</span><span class="p">(</span><span class="n">resid</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="s2">"45"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre></div>
-<p>Почему это не формальность:</p>
+<p>Квантиль — это граница, ниже которой лежит заданный процент значений: «квантиль это у нас такая граница, ниже которой расположено вполне определенный процент значений». На QQ-plot по одной оси квантили нормали, по другой — квантили остатков; совпали — точки легли на прямую.</p>
+<h2 id="5-mse">5. Почему MSE законен не всегда<a class="headerlink" href="#5-mse" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>«метод наименьших квадратов… можно использовать только в том случае, если у вас остатки подчиняются нормальному закону распределения».</p>
 </blockquote>
-<p>Смысл: MSE — это оценка максимального правдоподобия при нормальных остатках. Если хвосты тяжёлые, MSE раздувается одним выбросом, и сравнение моделей по нему превращается в сравнение везения. Отсюда и правило: сначала QQ-plot, потом цифры.</p>
-<h2 id="4">4. Зачем остатки проверять ещё и спектром<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>Смысл: MSE — это оценка максимального правдоподобия при нормальных остатках. Если хвосты тяжёлые, MSE раздувается одним выбросом, и сравнение моделей по нему превращается в сравнение везения. Отсюда правило: сначала QQ-plot, потом цифры.</p>
+<h2 id="6">6. Спектр остатков<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p>Последний сюжет занятия — параметрическая спектральная оценка. Оконное преобразование Фурье давит ложные пики, но расширяет каждый настоящий в 1.7 раза, поэтому две близкие гармоники всё равно сливаются.</p>
 <blockquote>
-<p>«для того, чтобы разделять два пика, ребята, используется авторегрессионная модель».</p>
+<p>«для того, чтобы разделять два пика, ребята, используется авторегрессионная модель. Один из способов это параметрические методы спектральной оценки. Они являются самыми мощными».</p>
 </blockquote>
-<p>Идея: подогнать AR-модель к ряду и посчитать спектр по её коэффициентам. Коэффициенты дифференциального уравнения пересчитываются в амплитуды спектральных составляющих, и пики получаются острыми, без боковых лепестков. В записи функция названа «арковар» — точное имя API не подтверждается, поэтому на экзамене достаточно сказать «AR-оценка спектра, <code>arcovar</code>-подобная функция».</p>
+<p>Идея: подогнать AR-модель к ряду и посчитать спектр по её коэффициентам. Коэффициенты дифференциального уравнения пересчитываются в амплитуды спектральных составляющих, и пики получаются острыми, без боковых лепестков. В записи функция названа «арковар» — точное имя API не подтверждается, поэтому на экзамене достаточно сказать «AR-оценка спектра».</p>
 <p>Практическая связка: остатки модели не должны содержать периодичности. Если в спектре остатков торчит пик — сезон угадан не до конца, и <code>S</code> или <code>Q</code> надо менять.</p>
 </section>
 <section class="mission-step" data-step="3">
-<p><span class="mission-label">Шаг 3 · объясни код · 90 секунд</span></p>
-<h2 id="_3">Проверь модель<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><span class="mission-label">Шаг 3 · код по строкам · 15 минут</span></p>
+<h2 id="_3">Код по строкам<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Разбираем два блока: сборку модели и диагностику остатков. На каждый фрагмент отвечай тремя шагами — форма, операция, следствие. Строки импорта разобраны один раз, в 3.1.</p>
+<h3 id="31-sarimax">3.1. Сборка SARIMAX<a class="headerlink" href="#31-sarimax" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.statespace.sarimax</span><span class="w"> </span><span class="kn">import</span> <span class="n">SARIMAX</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">100</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">:]</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">SARIMAX</span><span class="p">(</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">train</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">seasonal_order</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">34</span><span class="p">),</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">enforce_stationarity</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">))</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from statsmodels.tsa.statespace.sarimax import SARIMAX</code></td>
+<td>Четыре уровня через точки: библиотека, <code>tsa</code>, <code>statespace</code>, модуль <code>sarimax</code>; <code>import SARIMAX</code> — взять класс</td>
+<td>Импортировать <code>statsmodels.tsa.arima.model</code> — там <code>SARIMAX</code> нет, будет <code>ImportError</code></td>
+</tr>
+<tr>
+<td><code>train, test = y[:-100], y[-100:]</code></td>
+<td><code>-100</code> — отрицательный индекс, отсчёт с конца; <code>[:-100]</code> — всё, кроме последних ста; <code>[-100:]</code> — последние сто</td>
+<td>Взять <code>[-200:-100]</code> — тест окажется в середине ряда, прогноз пойдёт «в прошлое»</td>
+</tr>
+<tr>
+<td><code>model = SARIMAX(</code></td>
+<td>Начало вызова конструктора; открывающая скобка не закрыта — Python ждёт продолжения на следующих строках</td>
+<td>Закрыть скобку сразу — <code>train</code> и аргументы окажутся вне вызова, <code>SyntaxError</code></td>
+</tr>
+<tr>
+<td><code>train,</code></td>
+<td>Первый позиционный аргумент — эндогенный ряд; запятая в конце строки обязательна, иначе следующая строка склеится</td>
+<td>Передать <code>train</code> вторым — он попадёт в <code>exog</code>, модель обучится без ряда</td>
+</tr>
+<tr>
+<td><code>order=(5, 1, 3),</code></td>
+<td><code>order=</code> — имя аргумента; <code>=</code> — передача по имени; <code>(5, 1, 3)</code> — кортеж <code>p, d, q</code></td>
+<td><code>order=[5, 1, 3]</code> обычно примут, но <code>(5, 1)</code> вызовет ошибку распаковки</td>
+</tr>
+<tr>
+<td><code>seasonal_order=(1, 1, 1, 34),</code></td>
+<td>Кортеж из четырёх: <code>P, D, Q, S</code>; последняя цифра — период, а не порядок</td>
+<td>Поставить <code>(1, 1, 1)</code> — <code>ValueError</code>: сезонный порядок требует ровно четыре числа</td>
+</tr>
+<tr>
+<td><code>enforce_stationarity=False,</code></td>
+<td>Флаг: не проверять, что коэффициенты AR дают стационарный процесс; <code>False</code> — проверку выключить</td>
+<td>Оставить <code>True</code> — при пограничном ряде <code>fit</code> падает или предупреждает о нестационарных корнях</td>
+</tr>
+<tr>
+<td><code>disp=False,</code></td>
+<td><code>disp</code> — display, вывод оптимизатора; <code>False</code> — не печатать итерации</td>
+<td><code>True</code> — консоль забьётся сотнями строк, на результат не повлияет</td>
+</tr>
+<tr>
+<td><code>).fit()</code></td>
+<td><code>)</code> закрывает вызов <code>SARIMAX(...)</code>; <code>.fit()</code> — метод уже созданного объекта, обучает и возвращает результат</td>
+<td>Поставить <code>.fit()</code> после <code>model.forecast</code> — у необученной модели нет коэффициентов</td>
+</tr>
+<tr>
+<td><code>pred = model.forecast(len(test))</code></td>
+<td><code>.forecast(steps)</code> — прогноз на <code>steps</code> шагов; <code>len(test)</code> — длина теста</td>
+<td><code>forecast(50)</code> при тесте в 100 точек — массивы разной длины, метрика упадёт</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32">3.2. Диагностика остатков<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">resid</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">resid</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">resid</span><span class="p">)</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">t_stat</span> <span class="o">=</span> <span class="n">resid</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">resid</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">p_val</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">t_stat</span><span class="p">)))</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">resid</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">17</span><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">sm</span><span class="o">.</span><span class="n">qqplot</span><span class="p">(</span><span class="n">resid</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="s2">"45"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import statsmodels.api as sm</code></td>
+<td><code>statsmodels.api</code> — «парадный» вход библиотеки; <code>as sm</code> — короткое имя</td>
+<td>Импортировать <code>statsmodels</code> — у него нет <code>qqplot</code> на верхнем уровне</td>
+</tr>
+<tr>
+<td><code>from scipy import stats</code></td>
+<td><code>stats</code> — модуль распределений; <code>stats.norm</code> — нормальное</td>
+<td>Перепутать с <code>sm</code> — <code>sm.norm</code> не существует</td>
+</tr>
+<tr>
+<td><code>resid = model.resid</code></td>
+<td><code>.resid</code> — атрибут, а не вызов: скобок нет, потому что это готовый ряд, а не метод</td>
+<td>Написать <code>.resid()</code> — <code>TypeError</code>: <code>Series</code> не вызывается</td>
+</tr>
+<tr>
+<td><code>n = len(resid)</code></td>
+<td><code>len</code> — число элементов; это <code>n</code> в знаменателе стандартной ошибки</td>
+<td>Взять <code>len(y)</code> вместо <code>len(resid)</code> — у остатков на <code>d</code> точек меньше, <code>n</code> завышен, t занижен</td>
+</tr>
+<tr>
+<td><code>t_stat = resid.mean() / (resid.std(ddof=1) / np.sqrt(n))</code></td>
+<td><code>m - 0</code> не пишут, ноль подразумевается; <code>.std(ddof=1) / np.sqrt(n)</code> — стандартная ошибка среднего</td>
+<td>Убрать <code>/ np.sqrt(n)</code> — получишь <code>m/s</code>, число порядка единицы при любом <code>n</code>, критерий перестанет работать</td>
+</tr>
+<tr>
+<td><code>p_val = 2 * (1 - stats.norm.cdf(abs(t_stat)))</code></td>
+<td><code>stats.norm</code> — нормаль из <code>scipy.stats</code>; <code>cdf</code> — вероятность не больше <code>x</code>; <code>2 *</code> — двусторонняя альтернатива</td>
+<td>Сравнить <code>p_val</code> с 0.05 по модулю t — то же самое, но на экзамене просят формулу</td>
+</tr>
+<tr>
+<td><code>fig, ax = plt.subplots(1, 2, figsize=(12, 4))</code></td>
+<td><code>1, 2</code> — одна строка, две колонки; <code>ax</code> — массив из двух осей; <code>figsize</code> — размер в дюймах</td>
+<td><code>plt.subplots(2, 1)</code> — графики встанут друг под другом, <code>ax[0]</code> и <code>ax[1]</code> поменяют смысл</td>
+</tr>
+<tr>
+<td><code>ax[0].hist(resid, bins=17)</code></td>
+<td><code>ax[0]</code> — первая ось; <code>bins=17</code> — число столбцов гистограммы</td>
+<td><code>bins=2</code> — форма распределения исчезнет; <code>bins=500</code> — увидишь шум вместо формы</td>
+</tr>
+<tr>
+<td><code>sm.qqplot(resid, line="45", ax=ax[1])</code></td>
+<td><code>sm</code> — <code>statsmodels.api</code>; <code>line="45"</code> — рисовать диагональ; <code>ax=</code> — рисовать на готовой оси</td>
+<td>Убрать <code>ax=</code> — <code>qqplot</code> создаст свой рисунок, и на общем холсте останется пусто</td>
+</tr>
+<tr>
+<td><code>plt.show()</code></td>
+<td>Показать накопленные рисунки; без вызова в скрипте график не появится</td>
+<td>В ноутбуке без <code>show</code> график всё равно отрисуется, в скрипте — нет</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--rule">
+<p><strong>Правило ответа.</strong> Про многострочный вызов говори так: «открыли скобку, передали ряд позиционно, дальше четыре именованных аргумента, закрыли скобку и сразу вызвали <code>.fit()</code>». Это отвечает на вопрос «что за запятые и скобки» до того, как его задали.</p>
+</div>
+</section>
+<section class="mission-step" data-step="4">
+<p><span class="mission-label">Шаг 4 · символы и аргументы · 12 минут</span></p>
+<h2 id="_4">Символы и аргументы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="41-python">4.1. Символы Python в этом коде<a class="headerlink" href="#41-python" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Символ</th>
+<th>Значение</th>
+<th>Пример</th>
+<th>Ошибка, если перепутать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>присваивание</td>
+<td><code>model = SARIMAX(...)</code></td>
+<td><code>==</code> вернёт <code>True/False</code>, модель не создастся</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>срез</td>
+<td><code>y[:-100]</code></td>
+<td><code>y[-100]</code> без двоеточия — одна точка</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>отрицательный индекс</td>
+<td><code>y[-100:]</code></td>
+<td><code>y[100:]</code> — последние сто заменятся на «всё после сотой»</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>разделитель; в конце строки — защита от склейки</td>
+<td><code>order=(5, 1, 3),</code></td>
+<td>убрать запятую после <code>train</code> — следующая строка станет частью выражения</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>доступ к методу или атрибуту</td>
+<td><code>model.resid</code>, <code>.fit()</code></td>
+<td><code>model resid</code> — синтаксическая ошибка</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>вызов; пустые скобки — вызов без аргументов</td>
+<td><code>.fit()</code>, <code>SARIMAX(...)</code></td>
+<td><code>.resid()</code> — попытка вызвать ряд</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>индекс</td>
+<td><code>ax[0]</code>, <code>order[1]</code></td>
+<td><code>ax(0)</code> — попытка вызвать объект осей</td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>часть имени</td>
+<td><code>t_stat</code>, <code>p_val</code></td>
+<td>ждать от <code>_</code> смысла — его нет</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>комментарий</td>
+<td><code># тест после train</code></td>
+<td>код после <code>#</code> не выполнится</td>
+</tr>
+<tr>
+<td><code>"</code> / <code>'</code></td>
+<td>строка</td>
+<td><code>line="45"</code></td>
+<td><code>line=45</code> — число, а не строка; часть API это примет, часть нет</td>
+</tr>
+<tr>
+<td><code>(1, 1, 1, 34)</code></td>
+<td>кортеж из четырёх</td>
+<td><code>seasonal_order=(1, 1, 1, 34)</code></td>
+<td><code>(1, 1, 1, 34,)</code> — лишняя запятая создаст вложенный кортеж</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-api">4.2. Аргументы и токены API<a class="headerlink" href="#42-api" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Токен</th>
+<th>Что это</th>
+<th>Что означает</th>
+<th>Что будет, если</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SARIMAX</code></td>
+<td>класс модели</td>
+<td>сезонная ARIMA с интегрированием и скользящим средним</td>
+<td><code>ARIMA</code> — сезон придётся ловить порядками <code>p</code></td>
+</tr>
+<tr>
+<td><code>train</code></td>
+<td>обучающий ряд</td>
+<td>первый позиционный аргумент, эндогенная переменная</td>
+<td>передать <code>test</code> — модель выучит будущее</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>тройка <code>(p, d, q)</code></td>
+<td>короткая память ряда</td>
+<td>перепутать местами <code>d</code> и <code>q</code> — модель станет другой по смыслу</td>
+</tr>
+<tr>
+<td><code>seasonal_order</code></td>
+<td>четвёрка <code>(P, D, Q, S)</code></td>
+<td>память через период</td>
+<td><code>(0, 0, 0, 0)</code> — сезонной части нет, это ARIMA</td>
+</tr>
+<tr>
+<td><code>P</code></td>
+<td>сезонная авторегрессия</td>
+<td>сколько прошлых циклов в уравнении</td>
+<td>большой <code>P</code> — ресурсы и подгонка шума</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>сезонное дифференцирование</td>
+<td>сколько раз вычли значение через период</td>
+<td><code>D=1</code> при отсутствии сезона — ряд станет шумнее</td>
+</tr>
+<tr>
+<td><code>Q</code></td>
+<td>сезонное скользящее среднее</td>
+<td>сколько прошлых сезонных ошибок</td>
+<td><code>Q</code> растёт — счёт замедляется заметно</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>период</td>
+<td>длина цикла в точках</td>
+<td>взять «на глаз» мимо периода — модель борется с сезоном и проигрывает</td>
+</tr>
+<tr>
+<td><code>enforce_stationarity</code></td>
+<td>флаг проверки</td>
+<td><code>True</code> требует стационарных корней AR</td>
+<td><code>False</code> без нужды — можно получить нестабильный прогноз</td>
+</tr>
+<tr>
+<td><code>enforce_invertibility</code></td>
+<td>флаг обратимости</td>
+<td><code>True</code> требует обратимых корней MA</td>
+<td><code>False</code> — прогноз может расходиться на длинном горизонте</td>
+</tr>
+<tr>
+<td><code>disp</code></td>
+<td>вывод оптимизатора</td>
+<td><code>False</code> — молчать</td>
+<td><code>True</code> — сотни строк лога, читать нечего</td>
+</tr>
+<tr>
+<td><code>.fit()</code></td>
+<td>обучение</td>
+<td>оценивает коэффициенты по ряду</td>
+<td>без <code>.fit()</code> у объекта нет <code>.forecast</code></td>
+</tr>
+<tr>
+<td><code>.forecast(n)</code></td>
+<td>прогноз</td>
+<td><code>n</code> шагов вперёд</td>
+<td><code>n</code> не равен длине теста — массивы не совпадут</td>
+</tr>
+<tr>
+<td><code>.resid</code></td>
+<td>остатки</td>
+<td>ряд <code>факт минус прогноз</code> на обучении</td>
+<td>путать с <code>pred</code> — там будущее</td>
+</tr>
+<tr>
+<td><code>mean()</code></td>
+<td>среднее</td>
+<td>первый момент остатков</td>
+<td><code>median()</code> — медиана, критерий уже другой</td>
+</tr>
+<tr>
+<td><code>std(ddof=1)</code></td>
+<td>стандартное отклонение</td>
+<td>выборочное, деление на <code>n-1</code></td>
+<td><code>ddof=0</code> — чуть меньше, t чуть больше</td>
+</tr>
+<tr>
+<td><code>np.sqrt</code></td>
+<td>корень</td>
+<td>стандартная ошибка <code>s / sqrt(n)</code></td>
+<td>убрать — останется <code>s</code>, размерность не та</td>
+</tr>
+<tr>
+<td><code>stats.norm.cdf</code></td>
+<td>функция нормали</td>
+<td>вероятность значения не больше <code>x</code></td>
+<td><code>pdf</code> — плотность, хвост не считается</td>
+</tr>
+<tr>
+<td><code>abs</code></td>
+<td>модуль</td>
+<td>двусторонний критерий смотрит на модуль t</td>
+<td>без модуля p будет односторонним</td>
+</tr>
+<tr>
+<td><code>plt.subplots</code></td>
+<td>сетка осей</td>
+<td>возвращает <code>fig</code> и массив <code>ax</code></td>
+<td>распаковать в одно имя — <code>ax</code> станет кортежем, <code>ax[0]</code> сломается</td>
+</tr>
+<tr>
+<td><code>figsize=(12, 4)</code></td>
+<td>размер</td>
+<td>ширина и высота в дюймах</td>
+<td><code>(4, 12)</code> — два графика в столбик на узком полотне</td>
+</tr>
+<tr>
+<td><code>bins</code></td>
+<td>число столбцов гистограммы</td>
+<td><code>17</code> — компромисс между формой и шумом</td>
+<td>мало бинов — форма теряется, много — видно случайность</td>
+</tr>
+<tr>
+<td><code>line="45"</code></td>
+<td>опорная линия QQ</td>
+<td>диагональ, на которую должны лечь точки</td>
+<td>убрать — сравнивать с диагональю придётся глазами</td>
+</tr>
+<tr>
+<td><code>ax=</code></td>
+<td>целевая ось</td>
+<td>рисовать в готовой координатной системе</td>
+<td>без него появится второй рисунок</td>
+</tr>
+<tr>
+<td><code>mean_squared_error</code></td>
+<td>MSE</td>
+<td>среднее квадратов ошибок</td>
+<td>считать до восстановления масштаба — число бессмысленно</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--warn">
+<p><strong>Частая ловушка на экзамене.</strong> Спросят: «Почему <code>seasonal_order</code> — четыре числа, а <code>order</code> — три?» Ответ: у сезонной части те же три порядка плюс длина периода, потому что без <code>S</code> модель не знает, через сколько точек отступать. И сразу добавь: <code>S</code> не подбирают, его знают из предметной области.</p>
+</div>
+</section>
+<section class="mission-step" data-step="5">
+<p><span class="mission-label">Шаг 5 · объясни код · 90 секунд</span></p>
+<h2 id="_5">Проверь модель<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <div class="drill" data-kind="explain" data-seconds="90">
 <div class="drill__bar">
 <span class="drill__tag">drill · объясни за 90 секунд</span>
 <button class="drill__start" type="button">Старт</button>
 <span class="drill__timer">01:30</span>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">100</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">:]</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">SARIMAX</span><span class="p">(</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">train</span><span class="p">,</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">seasonal_order</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">34</span><span class="p">),</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">enforce_stationarity</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">))</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">mse</span> <span class="o">=</span> <span class="n">mean_squared_error</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">pred</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">100</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">:]</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">SARIMAX</span><span class="p">(</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">train</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">seasonal_order</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">34</span><span class="p">),</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">enforce_stationarity</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">))</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">mse</span> <span class="o">=</span> <span class="n">mean_squared_error</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">pred</span><span class="p">)</span>
 </code></pre></div>
 <div class="drill__qs">
 <ol>
 <li>Что означают <code>(5, 1, 3)</code> и <code>(1, 1, 1, 34)</code> по отдельности?</li>
-<li>Почему <code>train</code> — это <code>y[:-100]</code>, а не случайные 80%?</li>
+<li>Почему <code>train</code> — это <code>y[:-100]</code>, а не случайные 80 процентов?</li>
 <li>Что изменится, если поставить <code>seasonal_order=(0, 0, 0, 0)</code>?</li>
-<li>Зачем здесь <code>enforce_stationarity=False</code>?</li>
+<li>Зачем запятая после <code>disp=False</code> и что закрывает скобка на следующей строке?</li>
 </ol>
 </div>
 <details class="drill__answer">
 <summary>Разбор</summary>
-<p><code>(5, 1, 3)</code> — AR(5), одно дифференцирование, MA(3). <code>(1, 1, 1, 34)</code> — сезонная AR(1), сезонное дифференцирование, сезонная MA(1), период 34. Тест — последние 100 точек, потому что во времени перемешивать нельзя: иначе модель увидит будущее. С нулями сезонная часть исчезает, остаётся ARIMA. <code>enforce_stationarity=False</code> снимает проверку стационарности коэффициентов — нужно, когда после дифференцирования ряд всё ещё пограничный, иначе `fit` падает.</p>
+<p><code>(5, 1, 3)</code> — AR(5), одно дифференцирование, MA(3). <code>(1, 1, 1, 34)</code> — сезонная AR(1), сезонное дифференцирование, сезонная MA(1), период 34. Тест — последние 100 точек, потому что во времени перемешивать нельзя: иначе модель увидит будущее. С нулями сезонная часть исчезает, остаётся ARIMA. Запятая после последнего аргумента разрешена и защищает от склейки строк; скобка закрывает вызов <code>SARIMAX</code>, после неё сразу идёт <code>.fit()</code>.</p>
 </details>
 </div>
 </section>
-<section class="mission-step" data-step="4">
-<p><span class="mission-label">Шаг 4 · найди и почини · 5 минут</span></p>
-<h2 id="_4">Посчитай и почини<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="6">
+<p><span class="mission-label">Шаг 6 · найди и почини · 5 минут</span></p>
+<h2 id="_6">Найди и почини<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <div class="drill drill--bug" data-kind="bug">
 <div class="drill__bar">
 <span class="drill__tag">drill · найди ошибку</span>
 <button class="drill__start" type="button">Показать разбор</button>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">SARIMAX</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>                <span class="n">seasonal_order</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">34</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">))</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">pred</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">SARIMAX</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>                <span class="n">seasonal_order</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">34</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forecast</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">))</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">pred</span><span class="p">))</span>
 </code></pre></div>
 <div class="drill__qs">
 <p>Код запускается и даже выдаёт правдоподобное число. В чём ошибка и почему на временном ряде она смертельна?</p>
@@ -4109,10 +4675,17 @@
 <p><code>train_test_split</code> по умолчанию перемешивает данные (<code>shuffle=True</code>). В train попадают точки из будущего, а в test — из прошлого, поэтому модель обучается на том, что ещё не наступило, и «прогнозирует» назад. Ошибка занижается, и на реальном прогнозе модель разваливается. Правильно: <code>train, test = y[:-100], y[-100:]</code> или <code>train_test_split(..., shuffle=False)</code>. В записи это сказано прямо: «тестовый датасет должен стоять после обучающего. Иначе будет неправильно».</p>
 </details>
 </div>
+<p><strong>Что будет, если:</strong></p>
+<ol>
+<li>Поставить <code>shuffle=False</code>, но оставить <code>test_size=0.2</code> — код станет корректным, но тест будет другим отрезком, и число несравнимо с прошлым прогоном.</li>
+<li>Оставить <code>random_state=42</code> и добавить <code>shuffle=False</code> — зерно перестанет влиять, разбиение станет детерминированным само по себе.</li>
+<li>Обучить на всём <code>y</code>, а потом «проверить» на <code>y[-100:]</code> — тест внутри train, MSE около нуля, модель никуда не годится.</li>
+<li>Поставить <code>seasonal_order=(1, 1, 1, 34)</code> на ряд без сезона — модель потратит память и время на борьбу с шумом.</li>
+</ol>
 </section>
-<section class="mission-step" data-step="5">
-<p><span class="mission-label">Шаг 5 · напиши с нуля · 15 минут</span></p>
-<h2 id="_5">Перенеси в свой разбор<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="7">
+<p><span class="mission-label">Шаг 7 · напиши и ответь · 20 минут</span></p>
+<h2 id="_7">Напиши с нуля и ответь Берганту<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <div class="drill drill--write" data-kind="write" data-seconds="900">
 <div class="drill__bar">
 <span class="drill__tag">drill · напиши с нуля · 15 минут</span>
@@ -4121,12 +4694,12 @@
 </div>
 <div class="drill__task">
 <p>Напиши функцию <code>residual_report(resid)</code>, которая возвращает словарь с четырьмя полями:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s2">"mean"</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>        <span class="c1"># среднее остатков</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="s2">"t_stat"</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>      <span class="c1"># t для гипотезы mean = 0</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="s2">"p_value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>     <span class="c1"># двустороннее p</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="s2">"stationary"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>   <span class="c1"># среднее двух половин не различается при alpha=0.05</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="s2">"mean"</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>        <span class="c1"># среднее остатков</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s2">"t_stat"</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>      <span class="c1"># t для гипотезы mean = 0</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="s2">"p_value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>     <span class="c1"># двустороннее p</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="s2">"stationary"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>   <span class="c1"># среднее двух половин не различается при alpha=0.05</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">}</span>
 </code></pre></div>
 <p>Плюс отдельно нарисуй гистограмму и QQ-plot. Проверь на остатках <code>SARIMAX</code>-модели и на специально испорченных остатках <code>resid + 0.5</code>.</p>
 </div>
@@ -4156,38 +4729,52 @@ def residual_report(resid, alpha=0.05):
         "stationary": p_two &gt; alpha,
     }
 </code></pre>
-<p>Чек-лист: деление на ноль при нулевом СКО обработано; p двустороннее; половины считаются по своим <code>n</code>; испорченные остатки дают <code>mean ≈ 0.5</code> и p около нуля; QQ-plot строится через <code>sm.qqplot(resid, line="45")</code>.</p>
+<p>Чек-лист: деление на ноль при нулевом СКО обработано; p двустороннее; половины считаются по своим <code>n</code>; испорченные остатки дают <code>mean</code> около 0.5 и p около нуля; QQ-plot строится через <code>sm.qqplot(resid, line="45")</code>.</p>
 </details>
 </div>
-</section>
-<section class="mission-step" data-step="6">
-<p><span class="mission-label">Шаг 6 · собери половину · 10 минут</span></p>
-<h2 id="_6">Собери половину<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p>Сделай половину задачи из шага 5: выпиши план и первые строки кода, не открывая эталон. Затем запиши, где остановился и что вызывает сомнение.</p>
-<textarea data-save="da-09-half" placeholder="План, первые строки, где остановился" rows="5"></textarea>
-</section>
-<section class="mission-step" data-step="7">
-<p><span class="mission-label">Шаг 7 · что сдать · 5 минут</span></p>
-<h2 id="_7">Что сдать<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="71">7.1. Вопросы, которые он задаст<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
+<p><strong>1. Что означают семь параметров SARIMA?</strong>
+<code>p, d, q</code> — короткая память: авторегрессия, дифференцирование, скользящее среднее. <code>P, D, Q</code> — то же самое, но по точкам, отстоящим на период. <code>S</code> — сам период в точках. В коде первые три лежат в <code>order</code>, остальные четыре — в <code>seasonal_order</code>.</p>
+<p><strong>2. Почему <code>S</code> берут из предметной области, а не подбирают?</strong>
+Каждый вариант <code>S</code> — это полное обучение модели, которое на сезоне 34 занимает около тридцати секунд и пять гигабайт памяти. Перебор от 1 до 100 — это часы счёта. Период известен из смысла данных: сутки, неделя, год, цикл активности.</p>
+<p><strong>3. Зачем <code>seasonal_order=(0, 0, 0, 0)</code>?</strong>
+Это способ выключить сезонную часть и получить обычную ARIMA в том же API. Так сравнивают две модели на одном графике: если с сезоном MSE заметно ниже, сезон действительно есть.</p>
+<p><strong>4. Что делает <code>disp=False</code> и почему не влияет на результат?</strong>
+<code>disp</code> — display: печатать ли ход оптимизатора. <code>False</code> глушит сотни строк лога. На коэффициенты не влияет, потому что это только вывод; на воспроизводимость — тоже.</p>
+<p><strong>5. Что такое <code>enforce_stationarity=False</code>?</strong>
+Флаг разрешает модели иметь коэффициенты, при которых AR-часть формально нестационарна. Нужен, когда после дифференцирования ряд всё ещё пограничный и <code>fit</code> с проверкой падает. Минус: прогноз на длинном горизонте может уйти в бесконечность.</p>
+<p><strong>6. Почему <code>train</code> — это <code>y[:-100]</code>, а не случайные 80 процентов?</strong>
+Потому что время упорядочено. Случайное разбиение пустит будущее в обучение, и модель будет «предсказывать» уже известное. Срез с конца гарантирует, что тест строго позже train.</p>
+<p><strong>7. Почему остатки должны иметь нулевое среднее?</strong>
+Остаток — это <code>факт минус прогноз</code>. Ненулевое среднее означает систематический промах в одну сторону: модель занижает или завышает всегда. Такую ошибку называют смещённой, и её нельзя списать на шум.</p>
+<p><strong>8. Как считается t для среднего остатков?</strong>
+<code>t = m / (s / sqrt(n))</code>, где <code>m</code> — среднее остатков, <code>s</code> — их выборочное <abbr title="Среднеквадратичное отклонение">СКО</abbr>, <code>n</code> — длина. Знаменатель — стандартная ошибка среднего. При <code>m = 0.97</code> и <code>n</code> около трёхсот t выходит около 26, и нулевая гипотеза отвергается.</p>
+<p><strong>9. Что означает t, равный 26?</strong>
+Что отклонение среднего от нуля в 26 раз больше стандартной ошибки. Для нормального приближения это вероятность порядка <code>1e-100</code>, то есть практически ноль. Вывод: ошибка смещена, модель систематически недооценивает или переоценивает ряд.</p>
+<p><strong>10. Как проверить стационарность остатков?</strong>
+Тем же приёмом, что и ряд: разрезать на две половины и сравнить средние t-критерием. Если <code>|t|</code> в пределах единицы, менять среднее во времени не на что. Более строго — <code>adfuller</code> по остаткам.</p>
+<p><strong>11. Что такое QQ-plot и почему нормальные остатки дают диагональ?</strong>
+По одной оси откладывают квантили нормального распределения, по другой — квантили остатков. Если распределение остатков нормальное, квантили совпадают и точки ложатся на прямую. Изгиб на концах — тяжёлые хвосты, ступенька — дискретность.</p>
+<p><strong>12. Почему при ненормальных остатках MSE нельзя сравнивать?</strong>
+MSE — оценка максимального правдоподобия при нормальных остатках. При тяжёлых хвостах один выброс даёт квадрат, который перевешивает сотни нормальных точек, и модель «выигрывает» не по качеству, а по везению с выбросами.</p>
 <div class="check-list">
 <ul>
-<li>SARIMA = ARIMA + семь параметров; <code>seasonal_order=(P, D, Q, S)</code>, <code>S</code> берут из предметной области.</li>
-<li>Сезонный порядок из нулей сводит SARIMAX к ARIMA — так сравнивают модели.</li>
-<li>Тест всегда после train: <code>shuffle=False</code> или срез <code>y[-100:]</code>.</li>
-<li>Остатки проверяют на среднее 0, стационарность и нормальность; MSE законен при нормальных остатках.</li>
+<li><code>order=(p, d, q)</code>, <code>seasonal_order=(P, D, Q, S)</code>; <code>S</code> — период, а не порядок.</li>
+<li><code>seasonal_order=(0, 0, 0, 0)</code> сводит SARIMAX к ARIMA — так сравнивают модели.</li>
+<li>Тест всегда после train: <code>y[:-100]</code> и <code>y[-100:]</code> или <code>shuffle=False</code>.</li>
+<li>Остатки: среднее 0, стационарность, нормальность; MSE законен при нормальных остатках.</li>
+<li><code>enforce_stationarity=False</code> — выключенная проверка корней, а не «ускорение».</li>
 <li>Пик в спектре остатков — сигнал, что сезон угадан не полностью.</li>
 </ul>
 </div>
 <div class="homework">
 <p><strong>Домашка</strong></p>
 <ol>
-<li><strong>Понимание:</strong> объясни за 90 секунд, что означают <code>(1, 1, 1, 34)</code> и почему <code>S</code> нельзя подобрать перебором.</li>
-<li><strong>Баг:</strong> найди ошибку в коде, где <code>train_test_split</code> без <code>shuffle=False</code> применён к временному ряду.</li>
+<li><strong>Понимание:</strong> объясни за 90 секунд, что означают <code>(1, 1, 1, 34)</code> и почему <code>S</code> нельзя подобрать перебором; назови каждый символ в строке <code>seasonal_order=(1, 1, 1, 34),</code>.</li>
+<li><strong>Баг:</strong> найди ошибку в коде, где <code>train_test_split</code> без <code>shuffle=False</code> применён к временному ряду, и назови две допустимые правки.</li>
 <li><strong>С нуля:</strong> построй SARIMAX с сезоном, проверь остатки всеми тремя способами, построй QQ-plot и напиши вывод: можно ли доверять MSE этой модели.</li>
 </ol>
 </div>
-<p><strong>Защита:</strong> объясни каждую строку своего кода и назови проверку.</p>
-<textarea data-save="da-09-mistake" placeholder="Где я ошибся и как это заметить в следующий раз" rows="4"></textarea>
 </section>
 <div class="mission-controls">
   <button type="button" class="mission-btn mission-btn--ghost" data-prev>Назад</button>

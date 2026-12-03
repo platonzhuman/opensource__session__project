@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="От isolation forest до DBSCAN — пять способов найти выброс, чем контекстная аномалия отличается от глобальной и зачем лаги.">
+        <meta name="description" content="Isolation forest, one-class SVM, elliptic envelope, LOF и DBSCAN — что каждый считает аномалией, как читать метки -1 и 1 и почему контекстный выброс ловят лагами.">
       
       
       
@@ -1480,18 +1480,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Поиск аномалий
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Поиск аномалий">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1501,8 +1489,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2-one-class-svm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1512,8 +1500,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3-ellipticenvelope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1523,8 +1511,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4-lof-dbscan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1534,8 +1522,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1545,9 +1533,98 @@
   </a>
   
 </li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#31-isolation-forest-t-sne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Isolation forest и t-SNE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-eps-dbscan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Перебор eps для DBSCAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Детектор на лагах
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Аргументы и токены API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -1556,45 +1633,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Перенеси в свой разбор
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Напиши с нуля и ответь Берганту
       
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#71" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3774,18 +3841,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Поиск аномалий
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Поиск аномалий">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3795,8 +3850,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#2-one-class-svm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3806,8 +3861,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#3-ellipticenvelope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3817,8 +3872,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#4-lof-dbscan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3828,8 +3883,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3839,9 +3894,98 @@
   </a>
   
 </li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код по строкам
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Код по строкам">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#31-isolation-forest-t-sne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Isolation forest и t-SNE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-eps-dbscan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Перебор eps для DBSCAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Детектор на лагах
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Символы и аргументы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Символы и аргументы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Символы Python в этом коде
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Аргументы и токены API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверь модель
@@ -3850,45 +3994,35 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Посчитай и почини
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Перенеси в свой разбор
+        Найди и почини
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Собери половину
+        Напиши с нуля и ответь Берганту
       
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="Напиши с нуля и ответь Берганту">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#71" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сдать
+        7.1. Вопросы, которые он задаст
       
     </span>
   </a>
@@ -3919,6 +4053,8 @@
 
 
 
+  <h1>Поиск аномалий</h1>
+
 <div class="mission" data-hint-default="Сначала попытка. Потом проверка. Решение — после третьей попытки." data-mission="da-11" data-review="1,3,7,14,30" data-review-url="../../review/" data-skills="da" data-strict="1" data-subtopic="da-11" data-title="Поиск аномалий">
 <div class="mission-top">
   <span class="mission-kicker">Анализ данных · Поиск аномалий · 7 шагов</span>
@@ -3929,13 +4065,13 @@
 <p><span class="mission-label">Шаг 1 · зачем · 3 минуты</span></p>
 <h2 id="_1">Зачем это<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="lesson-lead">
-<p>Выброс — это точка, которую трудно найти. Из этой формулировки вырастают все методы: одни измеряют сложность описания точки, другие — расстояние до соседей, третьи — расстояние до центра облака. На экзамене спрашивают, какой метод что считает аномалией и где у него порог. Дальше — тонкий случай: аномалия не по величине, а по контексту, и её без лагов не поймать.</p>
+<p>Выброс — это точка, которую трудно найти. Из этой формулировки вырастают все методы: одни измеряют сложность описания точки, другие — расстояние до соседей, третьи — расстояние до центра облака. На экзамене спрашивают, какой метод что считает аномалией, где у него порог и что означает <code>-1</code> в ответе. Дальше — тонкий случай: аномалия не по величине, а по контексту, и её без лагов не поймать.</p>
 </div>
 <div class="exam-box">
 <p><strong>Что спрашивают на экзамене</strong></p>
 <ul>
-<li>«Что делает этот код?» — <code>IsolationForest(contamination=0.05)</code>, <code>predict</code> даёт <code>-1/1</code>, что это значит.</li>
-<li>«Где ошибка?» — <code>contamination=50</code>, обучение на тесте, порог по доле выбросов больше 10%.</li>
+<li>«Что делает этот код?» — <code>IsolationForest(contamination=0.05)</code>, <code>predict</code> даёт <code>-1/1</code>, что это значит и чем <code>decision_function</code> отличается от <code>predict</code>.</li>
+<li>«Где ошибка?» — <code>contamination=50</code>, обучение на тесте, порог по доле выбросов больше 10 процентов.</li>
 <li>«Напиши» — детектор на лагах: признаки из предыдущих значений, регрессия, отклонение как критерий.</li>
 </ul>
 </div>
@@ -3943,13 +4079,12 @@
 <section class="mission-step" data-step="2">
 <p><span class="mission-label">Шаг 2 · теория · 12 минут</span></p>
 <h2 id="_2">Ключевые идеи<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h1 id="_3">Поиск аномалий<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h1>
 <h2 id="1">1. Сложность модели и глубина дерева<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>Начало занятия — про то, что значит «найти выброс». Если точка обычная, её описывает простая модель. Если выброс — простой модели не хватает, нужна сложная.</p>
 <blockquote>
 <p>«если у вас какая-то точка – это выброс, это означает, что ее очень сложно найти. То есть, вот такое утверждение «очень сложно найти» означает, что для ее нахождения вам нужна очень сложная модель».</p>
 </blockquote>
-<p>Сложность он измеряет числом свободных коэффициентов — тем же способом, что и в уроке про переобучение.</p>
+<p>Сложность он измеряет числом свободных коэффициентов — тем же способом, что и в уроке про переобучение:</p>
 <blockquote>
 <p>«чем больше у нас свободных коэффициентов, которые надо определить, тем сложнее модель».</p>
 </blockquote>
@@ -3957,11 +4092,11 @@
 <blockquote>
 <p>«Он говорит, чем глубже у нас точка находится на уровне дерева решающего, тем сложнее ее найти, тем вероятнее, что это выброс».</p>
 </blockquote>
-<p>В самом алгоритме глубина считается наоборот: выброс отделяется за несколько случайных разрезов и потому лежит <strong>ближе к корню</strong>, его средняя глубина меньше. Формулировка в записи перевёрнута, но интуиция та же: аномалию дешевле изолировать. На экзамене безопаснее сказать «меньшая средняя глубина — аномалия» и показать, что понимаешь механизм. Деревья при этом специально глубокие, чтобы каждая точка гарантированно куда-то попала.</p>
+<p>В самом алгоритме глубина считается наоборот: выброс отделяется за несколько случайных разрезов и потому лежит <strong>ближе к корню</strong>, его средняя глубина меньше. Формулировка в записи перевёрнута, но интуиция та же: аномалию дешевле изолировать. На экзамене безопаснее сказать «меньшая средняя глубина — аномалия» и показать, что понимаешь механизм.</p>
 <blockquote>
 <p>«мы сделаем много-много различных деревьев. Все эти деревья будут одинаковой глубины, но очень глубокие».</p>
 </blockquote>
-<p>Порог задаётся долей:</p>
+<p>Деревья специально глубокие, чтобы каждая точка гарантированно куда-то попала. Порог задаётся долей:</p>
 <blockquote>
 <p>«вы задаете проценточек, которые хотите назвать выбросами».</p>
 </blockquote>
@@ -3974,19 +4109,18 @@
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">scores</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">decision_function</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">((</span><span class="n">pred</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
 </code></pre></div>
-<p><code>contamination</code> — это ожидаемая доля аномалий, а не «процент». <code>0.05</code> значит 5%, <code>50</code> значит пять тысяч процентов и вызовет ошибку.</p>
+<p><code>contamination</code> — это ожидаемая доля аномалий, а не «процент». <code>0.05</code> значит 5 процентов, <code>50</code> значит пять тысяч процентов и вызовет ошибку. Метка <code>-1</code> — аномалия, <code>1</code> — норма; это соглашение sklearn, а не знак расстояния.</p>
 <h2 id="2-one-class-svm">2. One-class <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr>: обвести облако<a class="headerlink" href="#2-one-class-svm" title="Permanent link">&para;</a></h2>
 <p>Второй подход — не искать выбросы, а описать норму. One-class <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> строит границу вокруг облака данных так, чтобы снаружи осталось заданное число точек.</p>
 <blockquote>
 <p>«Идея этого метода заключается в том, чтобы у вас попробовать изолировать все… точки, которые являются выбросами».</p>
 <p>«вы ищете плоскость, которая лучше всего разделяет у вас два датасета».</p>
 </blockquote>
-<p>Разделять нечего — второй класс отсутствует, поэтому граница проводится так, чтобы зазор между облаком и плоскостью был максимально широким.</p>
-<p>Параметр <code>nu</code> — это доля точек, которые разрешено оставить снаружи, то есть верхняя оценка доли аномалий.</p>
+<p>Разделять нечего — второй класс отсутствует, поэтому граница проводится так, чтобы зазор между облаком и плоскостью был максимально широким. Параметр <code>nu</code> — верхняя граница доли выбросов:</p>
 <blockquote>
 <p>«Это доля точек, которые считаются регулярными».</p>
 </blockquote>
-<p>В <code>sklearn</code> это верхняя граница доли выбросов: увеличиваешь <code>nu</code> — модель становится строже и помечает больше точек. Поэтому <code>nu</code> подбирают по тому, сколько аномалий ты готов объяснять, а не по метрике на тесте.</p>
+<p>В <code>sklearn</code> увеличиваешь <code>nu</code> — модель становится строже и помечает больше точек. Поэтому <code>nu</code> подбирают по тому, сколько аномалий ты готов объяснять, а не по метрике на тесте.</p>
 <p>С <code>gamma</code> в записи путаница — преподаватель сам говорит, что не помнит параметр. Держись определения из документации: <code>gamma</code> задаёт радиус влияния одной точки, большое значение — граница облегает каждую точку, маленькое — сглаживает. RBF-ядро позволяет границе быть сферой, а не плоскостью.</p>
 <h2 id="3-ellipticenvelope">3. EllipticEnvelope: расстояние Махаланобиса<a class="headerlink" href="#3-ellipticenvelope" title="Permanent link">&para;</a></h2>
 <p>Третий способ — предположить, что норма выглядит как многомерный гаусс. Тогда норма — эллипсоид, а расстояние до центра считается с учётом ковариаций.</p>
@@ -3994,7 +4128,7 @@
 <p>«многомерный гаусс… это такой эллипсоид, плотность которого спадает с расстояния».</p>
 <p>«эта штука называется расстояние Махаланобиса».</p>
 </blockquote>
-<p>Порог берётся из нормальности: 95% доверительный интервал соответствует <code>|z| ≤ 1.96</code>.</p>
+<p>Порог берётся из нормальности: 95 процентов доверительного интервала соответствует модулю z не больше 1.96.</p>
 <blockquote>
 <p>«Если у нас точка находится за пределами 95% доверительного интервала, это означает, что можно считать, что она не принадлежит».</p>
 <p>«Если у вас расстояние Махаланобиса больше двойки, это означает, что у вас точка не входит внутрь этого эллипса».</p>
@@ -4007,7 +4141,7 @@
 </code></pre></div>
 <p>Метод быстрый и интерпретируемый, но жёстко предполагает эллиптическую форму. Два облака, вытянутых крестом, он разрежет неправильно.</p>
 <h2 id="4-lof-dbscan">4. LOF и <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr>: смотрим на соседей<a class="headerlink" href="#4-lof-dbscan" title="Permanent link">&para;</a></h2>
-<p>Локальный уровень выброса (LOF) сравнивает плотность вокруг точки с плотностью вокруг её соседей.</p>
+<p>Локальный уровень выброса сравнивает плотность вокруг точки с плотностью вокруг её соседей.</p>
 <blockquote>
 <p>«Локальный уровень выброса это такая штука, которая позволяет найти выброс по расстоянию до соседей… Возьмем ближайших соседей к нашей точке, померим расстояние. Если это расстояние большое, значит это выброс».</p>
 </blockquote>
@@ -4018,40 +4152,30 @@
 <p>«если точка расположена от всех точек, от всех ближайших соседей на расстоянии больше, чем Эпсилон, Дебискан ее вытащит в отдельный класс».</p>
 <p>«Он маркируется, ребята, номером минус один».</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBSCAN</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">):</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">labels</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">,</span> <span class="n">min_samples</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">share</span> <span class="o">=</span> <span class="p">(</span><span class="n">labels</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">if</span> <span class="n">share</span> <span class="o">&lt;=</span> <span class="mf">0.10</span><span class="p">:</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">break</span>
-</code></pre></div>
-<p>Правило подбора <code>eps</code> из занятия: увеличивать, пока доля <code>-1</code> не станет «не более 10%». Слишком маленький <code>eps</code> — весь датасет шум; слишком большой — все точки в одном кластере.</p>
+<p>Правило подбора <code>eps</code> из занятия: увеличивать, пока доля <code>-1</code> не станет «не более 10 процентов». Слишком маленький <code>eps</code> — весь датасет шум; слишком большой — все точки в одном кластере.</p>
 <h2 id="5">5. Контекстные и групповые аномалии<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
-<p>Всё выше — глобальные выбросы: точка далеко от всех. Но есть аномалии, которые по величине ничем не выделяются.</p>
+<p>Всё выше — глобальные выбросы: точка далеко от всех.</p>
 <blockquote>
 <p>«Все методы поиска глобальных выбросов, они почти все на одно лицо».</p>
-<p>«Более сложными методами поиска аномалий… контекстные и групповые».</p>
 </blockquote>
 <p>Контекстная аномалия — значение нормальное само по себе, но ненормальное в данном контексте.</p>
 <blockquote>
 <p>«Помните плюс 30 в январе? Ну вот это она и есть».</p>
 </blockquote>
-<p>На занятии это кодировали буквально: в десятый элемент ряда ставили <code>0.5</code> вместо <code>1000</code> — то есть маленькое значение там, где ожидалось большое. Все пять методов на такой аномалии дружно проваливались: «Все они что-то выделяют, но что-то не то».</p>
-<p>Групповая аномалия — несколько точек, которые по отдельности нормальны, а вместе образуют странность. Ни один из методов «на одно лицо» её не видит, потому что смотрит на каждую точку отдельно.</p>
-<p>Рабочий приём — добавить время в признаки. Если ряд зависит от предыдущих значений, строим регрессию по лагам и смотрим на отклонение.</p>
+<p>На занятии это кодировали буквально: в десятый элемент ряда ставили <code>0.5</code> вместо <code>1000</code> — маленькое значение там, где ожидалось большое. Все пять методов на такой аномалии дружно проваливались: «Все они что-то выделяют, но что-то не то».</p>
+<p>Групповая аномалия — несколько точек, которые по отдельности нормальны, а вместе образуют странность. Ни один метод «на одно лицо» её не видит, потому что смотрит на каждую точку отдельно.</p>
+<p>Рабочий приём — добавить время в признаки.</p>
 <blockquote>
 <p>«Раз нам надо учесть временную какую-то динамику, значит, нам надо сделать какой-то алгоритм, который по предыдущим значениям будет предсказывать следующее. Если у нас эта разница будет большая, значит, у нас выброс».</p>
-<p>«Если маленькая, то не выброс».</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">X_lag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">3</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">target</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_lag</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">resid</span> <span class="o">=</span> <span class="n">target</span> <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_lag</span><span class="p">)</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">threshold</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">resid</span><span class="p">),</span> <span class="mi">95</span><span class="p">)</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">anomalies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">resid</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">X_lag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">3</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">target</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_lag</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">resid</span> <span class="o">=</span> <span class="n">target</span> <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_lag</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">threshold</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">resid</span><span class="p">),</span> <span class="mi">95</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">anomalies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">resid</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 </code></pre></div>
 <p>Здесь <code>0.5</code> в январском ряду уже не выглядит нормой: три предыдущих значения предсказывают большое число, а пришло маленькое — остаток огромный. Тот же трюк работает со ступенькой:</p>
 <blockquote>
@@ -4059,64 +4183,518 @@
 </blockquote>
 </section>
 <section class="mission-step" data-step="3">
-<p><span class="mission-label">Шаг 3 · объясни код · 90 секунд</span></p>
-<h2 id="_4">Проверь модель<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p><span class="mission-label">Шаг 3 · код по строкам · 15 минут</span></p>
+<h2 id="_3">Код по строкам<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Три блока: изоляционный лес с картинкой, перебор <code>eps</code> для <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> и детектор на лагах. Отвечай по схеме: форма, операция, следствие. Импорты во фрагментах опущены: <code>numpy as np</code>, <code>matplotlib.pyplot as plt</code> и <code>LinearRegression</code> — те же, что в уроке; в 3.1 они разобраны.</p>
+<h3 id="31-isolation-forest-t-sne">3.1. Isolation forest и t-SNE<a class="headerlink" href="#31-isolation-forest-t-sne" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">IsolationForest</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.manifold</span><span class="w"> </span><span class="kn">import</span> <span class="n">TSNE</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">iso</span> <span class="o">=</span> <span class="n">IsolationForest</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">contamination</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">iso</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>          <span class="c1"># -1 — аномалия, 1 — норма</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">scores</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">decision_function</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">emb</span> <span class="o">=</span> <span class="n">TSNE</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">emb</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">emb</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="p">(</span><span class="n">pred</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">s</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from sklearn.ensemble import IsolationForest</code></td>
+<td><code>ensemble</code> — подмодуль ансамблей; <code>IsolationForest</code> — класс леса изолирующих деревьев</td>
+<td>Искать его в <code>sklearn.svm</code> — там его нет, будет <code>ImportError</code></td>
+</tr>
+<tr>
+<td><code>iso = IsolationForest(n_estimators=100, ...)</code></td>
+<td><code>n_estimators</code> — число деревьев в ансамбле; <code>=</code> — передача по имени</td>
+<td><code>n_estimators=1</code> — оценка глубины станет случайной; <code>1000</code> — дольше без выигрыша</td>
+</tr>
+<tr>
+<td><code>contamination=0.05</code></td>
+<td>Ожидаемая доля аномалий; диапазон от нуля до 0.5</td>
+<td><code>50</code> — пять тысяч процентов, <code>ValueError</code> при обучении</td>
+</tr>
+<tr>
+<td><code>random_state=42</code></td>
+<td>Зерно генератора: пороги деревьев и подвыборки воспроизводимы</td>
+<td>Убрать — два запуска дадут разные метки и разное число выбросов</td>
+</tr>
+<tr>
+<td><code>iso.fit(X_train)</code></td>
+<td>Обучение на train: строятся деревья и выбирается порог по <code>contamination</code></td>
+<td><code>fit(X_test)</code> — порог подгонится под тест, оценка станет оптимистичной</td>
+</tr>
+<tr>
+<td><code>pred = iso.predict(X_test)</code></td>
+<td><code>predict</code> возвращает массив меток <code>-1</code> и <code>1</code>; <code>-1</code> — аномалия</td>
+<td>Ждать вероятности — получишь только метки, порог уже внутри</td>
+</tr>
+<tr>
+<td><code>scores = iso.decision_function(X_test)</code></td>
+<td>Непрерывная оценка: больше — нормальнее, ноль — граница</td>
+<td>Заменить на <code>predict_proba</code> — у этого класса такого метода нет</td>
+</tr>
+<tr>
+<td><code>emb = TSNE(n_components=2, ...).fit_transform(X_test)</code></td>
+<td><code>n_components=2</code> — сжать в две координаты для картинки; <code>fit_transform</code> — обучить и сразу преобразовать</td>
+<td><code>n_components=3</code> — <code>emb[:, 0]</code> и <code>emb[:, 1]</code> останутся, но третий не нарисуешь</td>
+</tr>
+<tr>
+<td><code>plt.scatter(emb[:, 0], emb[:, 1], c=(pred == -1), s=8)</code></td>
+<td><code>emb[:, 0]</code> — все строки, первый столбец; <code>c=</code> — цвет по булеву массиву; <code>s=8</code> — размер точки</td>
+<td><code>emb[0]</code> вместо <code>emb[:, 0]</code> — одна точка вместо столбца, <code>ValueError</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-eps-dbscan">3.2. Перебор <abbr title="epsilon — радиус соседства (максимальное расстояние между соседними точками)">eps</abbr> для <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr><a class="headerlink" href="#32-eps-dbscan" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBSCAN</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">):</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">labels</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">,</span> <span class="n">min_samples</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">share</span> <span class="o">=</span> <span class="p">(</span><span class="n">labels</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">if</span> <span class="n">share</span> <span class="o">&lt;=</span> <span class="mf">0.10</span><span class="p">:</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="k">break</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">eps</span><span class="p">,</span> <span class="n">share</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for eps in np.arange(0.1, 2.0, 0.1):</code></td>
+<td><code>np.arange(start, stop, step)</code> — от 0.1 до 2.0 не включая, шаг 0.1; <code>eps</code> — имя переменной цикла</td>
+<td><code>np.arange(0.1, 2.0)</code> без шага — целые числа 0 и 1, радиусы станут грубыми</td>
+</tr>
+<tr>
+<td><code>DBSCAN(eps=eps, min_samples=5)</code></td>
+<td><code>eps</code> — максимальное расстояние между точками одного кластера; <code>min_samples</code> — минимум точек для плотного ядра</td>
+<td><code>min_samples=1</code> — каждая точка станет кластером, шума не будет</td>
+</tr>
+<tr>
+<td><code>.fit_predict(X)</code></td>
+<td>Обучить и сразу вернуть метки одним вызовом</td>
+<td><code>.fit(X).predict(X)</code> на новых данных — <code>DBSCAN</code> не умеет <code>predict</code>, будет ошибка</td>
+</tr>
+<tr>
+<td><code>share = (labels == -1).mean()</code></td>
+<td>Сравнение даёт булев массив; <code>.mean()</code> по нему — доля <code>True</code></td>
+<td><code>labels.mean()</code> — среднее по номерам кластеров, бессмысленное число</td>
+</tr>
+<tr>
+<td><code>if share &lt;= 0.10:</code></td>
+<td><code>&lt;=</code> — сравнение; <code>0.10</code> — десять процентов</td>
+<td><code>if share &lt;= 10:</code> — условие почти никогда не выполнится</td>
+</tr>
+<tr>
+<td><code>break</code></td>
+<td>Выйти из цикла, как только доля шума приемлема</td>
+<td>Убрать — цикл пройдёт до конца, и <code>eps</code> останется последним, самым большим</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33">3.3. Детектор на лагах<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">X_lag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">3</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">target</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_lag</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">resid</span> <span class="o">=</span> <span class="n">target</span> <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_lag</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">threshold</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">resid</span><span class="p">),</span> <span class="mi">95</span><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">anomalies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">resid</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что означает каждый символ</th>
+<th>Что будет, если изменить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X_lag = np.column_stack([...])</code></td>
+<td><code>column_stack</code> склеивает три среза в матрицу <code>(n, 3)</code>, по столбцу на лаг</td>
+<td><code>np.r_[...]</code> — склеит в один длинный вектор, регрессия получит не ту форму</td>
+</tr>
+<tr>
+<td><code>y[:-3]</code></td>
+<td>Всё, кроме последних трёх: значения на шагах <code>0..n-4</code></td>
+<td><code>y[3:]</code> — лаг окажется впереди цели, модель будет смотреть в будущее</td>
+</tr>
+<tr>
+<td><code>y[1:-2]</code></td>
+<td>Сдвиг на один: значения <code>1..n-3</code></td>
+<td><code>y[:-2]</code> — длина не совпадёт с другими столбцами, <code>column_stack</code> упадёт</td>
+</tr>
+<tr>
+<td><code>target = y[3:]</code></td>
+<td>Цель — значение через три шага после начала окна; длина <code>n-3</code></td>
+<td><code>y[2:]</code> — длина на единицу больше, чем у <code>X_lag</code></td>
+</tr>
+<tr>
+<td><code>LinearRegression().fit(X_lag, target)</code></td>
+<td>Создали модель и сразу обучили; МНК подбирает три коэффициента и сдвиг</td>
+<td><code>fit(target, X_lag)</code> — модель будет предсказывать прошлое по будущему</td>
+</tr>
+<tr>
+<td><code>resid = target - model.predict(X_lag)</code></td>
+<td>Остаток — насколько факт отклонился от прогноза по трём лагам</td>
+<td><code>model.predict(X_lag) - target</code> — знак перевернётся, <code>argmax</code> ниже даст минимум</td>
+</tr>
+<tr>
+<td><code>np.percentile(np.abs(resid), 95)</code></td>
+<td>95-й процентиль модулей остатков — порог, выше которого 5 процентов точек</td>
+<td><code>np.mean(...)</code> — среднее, порог окажется слишком низким и поймает норму</td>
+</tr>
+<tr>
+<td><code>np.where(np.abs(resid) &gt; threshold)[0]</code></td>
+<td><code>where</code> возвращает кортеж индексов; <code>[0]</code> — первая (и единственная) ось</td>
+<td>Без <code>[0]</code> получишь кортеж, а не массив индексов</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--rule">
+<p><strong>Правило ответа.</strong> Про <code>predict</code> говори так: «возвращает метки <code>-1</code> и <code>1</code>, потому что порог уже зашит в <code>contamination</code>; <code>decision_function</code> возвращает расстояние до этого порога, поэтому по нему можно двигать чувствительность».</p>
+</div>
+</section>
+<section class="mission-step" data-step="4">
+<p><span class="mission-label">Шаг 4 · символы и аргументы · 12 минут</span></p>
+<h2 id="_4">Символы и аргументы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="41-python">4.1. Символы Python в этом коде<a class="headerlink" href="#41-python" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Символ</th>
+<th>Значение</th>
+<th>Пример</th>
+<th>Ошибка, если перепутать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>присваивание и именованный аргумент</td>
+<td><code>eps=eps</code>, <code>iso = ...</code></td>
+<td><code>==</code> — сравнение, модель не создастся</td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>сравнение</td>
+<td><code>(pred == -1)</code></td>
+<td><code>=</code> внутри выражения — <code>SyntaxError</code></td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>срез</td>
+<td><code>y[:-3]</code>, <code>emb[:, 0]</code></td>
+<td><code>y[-3]</code> — одна точка</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>разделитель</td>
+<td><code>DBSCAN(eps=eps, min_samples=5)</code></td>
+<td>пропущенная запятая склеит аргументы</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>метод или атрибут</td>
+<td><code>iso.predict</code></td>
+<td><code>iso predict</code> — синтаксическая ошибка</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>вызов</td>
+<td><code>.fit_predict(X)</code></td>
+<td>без скобок метод не выполнится</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>список, индекс</td>
+<td><code>[y[:-3], y[1:-2]]</code>, <code>[0]</code></td>
+<td><code>np.where(...)</code> без <code>[0]</code> — кортеж вместо массива</td>
+</tr>
+<tr>
+<td><code>-1</code></td>
+<td>метка аномалии, не число</td>
+<td><code>labels == -1</code></td>
+<td>ждать вероятности — метка дискретна</td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>сравнение</td>
+<td><code>share &lt;= 0.10</code></td>
+<td><code>&lt;</code> — граница ровно 10 процентов не сработает</td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>часть имени</td>
+<td><code>n_estimators</code>, <code>X_lag</code></td>
+<td>считать <code>_</code> оператором — нет</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>комментарий</td>
+<td><code># -1 — аномалия</code></td>
+<td>код после <code>#</code> не выполнится</td>
+</tr>
+<tr>
+<td><code>"</code> / <code>'</code></td>
+<td>строка</td>
+<td><code>padding="same"</code></td>
+<td>имя без кавычек — <code>NameError</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-api">4.2. Аргументы и токены API<a class="headerlink" href="#42-api" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Токен</th>
+<th>Что это</th>
+<th>Что означает</th>
+<th>Что будет, если</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IsolationForest</code></td>
+<td>ансамбль деревьев</td>
+<td>изолирует точку случайными разрезами</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>n_estimators</code></td>
+<td>число деревьев</td>
+<td>сколько деревьев в лесу</td>
+<td>мало — оценка шумная, много — медленно</td>
+</tr>
+<tr>
+<td><code>contamination</code></td>
+<td>ожидаемая доля</td>
+<td>порог отсечения, от нуля до 0.5</td>
+<td><code>50</code> — <code>ValueError</code>; <code>0.2</code> — пятая часть станет выбросами</td>
+</tr>
+<tr>
+<td><code>random_state</code></td>
+<td>зерно</td>
+<td>воспроизводимость разрезов</td>
+<td>без него метки меняются от запуска к запуску</td>
+</tr>
+<tr>
+<td><code>fit</code></td>
+<td>обучение</td>
+<td>строит деревья и выбирает порог</td>
+<td><code>fit</code> на тесте — утечка</td>
+</tr>
+<tr>
+<td><code>predict</code></td>
+<td>метки</td>
+<td><code>-1</code> аномалия, <code>1</code> норма</td>
+<td>ждать score — получишь только метку</td>
+</tr>
+<tr>
+<td><code>decision_function</code></td>
+<td>оценка</td>
+<td>больше — нормальнее, ноль — граница</td>
+<td>путать знак — аномалии покажутся нормой</td>
+</tr>
+<tr>
+<td><code>score_samples</code></td>
+<td>сырая оценка</td>
+<td>меньше — подозрительнее</td>
+<td>сравнивать напрямую с <code>decision_function</code> — шкалы разные</td>
+</tr>
+<tr>
+<td><code>OneClassSVM</code></td>
+<td>метод опорных векторов</td>
+<td>граница вокруг облака</td>
+<td><code>SVC</code> — нужен второй класс, которого нет</td>
+</tr>
+<tr>
+<td><code>nu</code></td>
+<td>доля</td>
+<td>верхняя граница доли выбросов</td>
+<td><code>nu=0.9</code> — почти всё станет аномалией</td>
+</tr>
+<tr>
+<td><code>gamma</code></td>
+<td>радиус влияния</td>
+<td>большое — граница облегает точки</td>
+<td><code>gamma=0</code> — ошибка; слишком большое — переобучение</td>
+</tr>
+<tr>
+<td><code>kernel</code></td>
+<td>ядро</td>
+<td><code>"rbf"</code> даёт сферу, <code>"linear"</code> — плоскость</td>
+<td><code>"linear"</code> на кольце — граница не обойдёт облако</td>
+</tr>
+<tr>
+<td><code>EllipticEnvelope</code></td>
+<td>гауссов эллипсоид</td>
+<td>центр и ковариация, расстояние Махаланобиса</td>
+<td>данные не эллиптические — режет неверно</td>
+</tr>
+<tr>
+<td><code>LocalOutlierFactor</code></td>
+<td>локальная плотность</td>
+<td>сравнивает с соседями</td>
+<td><code>n_neighbors=1</code> — оценка плотности вырождена</td>
+</tr>
+<tr>
+<td><code>novelty</code></td>
+<td>режим</td>
+<td><code>True</code> разрешает <code>predict</code> на новых данных</td>
+<td><code>False</code> и <code>predict</code> на тесте — ошибка</td>
+</tr>
+<tr>
+<td><code>DBSCAN</code></td>
+<td>плотностная кластеризация</td>
+<td>кластеры плюс шум <code>-1</code></td>
+<td>без перебора <code>eps</code> — весь датасет в шуме или в одном кластере</td>
+</tr>
+<tr>
+<td><code>eps</code></td>
+<td>радиус</td>
+<td>максимальное расстояние между соседями</td>
+<td>мал — всё шум, велик — один кластер</td>
+</tr>
+<tr>
+<td><code>min_samples</code></td>
+<td>минимум точек</td>
+<td>размер ядра кластера</td>
+<td><code>1</code> — шума нет вообще</td>
+</tr>
+<tr>
+<td><code>fit_predict</code></td>
+<td>обучение и метки</td>
+<td>возвращает массив меток</td>
+<td>на новом <code>X</code> метод недоступен</td>
+</tr>
+<tr>
+<td><code>TSNE</code></td>
+<td>снижение размерности</td>
+<td>две координаты для картинки</td>
+<td>использовать как признак — метки не сохраняются между запусками</td>
+</tr>
+<tr>
+<td><code>n_components</code></td>
+<td>число измерений</td>
+<td><code>2</code> для плоскости</td>
+<td><code>1</code> — scatter не построить</td>
+</tr>
+<tr>
+<td><code>column_stack</code></td>
+<td>склейка</td>
+<td>ставит массивы столбцами</td>
+<td><code>np.r_</code> — склеит в длину</td>
+</tr>
+<tr>
+<td><code>percentile</code></td>
+<td>процентиль</td>
+<td><code>95</code> — порог, выше которого 5 процентов</td>
+<td><code>50</code> — медиана, половина точек «аномалии»</td>
+</tr>
+<tr>
+<td><code>np.where</code></td>
+<td>индексы условия</td>
+<td>возвращает кортеж массивов</td>
+<td>забыть <code>[0]</code> — получишь кортеж</td>
+</tr>
+<tr>
+<td><code>argmax</code></td>
+<td>индекс максимума</td>
+<td>самая большая ошибка</td>
+<td><code>argmin</code> — самая маленькая, то есть норма</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--warn">
+<p><strong>Частая ловушка на экзамене.</strong> Спросят: «Почему <code>contamination=0.05</code> даёт ровно 5 процентов выбросов, даже если настоящих аномалий нет?» Ответ: это не измерение, а заказ. Модель выбирает порог так, чтобы доля меток совпала с заданной; поэтому доля <code>-1</code> — свойство параметра, а не данных.</p>
+</div>
+</section>
+<section class="mission-step" data-step="5">
+<p><span class="mission-label">Шаг 5 · объясни код · 90 секунд</span></p>
+<h2 id="_5">Проверь модель<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <div class="drill" data-kind="explain" data-seconds="90">
 <div class="drill__bar">
 <span class="drill__tag">drill · объясни за 90 секунд</span>
 <button class="drill__start" type="button">Старт</button>
 <span class="drill__timer">01:30</span>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">iso</span> <span class="o">=</span> <span class="n">IsolationForest</span><span class="p">(</span><span class="n">contamination</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">iso</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">scores</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">decision_function</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">emb</span> <span class="o">=</span> <span class="n">TSNE</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">emb</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">emb</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="p">(</span><span class="n">pred</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">s</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">iso</span> <span class="o">=</span> <span class="n">IsolationForest</span><span class="p">(</span><span class="n">contamination</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">iso</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">scores</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">decision_function</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">emb</span> <span class="o">=</span> <span class="n">TSNE</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">emb</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">emb</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="p">(</span><span class="n">pred</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">s</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
 </code></pre></div>
 <div class="drill__qs">
 <ol>
 <li>Что означает каждое число в <code>pred</code>?</li>
 <li>Чем <code>decision_function</code> отличается от <code>predict</code>?</li>
 <li>Почему <code>fit</code> на train, а <code>predict</code> на test?</li>
-<li>Что изменится, если поставить <code>contamination=0.2</code>?</li>
+<li>Что означает <code>c=(pred == -1)</code> и что будет, если передать <code>c=pred</code>?</li>
 </ol>
 </div>
 <details class="drill__answer">
 <summary>Разбор</summary>
-<p><code>-1</code> — аномалия, <code>1</code> — норма. <code>decision_function</code> даёт непрерывную оценку «нормальности»: чем меньше, тем подозрительнее, порог отсечения задан <code>contamination</code>. Обучение на train нужно, чтобы порог не подгонялся под тест. При <code>0.2</code> аномалиями объявят 20% точек: часть нормальных попадёт в выбросы, зато recall вырастет. <code>t-SNE</code> здесь только для картинки — метки он не использует.</p>
+<p><code>-1</code> — аномалия, <code>1</code> — норма. <code>decision_function</code> даёт непрерывную оценку: чем больше, тем нормальнее, ноль — граница, заданная <code>contamination</code>. Обучение на train нужно, чтобы порог не подгонялся под тест. <code>c=(pred == -1)</code> — булев массив, два цвета: аномалия и норма; <code>c=pred</code> раскрасит по значениям <code>-1</code> и <code>1</code> в непрерывной шкале, цвета станут почти одинаковыми. <code>t-SNE</code> здесь только для картинки — метки он не использует.</p>
 </details>
 </div>
 </section>
-<section class="mission-step" data-step="4">
-<p><span class="mission-label">Шаг 4 · найди и почини · 5 минут</span></p>
-<h2 id="_5">Посчитай и почини<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="6">
+<p><span class="mission-label">Шаг 6 · найди и почини · 5 минут</span></p>
+<h2 id="_6">Найди и почини<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <div class="drill drill--bug" data-kind="bug">
 <div class="drill__bar">
 <span class="drill__tag">drill · найди ошибку</span>
 <button class="drill__start" type="button">Показать разбор</button>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">iso</span> <span class="o">=</span> <span class="n">IsolationForest</span><span class="p">(</span><span class="n">contamination</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">iso</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"доля выбросов:"</span><span class="p">,</span> <span class="p">(</span><span class="n">pred</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"разброс scores:"</span><span class="p">,</span> <span class="n">iso</span><span class="o">.</span><span class="n">score_samples</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">iso</span> <span class="o">=</span> <span class="n">IsolationForest</span><span class="p">(</span><span class="n">contamination</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">iso</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">pred</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"доля выбросов:"</span><span class="p">,</span> <span class="p">(</span><span class="n">pred</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"разброс scores:"</span><span class="p">,</span> <span class="n">iso</span><span class="o">.</span><span class="n">score_samples</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
 </code></pre></div>
 <div class="drill__qs">
-<p>Код должен вывести долю выбросов около 5%. Вместо этого падает с ошибкой. Найди строку и объясни, в каких единицах измеряется параметр.</p>
+<p>Код должен вывести долю выбросов около 5 процентов. Вместо этого падает с ошибкой. Найди строку и объясни, в каких единицах измеряется параметр.</p>
 </div>
 <details class="drill__answer">
 <summary>Разбор</summary>
-<p><code>contamination=50</code>. Параметр — доля, а не процент: допустимый диапазон <code>(0, 0.5]</code>. Пятьдесят означает 5000% данных, поэтому sklearn выбрасывает <code>ValueError</code>. Нужно <code>contamination=0.05</code>. Проверка: после исправления <code>(pred == -1).mean()</code> даёт примерно 0.05 — ровно столько, сколько заказали, а не столько, сколько аномалий реально в данных.</p>
+<p><code>contamination=50</code>. Параметр — доля, а не процент: допустимый диапазон <code>(0, 0.5]</code>. Пятьдесят означает 5000 процентов данных, поэтому sklearn выбрасывает <code>ValueError</code>. Нужно <code>contamination=0.05</code>. Проверка: после исправления <code>(pred == -1).mean()</code> даёт примерно 0.05 — ровно столько, сколько заказали, а не столько, сколько аномалий реально в данных.</p>
 </details>
 </div>
+<p><strong>Что будет, если:</strong></p>
+<ol>
+<li>Поставить <code>contamination=0.5</code> — половина точек станет аномалиями, <code>decision_function</code> сдвинет порог почти к медиане.</li>
+<li>Оставить <code>contamination="auto"</code> — порог возьмётся по внутренней эвристике, и доля <code>-1</code> перестанет быть предсказуемой.</li>
+<li>Обучить на <code>X_test</code> и предсказать на нём же — доля совпадёт с заказом идеально, но на новых данных модель развалится.</li>
+<li>Считать <code>(pred == 1).mean()</code> как долю выбросов — получишь 95 процентов, то есть ровно наоборот.</li>
+</ol>
 </section>
-<section class="mission-step" data-step="5">
-<p><span class="mission-label">Шаг 5 · напиши с нуля · 15 минут</span></p>
-<h2 id="_6">Перенеси в свой разбор<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<section class="mission-step" data-step="7">
+<p><span class="mission-label">Шаг 7 · напиши и ответь · 20 минут</span></p>
+<h2 id="_7">Напиши с нуля и ответь Берганту<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <div class="drill drill--write" data-kind="write" data-seconds="900">
 <div class="drill__bar">
 <span class="drill__tag">drill · напиши с нуля · 15 минут</span>
@@ -4129,7 +4707,7 @@
 <ol>
 <li>строит признаки из <code>n_lags</code> предыдущих значений;</li>
 <li>обучает <code>LinearRegression</code>;</li>
-<li>считает остатки и возвращает индексы точек, где <code>|resid|</code> больше 95-го перцентиля;</li>
+<li>считает остатки и возвращает индексы точек, где модуль остатка больше 95-го перцентиля;</li>
 <li>отдельно возвращает <code>top1</code> — индекс самого большого отклонения.</li>
 </ol>
 <p>Проверь, что <code>top1</code> попадает в окно <code>148–152</code>.</p>
@@ -4152,38 +4730,52 @@ def find_contextual(series, n_lags=3, alpha=0.05):
     top1 = int(np.argmax(np.abs(resid)) + n_lags)
     return idx, top1
 </code></pre>
-<p>Чек-лист: длина `X` равна `len(y) - n_lags`; индексы сдвинуты на `n_lags`, иначе ответ указывает не туда; порог по перцентилю, а не по среднему; <code>top1</code> действительно около 150; на ряде без подмены функция не находит ничего драматичного.</p>
+<p>Чек-лист: длина <code>X</code> равна <code>len(y) - n_lags</code>; индексы сдвинуты на <code>n_lags</code>, иначе ответ указывает не туда; порог по перцентилю, а не по среднему; <code>top1</code> действительно около 150; на ряде без подмены функция не находит ничего драматичного.</p>
 </details>
 </div>
-</section>
-<section class="mission-step" data-step="6">
-<p><span class="mission-label">Шаг 6 · собери половину · 10 минут</span></p>
-<h2 id="_7">Собери половину<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
-<p>Сделай половину задачи из шага 5: выпиши план и первые строки кода, не открывая эталон. Затем запиши, где остановился и что вызывает сомнение.</p>
-<textarea data-save="da-11-half" placeholder="План, первые строки, где остановился" rows="5"></textarea>
-</section>
-<section class="mission-step" data-step="7">
-<p><span class="mission-label">Шаг 7 · что сдать · 5 минут</span></p>
-<h2 id="_8">Что сдать<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h3 id="71">7.1. Вопросы, которые он задаст<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
+<p><strong>1. Что такое аномалия по определению из лекции?</strong>
+Точка, которую очень сложно описать простой моделью. Формально — объект, для нахождения которого нужна модель с большим числом свободных коэффициентов. Отсюда и разные методы: они по-разному измеряют эту «сложность описания».</p>
+<p><strong>2. Как isolation forest находит выброс?</strong>
+Строит много случайных деревьев: каждое режет пространство случайным признаком по случайному порогу. Обычную точку в гуще приходится резать много раз, выброс отделяется за несколько разрезов. Средняя длина пути до листа у аномалии меньше, и по ней считается оценка.</p>
+<p><strong>3. Что означает <code>contamination=0.05</code>?</strong>
+Ожидаемую долю аномалий: пять процентов. Модель выбирает порог на <code>decision_function</code> так, чтобы ровно эта доля попала в <code>-1</code>. Это заказ, а не измерение: если настоящих аномалий нет, метки всё равно будут.</p>
+<p><strong>4. Что возвращает <code>predict</code> и чем отличается от <code>decision_function</code>?</strong>
+<code>predict</code> даёт дискретные метки <code>-1</code> и <code>1</code>: аномалия или норма. <code>decision_function</code> даёт непрерывную величину: расстояние до порога со знаком, больше — нормальнее. По нему можно менять чувствительность, не переобучая модель.</p>
+<p><strong>5. Почему метка аномалии — минус единица?</strong>
+Так устроен sklearn: <code>-1</code> означает «не вписался», <code>1</code> — «вписался». Та же конвенция у <code>DBSCAN</code> для шума и у <code>predict</code> у всех детекторов. Это соглашение библиотеки, а не знак расстояния.</p>
+<p><strong>6. Что делает one-class <abbr title="Support Vector Machine — метод опорных векторов">SVM</abbr> и что такое <code>nu</code>?</strong>
+Строит границу вокруг облака нормальных данных так, чтобы зазор был максимально широким. <code>nu</code> — верхняя граница доли выбросов: чем больше, тем строже граница и тем больше точек останется снаружи.</p>
+<p><strong>7. Почему <code>EllipticEnvelope</code> требует эллиптической формы?</strong>
+Он оценивает центр и матрицу ковариаций и считает расстояние Махаланобиса — расстояние с учётом растяжения облака. Если норма имеет форму не эллипса, а, например, двух пересекающихся полос, эллипсоид опишет её плохо.</p>
+<p><strong>8. Что означает расстояние Махаланобиса больше двух?</strong>
+Что точка лежит за пределами примерно 95-процентного доверительного эллипсоида. Для нормального приближения порог — 1.96 по модулю z. Такая точка считается не принадлежащей облаку.</p>
+<p><strong>9. Чем LOF отличается от остальных методов?</strong>
+Он локальный: сравнивает плотность вокруг точки с плотностью вокруг её соседей, а не с глобальным центром. Поэтому находит аномалию в разреженном участке внутри облака, которую <code>EllipticEnvelope</code> пропустит.</p>
+<p><strong>10. Зачем <code>novelty=True</code> в LOF?</strong>
+Без него метод работает в режиме «оценить обучающую выборку» и не умеет <code>predict</code> на новых данных. С <code>True</code> строится модель, которую можно применить к тесту: она запоминает распределение нормы, а не только метки обучения.</p>
+<p><strong>11. Как <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> становится детектором и что такое <code>-1</code>?</strong>
+Всё, что не попало ни в один плотный кластер, помечается <code>-1</code> — шум. Если точка дальше <code>eps</code> от всех соседей, она не образует ядра и становится шумом. Долю шума держат не больше десяти процентов, подбирая <code>eps</code>.</p>
+<p><strong>12. Почему контекстную аномалию не видит ни один из пяти методов?</strong>
+Потому что <code>0.5</code> в ряду с уровнем около 1000 — маленькое, но обычное число: глобально оно не выделяется, а <code>EllipticEnvelope</code> и лес смотрят на каждую точку отдельно. Нужен признак времени: три предыдущих значения и остаток регрессии. Родственный приём — продифференцировать ряд: ступенька превращается в один резкий выброс, а ровные участки — в почти нули.</p>
 <div class="check-list">
 <ul>
-<li>Аномалия — то, что дорого описать; isolation forest меряет это глубиной дерева.</li>
+<li>Аномалия — то, что дорого описать; isolation forest меряет это длиной пути в дереве.</li>
 <li><code>contamination</code> — доля, не процент; <code>predict</code> возвращает <code>-1</code> для аномалии.</li>
+<li><code>decision_function</code> больше — нормальнее; <code>predict</code> уже применил порог.</li>
 <li><code>EllipticEnvelope</code> — Махаланобис и порог 1.96; работает, только если норма похожа на эллипс.</li>
-<li>LOF и <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> смотрят на соседей; шум <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> — метка <code>-1</code>, долю держат ≤ 10%.</li>
+<li>LOF и <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> смотрят на соседей; шум <abbr title="Density-Based Spatial Clustering of Applications with Noise — плотностная кластеризация с шумом">DBSCAN</abbr> — метка <code>-1</code>, долю держат не больше 10 процентов.</li>
 <li>Контекстную аномалию ловят лагами и остатком регрессии, а не порогом по значению.</li>
 </ul>
 </div>
 <div class="homework">
 <p><strong>Домашка</strong></p>
 <ol>
-<li><strong>Понимание:</strong> объясни за 90 секунд, чем isolation forest отличается от <code>EllipticEnvelope</code> по предположениям о данных.</li>
+<li><strong>Понимание:</strong> объясни за 90 секунд, чем isolation forest отличается от <code>EllipticEnvelope</code> по предположениям о данных; назови каждый символ в <code>contamination=0.05</code>.</li>
 <li><strong>Баг:</strong> найди ошибку в коде, где <code>IsolationForest</code> обучили на тестовой части и там же посчитали долю выбросов.</li>
 <li><strong>С нуля:</strong> возьми ряд с сезоном, собери лаги, обучи регрессию и найди контекстную аномалию; сравни с тем, что даёт isolation forest на тех же данных.</li>
 </ol>
 </div>
-<p><strong>Защита:</strong> объясни каждую строку своего кода и назови проверку.</p>
-<textarea data-save="da-11-mistake" placeholder="Где я ошибся и как это заметить в следующий раз" rows="4"></textarea>
 </section>
 <div class="mission-controls">
   <button type="button" class="mission-btn mission-btn--ghost" data-prev>Назад</button>

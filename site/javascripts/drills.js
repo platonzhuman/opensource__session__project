@@ -30,6 +30,16 @@ if (/\/(ai|da)\//.test(location.pathname)) {
 
   const state = load();
 
+  const resetScroll = () => {
+    document.querySelectorAll('.mission-step pre, .mission-step .highlight, .mission-step .md-typeset__table').forEach((el) => { el.scrollLeft = 0; });
+    document.body.scrollLeft = 0;
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-next], [data-prev]')) setTimeout(resetScroll, 60);
+  });
+  resetScroll();
+
+
   document.querySelectorAll(".drill").forEach((drill, index) => {
     const kind = drill.dataset.kind || "explain";
     const button = drill.querySelector(".drill__start");
