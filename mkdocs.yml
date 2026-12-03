@@ -31,18 +31,9 @@ theme:
     - content.tooltips
     - header.autohide
   palette:
-    - scheme: slate
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-sunny
-        name: Светлая тема
     - scheme: default
       primary: custom
       accent: custom
-      toggle:
-        icon: material/weather-night
-        name: Тёмная тема
 
 hooks:
   - hooks/relative_404.py
@@ -117,6 +108,7 @@ extra_css:
   - stylesheets/course-pages.css
   - javascripts/vendor/codemirror/lib/codemirror.css
   - javascripts/vendor/codemirror/addon/hint/show-hint.css
+  - stylesheets/doodle-course.css
 
 extra_javascript:
   - javascripts/mathjax-loader.js
@@ -144,6 +136,7 @@ extra_javascript:
   - javascripts/motion.js
   - javascripts/course-cards.js
   - javascripts/mermaid-precapture.js
+  - javascripts/drills.js
   - javascripts/vendor/mermaid/mermaid.min.js
   - javascripts/mermaid-init.js
   - javascripts/sidebar-top.js
@@ -153,6 +146,38 @@ nav:
   - Сегодня: index.md
   - Записи: notes/index.md
   - Курсы:
+      - AI под экзамен:
+          - ai/index.md
+          - "Экзамен и чтение кода": ai/01-ekzamen-i-chtenie-koda.md
+          - "Данные, переобучение и метрики": ai/02-dannye-pereobuchenie.md
+          - "SVM и ядра": ai/03-svm-i-yadra.md
+          - "Деревья и ансамбли": ai/04-derevya-i-ansambli.md
+          - "Нейрон и MLP": ai/05-neyron-i-mlp.md
+          - "Обучение сети": ai/06-obuchenie-seti.md
+          - "Первая сеть на Keras": ai/07-pervaya-set-keras.md
+          - "Текст: токены, мешок слов и TF-IDF": ai/08-tekst-i-bow.md
+          - "Эмбеддинги: Word2Vec, FastText и BPE": ai/09-embeddings.md
+          - "Свёртки и свёрточные сети": ai/10-svertki-i-cnn.md
+          - "Пирамиды изображений и U-Net": ai/11-piramidy-i-unet.md
+          - "Классификация текста и дисбаланс классов": ai/12-klassifikaciya-teksta.md
+          - "Автоэнкодеры и seq2seq": ai/13-avtoenkodery-seq2seq.md
+          - "GAN и экзаменационный практикум": ai/14-gan-i-praktikum.md
+      - Анализ данных под экзамен:
+          - da/index.md
+          - "Данные и EDA": da/01-dannye-i-eda.md
+          - "Проверка гипотез": da/02-proverka-gipotez.md
+          - "Понижение размерности": da/03-ponizhenie-razmernosti.md
+          - "Кластеризация": da/04-klasterizaciya.md
+          - "Регрессия": da/05-regressiya.md
+          - "Свёртка и сигналы": da/06-svertka-i-signaly.md
+          - "Фурье и спектр": da/07-fure-i-spektr.md
+          - "Временные ряды: стационарность и ARIMA": da/08-vremennye-ryady-arima.md
+          - "SARIMA и остатки": da/09-sarima-i-ostatki.md
+          - "Автоэнкодеры": da/10-avtoenkodery.md
+          - "Поиск аномалий": da/11-anomalii.md
+          - "GAN": da/12-gan.md
+          - "Проект: HR attrition": da/13-proekt-attrition.md
+          - "Экзаменационный практикум": da/14-praktikum.md
       - courses/index.md
       - Анализ данных:
           - "S&P 500: прогноз как решение": s-p-500-avtoregressiya/index.md
