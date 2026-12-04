@@ -1299,7 +1299,7 @@ td.sql-null {
 .practice-dock-region { display: block; height: 0; }
 
 /* Course page: reserve the wide mission grid before the shell script runs. */
-body:has(.mission) .md-grid { max-width: 1440px; }
+body:has(.mission) .md-grid { max-width: 1600px; }
 .mission-rail__back { min-height: 44px; align-items: center; }
 .mission-side__today { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 430px) { [data-review-list] { min-height: 160px; } }

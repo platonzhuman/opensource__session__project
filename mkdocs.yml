@@ -53,6 +53,7 @@ theme:
       accent: custom
 
 hooks:
+  - hooks/frontmatter.py
   - hooks/relative_404.py
 
 plugins:

@@ -4,7 +4,7 @@
    ========================================================================== */
 
 .mission-page .md-grid {
-  max-width: 1440px;
+  max-width: 1600px;
 }
 
 .mission-page .md-content__inner {
@@ -12,10 +12,19 @@
   padding-top: 0;
 }
 
+/* Мишн сам держит три колонки. Если в front matter забыли hide: toc/navigation,
+   тема добавит четвёртую-пятую колонку и сожмёт карточку шага — режем их. */
+@media screen and (min-width: 76.25em) {
+  .mission-page .md-sidebar--primary,
+  .mission-page .md-sidebar--secondary {
+    display: none;
+  }
+}
+
 .mission-layout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 860px) 250px;
-  gap: 1.4rem;
+  grid-template-columns: 230px minmax(0, 1040px) 270px;
+  gap: 1.5rem;
   align-items: start;
   justify-content: center;
   padding: .5rem 0 4rem;
